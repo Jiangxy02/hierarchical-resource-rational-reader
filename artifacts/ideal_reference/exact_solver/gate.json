@@ -1,0 +1,27 @@
+{
+  "b7_satisfied": true,
+  "checks": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "B1": true,
+    "B10": true,
+    "B2": true,
+    "B3": true,
+    "B4": true,
+    "B5": true,
+    "B6": true,
+    "B7": true,
+    "B8": true,
+    "B9": true
+  },
+  "config_sha256": {
+    "ideal_accuracy_sanity.yaml": "aee9fb4e8330564ba33d6085c33b6b008f78997a0d8d46c94051bc012d651707",
+    "ideal_rational_reader.yaml": "1547a798cf481d36f9f244cf5069359750c5b4a4754d9ee915baa46585f5f495"
+  },
+  "generated_at": "2026-08-29T15:42:33+08:00",
+  "pass": true,
+  "reason": "All fourteen exact-policy propositions, including preview-driven B7, no-preview B8, mixed long-fixture B9, length-invariant B10, and all solver/environment per-step alignment checks passed.",
+  "solver_version": "t7a-exact-fraction-dp-v3-per-word"
+}

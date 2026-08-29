@@ -86,8 +86,10 @@ def test_run_manifest_has_complete_provenance(
     required = {
         "seed",
         "checkpoint",
+        "environment_semantics_version",
         "env_version",
         "observation_schema_version",
+        "preview_quality_source",
         "split_manifest_path",
         "split_manifest_sha256",
         "library_versions",
@@ -106,6 +108,8 @@ def test_run_manifest_has_complete_provenance(
     ]
     assert Path(manifest["checkpoint"]).is_file()
     assert manifest["git_commit"]
+    assert manifest["environment_semantics_version"] == "v1"
+    assert manifest["preview_quality_source"] == "legacy_bidirectional_q"
 
 
 def test_resolved_config_can_be_reloaded_exactly(
@@ -119,6 +123,7 @@ def test_saved_checkpoint_reloads_and_completes_at_least_five_episodes(
     tiny_checkpoint_bundle: dict[str, object],
 ) -> None:
     checkpoint = tiny_checkpoint_bundle["checkpoint"]
+    assert tiny_checkpoint_bundle["cfg"].environment_semantics_version == "v1"
     reloaded = PPO.load(checkpoint, device="cpu")
     assert reloaded.observation_space.shape == (9,)
     assert reloaded.action_space.n == 4
@@ -133,6 +138,7 @@ def test_behavior_metrics_have_definitions_and_reasonable_ranges(
     tiny_checkpoint_bundle: dict[str, object],
 ) -> None:
     metrics = tiny_checkpoint_bundle["metrics"]
+    assert tiny_checkpoint_bundle["cfg"].environment_semantics_version == "v1"
     assert set(BEHAVIOR_METRIC_NAMES) <= metrics.keys()
     for name in BEHAVIOR_METRIC_NAMES:
         record = metrics[name]
@@ -145,6 +151,10 @@ def test_behavior_metrics_have_definitions_and_reasonable_ranges(
     for name in (
         "mean_episode_steps",
         "stop_position",
+        "frontier_coverage",
+        "cursor_position",
+        "information_coverage",
+        "comprehension_score",
         "coverage",
         "terminal_comprehension",
         "episode_return",
@@ -155,6 +165,10 @@ def test_behavior_metrics_have_definitions_and_reasonable_ranges(
         "skip_rate",
         "regression_rate",
         "stop_position",
+        "frontier_coverage",
+        "cursor_position",
+        "information_coverage",
+        "comprehension_score",
         "coverage",
         "terminal_comprehension",
         "skip_on_no_preview_rate",

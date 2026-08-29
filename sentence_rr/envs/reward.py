@@ -72,13 +72,21 @@ def terminal_reward(
     time_budget: float,
     valuation: ValuationConfig,
     *,
+    weights: np.ndarray | list[float] | tuple[float, ...] | None = None,
     truncated_by_time: bool = False,
     truncated_by_steps: bool = False,
-) -> tuple[float, dict[str, float | bool]]:
+) -> tuple[float, dict[str, float | bool | str]]:
     """Return terminal comprehension utility and its complete decomposition.
 
-    ``C`` is the all-word arithmetic mean belief, including zeros for unread
-    words.  ``U`` is the fraction below ``understood_threshold``.  Overtime is
+    Under v1, ``beliefs`` is the all-word posterior-belief vector and ``weights``
+    is omitted, reproducing the arithmetic mean.  Under v2, the caller passes
+    acquired-information values and task-relevance weights, so ``C`` is exactly
+    ``sum(w_i*a_i)/sum(w_i)``.  In the backward-compatible ``mean`` utility
+    mode, utility is based on normalized ``C``.  In ``per_word`` mode, linear
+    utility is instead ``comprehension_utility_weight_per_word * sum(w_i*a_i)``;
+    the marginal value of acquiring one fixed-weight word therefore no longer
+    shrinks with sentence length.  ``U`` is the corresponding weighted fraction
+    below ``understood_threshold``.  Overtime is
     ``max(0, time_spent - time_budget) / time_budget``.  With the ``linear``
     shape, comprehension utility is ``weight*C``.  With ``saturating``, it is
     ``weight*sigmoid(C)`` using the configured scale and shift.
@@ -106,6 +114,16 @@ def terminal_reward(
         raise ValueError("beliefs must be a non-empty one-dimensional sequence")
     if not np.all(np.isfinite(values)) or np.any(values < 0.0) or np.any(values > 1.0):
         raise ValueError("beliefs must contain finite values in [0, 1]")
+    if weights is None:
+        relevance = np.ones(values.size, dtype=np.float64)
+    else:
+        relevance = np.asarray(weights, dtype=np.float64)
+        if relevance.ndim != 1 or relevance.shape != values.shape:
+            raise ValueError("weights must be one-dimensional and match beliefs")
+        if not np.all(np.isfinite(relevance)) or np.any(relevance < 0.0):
+            raise ValueError("weights must contain finite values >= 0")
+        if float(np.sum(relevance)) <= 0.0:
+            raise ValueError("weights must have a positive sum")
     spent = float(time_spent)
     budget = float(time_budget)
     if not np.isfinite(spent) or spent < 0.0:
@@ -113,8 +131,16 @@ def terminal_reward(
     if not np.isfinite(budget) or budget <= 0.0:
         raise ValueError("time_budget must be finite and > 0")
 
-    comprehension = float(np.mean(values))
-    missed_fraction = float(np.mean(values < float(valuation.understood_threshold)))
+    relevance_sum = float(np.sum(relevance))
+    weighted_information_sum = float(np.dot(relevance, values))
+    comprehension = weighted_information_sum / relevance_sum
+    missed_fraction = float(
+        np.dot(
+            relevance,
+            values < float(valuation.understood_threshold),
+        )
+        / relevance_sum
+    )
     overtime_ratio = max(0.0, spent - budget) / budget
     if valuation.comprehension_utility_shape == "linear":
         shaped_comprehension = comprehension
@@ -127,7 +153,17 @@ def terminal_reward(
         else:
             exp_logit = math.exp(logit)
             shaped_comprehension = exp_logit / (1.0 + exp_logit)
-    utility = float(valuation.comprehension_utility_weight) * shaped_comprehension
+    if valuation.comprehension_utility_mode == "mean":
+        utility = (
+            float(valuation.comprehension_utility_weight)
+            * shaped_comprehension
+        )
+    else:
+        # ValuationConfig rejects the ambiguous saturating/per-word pairing.
+        utility = (
+            float(valuation.comprehension_utility_weight_per_word)
+            * weighted_information_sum
+        )
     missed_penalty = float(valuation.missed_information_cost) * missed_fraction
     overtime_penalty = float(valuation.overtime_cost) * overtime_ratio
     deadline_miss_penalty = (
@@ -138,6 +174,9 @@ def terminal_reward(
         "terminal_comprehension": comprehension,
         "raw_comprehension": comprehension,
         "shaped_comprehension": shaped_comprehension,
+        "weighted_information_sum": weighted_information_sum,
+        "relevance_weight_sum": relevance_sum,
+        "comprehension_utility_mode": valuation.comprehension_utility_mode,
         "missed_information_fraction": missed_fraction,
         "overtime_ratio": overtime_ratio,
         "comprehension_utility": utility,

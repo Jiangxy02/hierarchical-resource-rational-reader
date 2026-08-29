@@ -1,0 +1,33 @@
+{
+  "seed": 44,
+  "checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_44/ideal_rational/model.zip",
+  "algorithm": "MaskablePPO",
+  "environment_semantics_version": "v2_ideal",
+  "exact_solver_gate": {
+    "path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/exact_solver/gate.json",
+    "pass": true,
+    "sha256": "fddf316665b3b492ff31f4ff52c49676af7b67dfa145415d1ec8bb35e7280c37",
+    "reason": "All fourteen exact-policy propositions, including preview-driven B7, no-preview B8, mixed long-fixture B9, length-invariant B10, and all solver/environment per-step alignment checks passed."
+  },
+  "env_version": "srr-env-v2",
+  "observation_schema_version": "srr-obs-v2",
+  "preview_quality_source": "length_frequency_causal_placeholder",
+  "split_manifest_path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/data/splits/split_manifest_seed20260828.json",
+  "split_manifest_sha256": "fb98dbbabdc29512f62445e1504c39ffadaa6756ec84b84128d88edd2f61c194",
+  "library_versions": {
+    "python": "3.10.13",
+    "numpy": "1.26.4",
+    "torch": "2.4.1+cu121",
+    "gymnasium": "0.29.1",
+    "sb3": "2.3.2",
+    "sb3_contrib": "2.3.0"
+  },
+  "git_commit": "30970901429dbded6d8f42c05ec38e24c02b5f96",
+  "command_line": "'/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python' '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/scripts/train.py' --config sentence_rr/configs/ideal_rational_reader.yaml --out artifacts/ideal_reference/seed_44/ideal_rational --seed 44",
+  "timestamp": "2026-08-29T15:43:32+08:00",
+  "run_type": "train",
+  "split": "train",
+  "config_source": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/configs/ideal_rational_reader.yaml",
+  "config_overrides": {},
+  "actual_total_timesteps": 20480
+}

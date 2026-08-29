@@ -1,0 +1,613 @@
+{
+  "attribution": {
+    "cause": "environment_utility_scaling_defect",
+    "nuance": "The exact optimum is the observed degenerate class: no READ, and only SKIP before an early STOP. A literal full-sentence all-SKIP sweep is often worse than stopping even earlier.",
+    "s4b_training_failure_attribution_overturned": true,
+    "technical_lead_counter_hypothesis": "SUPPORTED_WITH_NUANCE"
+  },
+  "first_length_without_any_optimal_read": 6,
+  "fixture_selection": {
+    "corpus_has_preview_ratio_decimal": 0.8810138108969494,
+    "corpus_preview_quality_mean_decimal": 0.4747784845896582,
+    "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+    "method": "independent contiguous real-data windows, one per length; preview-quality mean nearest the corpus mean subject to a real missing-preview token and a mixed high/low-quality profile"
+  },
+  "generated_at": "2026-08-29T15:42:33+08:00",
+  "length_22_extrapolation": {
+    "all_length_22_optima_are_skip_only_prefix_or_immediate_stop": true,
+    "all_length_22_optima_use_no_read": true,
+    "certificate": "READ has the same forward cursor effect as SKIP but can improve only one word; its maximum utility-plus-missed-cost gain is 115/L. REGRESS also upgrades at most one word and unlocks no forward state. At L=22 both bounds are below their resource costs.",
+    "equal_relevance_length": 22,
+    "exact_train_sentences_of_length_22": [
+      {
+        "full_all_skip_gap": {
+          "decimal": 36.353736370174644,
+          "exact": "399891100071921109/11000000000000000"
+        },
+        "immediate_stop_gap": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "optimal_action_sequence": [
+          "STOP"
+        ],
+        "optimal_skip_prefix_lengths": [
+          0
+        ],
+        "optimal_value": {
+          "decimal": -15.0,
+          "exact": "-15"
+        },
+        "sentence_id": "7"
+      },
+      {
+        "full_all_skip_gap": {
+          "decimal": 33.14484637703769,
+          "exact": "729186620294829201/22000000000000000"
+        },
+        "immediate_stop_gap": {
+          "decimal": 0.27642353844360523,
+          "exact": "1216263569151863/4400000000000000"
+        },
+        "optimal_action_sequence": [
+          "SKIP",
+          "STOP"
+        ],
+        "optimal_skip_prefix_lengths": [
+          1
+        ],
+        "optimal_value": {
+          "decimal": -14.723576461556394,
+          "exact": "-64783736430848137/4400000000000000"
+        },
+        "sentence_id": "74"
+      },
+      {
+        "full_all_skip_gap": {
+          "decimal": 51.249301786698844,
+          "exact": "2254969278614749057/44000000000000000"
+        },
+        "immediate_stop_gap": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "optimal_action_sequence": [
+          "STOP"
+        ],
+        "optimal_skip_prefix_lengths": [
+          0
+        ],
+        "optimal_value": {
+          "decimal": -15.0,
+          "exact": "-15"
+        },
+        "sentence_id": "227"
+      },
+      {
+        "full_all_skip_gap": {
+          "decimal": 47.18830293917809,
+          "exact": "4152570658647671489/88000000000000000"
+        },
+        "immediate_stop_gap": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "optimal_action_sequence": [
+          "STOP"
+        ],
+        "optimal_skip_prefix_lengths": [
+          0
+        ],
+        "optimal_value": {
+          "decimal": -15.0,
+          "exact": "-15"
+        },
+        "sentence_id": "297"
+      },
+      {
+        "full_all_skip_gap": {
+          "decimal": 25.142813768795214,
+          "exact": "885027044661591511/35200000000000000"
+        },
+        "immediate_stop_gap": {
+          "decimal": 0.1790219170058051,
+          "exact": "315078573930217/1760000000000000"
+        },
+        "optimal_action_sequence": [
+          "SKIP",
+          "SKIP",
+          "STOP"
+        ],
+        "optimal_skip_prefix_lengths": [
+          2
+        ],
+        "optimal_value": {
+          "decimal": -14.820978082994195,
+          "exact": "-26084921426069783/1760000000000000"
+        },
+        "sentence_id": "243"
+      },
+      {
+        "full_all_skip_gap": {
+          "decimal": 36.41927712349422,
+          "exact": "801224096716872827/22000000000000000"
+        },
+        "immediate_stop_gap": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "optimal_action_sequence": [
+          "STOP"
+        ],
+        "optimal_skip_prefix_lengths": [
+          0
+        ],
+        "optimal_value": {
+          "decimal": -15.0,
+          "exact": "-15"
+        },
+        "sentence_id": "224"
+      },
+      {
+        "full_all_skip_gap": {
+          "decimal": 36.17772520836097,
+          "exact": "15918199091678825221/440000000000000000"
+        },
+        "immediate_stop_gap": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "optimal_action_sequence": [
+          "STOP"
+        ],
+        "optimal_skip_prefix_lengths": [
+          0
+        ],
+        "optimal_value": {
+          "decimal": -15.0,
+          "exact": "-15"
+        },
+        "sentence_id": "163"
+      }
+    ],
+    "literal_full_sentence_all_skip_is_always_optimal": false,
+    "maximum_one_word_terminal_gain": {
+      "decimal": 5.2272727272727275,
+      "exact": "115/22"
+    },
+    "read_over_skip_cost": {
+      "decimal": 21.875065,
+      "exact": "4375013/200000"
+    },
+    "regress_cost": {
+      "decimal": 28.21675,
+      "exact": "112867/4000"
+    },
+    "strict_dominance_certificate_pass": true
+  },
+  "length_2_to_8_curve": [
+    {
+      "all_read_gap": {
+        "decimal": 4.426045705916544,
+        "exact": "708167312946647/160000000000000"
+      },
+      "all_skip_gap": {
+        "decimal": 35.624935,
+        "exact": "7124987/200000"
+      },
+      "contains_read": true,
+      "contains_skip": true,
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "22",
+        "source_word_offset_zero_based": 21,
+        "window_length": 2
+      },
+      "has_preview_ratio": {
+        "decimal": 0.5,
+        "exact": "1/2"
+      },
+      "length": 2,
+      "memoized_nonterminal_states": 47,
+      "optimal_action_sequence": [
+        "READ",
+        "SKIP",
+        "STOP"
+      ],
+      "optimal_movement_actions": [
+        "READ",
+        "SKIP"
+      ],
+      "optimal_value": {
+        "decimal": 53.87589570591654,
+        "exact": "8620143312946647/160000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.4744256079328867,
+        "exact": "47442560793288669/100000000000000000"
+      },
+      "stops_before_sentence_end": false,
+      "task": "real_length_2",
+      "words": [
+        "pedophile,",
+        "he"
+      ]
+    },
+    {
+      "all_read_gap": {
+        "decimal": 9.206880167769517,
+        "exact": "552412810066171/60000000000000"
+      },
+      "all_skip_gap": {
+        "decimal": 21.096368769456728,
+        "exact": "3164455315418509/150000000000000"
+      },
+      "contains_read": true,
+      "contains_skip": true,
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "228",
+        "source_word_offset_zero_based": 5,
+        "window_length": 3
+      },
+      "has_preview_ratio": {
+        "decimal": 0.6666666666666666,
+        "exact": "2/3"
+      },
+      "length": 3,
+      "memoized_nonterminal_states": 174,
+      "optimal_action_sequence": [
+        "SKIP",
+        "READ",
+        "READ",
+        "STOP"
+      ],
+      "optimal_movement_actions": [
+        "SKIP",
+        "READ",
+        "READ"
+      ],
+      "optimal_value": {
+        "decimal": 33.381655167769516,
+        "exact": "2002899310066171/60000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.47475602759234725,
+        "exact": "1899024110369389/4000000000000000"
+      },
+      "stops_before_sentence_end": false,
+      "task": "real_length_3",
+      "words": [
+        "was",
+        "Kerry's",
+        "mother.)"
+      ]
+    },
+    {
+      "all_read_gap": {
+        "decimal": 24.748347406534844,
+        "exact": "4949669481306969/200000000000000"
+      },
+      "all_skip_gap": {
+        "decimal": 12.652546139554659,
+        "exact": "202440738232874547/16000000000000000"
+      },
+      "contains_read": true,
+      "contains_skip": true,
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "4",
+        "source_word_offset_zero_based": 2,
+        "window_length": 4
+      },
+      "has_preview_ratio": {
+        "decimal": 0.75,
+        "exact": "3/4"
+      },
+      "length": 4,
+      "memoized_nonterminal_states": 617,
+      "optimal_action_sequence": [
+        "READ",
+        "SKIP",
+        "READ",
+        "SKIP",
+        "STOP"
+      ],
+      "optimal_movement_actions": [
+        "READ",
+        "SKIP",
+        "READ",
+        "SKIP"
+      ],
+      "optimal_value": {
+        "decimal": 23.648047406534847,
+        "exact": "4729609481306969/200000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.47519523487019777,
+        "exact": "190078093948079117/400000000000000000"
+      },
+      "stops_before_sentence_end": false,
+      "task": "real_length_4",
+      "words": [
+        "culminated",
+        "in",
+        "1896",
+        "with"
+      ]
+    },
+    {
+      "all_read_gap": {
+        "decimal": 35.943988526107155,
+        "exact": "35943988526107157/1000000000000000"
+      },
+      "all_skip_gap": {
+        "decimal": 1.124935,
+        "exact": "224987/200000"
+      },
+      "contains_read": true,
+      "contains_skip": true,
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "68",
+        "source_word_offset_zero_based": 8,
+        "window_length": 5
+      },
+      "has_preview_ratio": {
+        "decimal": 0.8,
+        "exact": "4/5"
+      },
+      "length": 5,
+      "memoized_nonterminal_states": 2221,
+      "optimal_action_sequence": [
+        "SKIP",
+        "SKIP",
+        "READ",
+        "SKIP",
+        "SKIP",
+        "STOP"
+      ],
+      "optimal_movement_actions": [
+        "SKIP",
+        "SKIP",
+        "READ",
+        "SKIP",
+        "SKIP"
+      ],
+      "optimal_value": {
+        "decimal": 9.568613526107157,
+        "exact": "9568613526107157/1000000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.4747881083657154,
+        "exact": "2373940541828577/5000000000000000"
+      },
+      "stops_before_sentence_end": false,
+      "task": "real_length_5",
+      "words": [
+        "business,",
+        "the",
+        "Einsteins",
+        "moved",
+        "from"
+      ]
+    },
+    {
+      "all_read_gap": {
+        "decimal": 58.14570443766938,
+        "exact": "232582817750677529/4000000000000000"
+      },
+      "all_skip_gap": {
+        "decimal": 0.0,
+        "exact": "0"
+      },
+      "contains_read": false,
+      "contains_skip": true,
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "52",
+        "source_word_offset_zero_based": 15,
+        "window_length": 6
+      },
+      "has_preview_ratio": {
+        "decimal": 0.8333333333333334,
+        "exact": "5/6"
+      },
+      "length": 6,
+      "memoized_nonterminal_states": 7016,
+      "optimal_action_sequence": [
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "STOP"
+      ],
+      "optimal_movement_actions": [
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP"
+      ],
+      "optimal_value": {
+        "decimal": 6.495254437669383,
+        "exact": "25981017750677529/4000000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.47477661889029055,
+        "exact": "56973194266834867/120000000000000000"
+      },
+      "stops_before_sentence_end": false,
+      "task": "real_length_6",
+      "words": [
+        "American",
+        "Jezebel:",
+        "The",
+        "Uncommon",
+        "Life",
+        "of"
+      ]
+    },
+    {
+      "all_read_gap": {
+        "decimal": 79.42306843938296,
+        "exact": "444769183260544563/5600000000000000"
+      },
+      "all_skip_gap": {
+        "decimal": 0.0,
+        "exact": "0"
+      },
+      "contains_read": false,
+      "contains_skip": true,
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "96",
+        "source_word_offset_zero_based": 4,
+        "window_length": 7
+      },
+      "has_preview_ratio": {
+        "decimal": 0.8571428571428571,
+        "exact": "6/7"
+      },
+      "length": 7,
+      "memoized_nonterminal_states": 20179,
+      "optimal_action_sequence": [
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "STOP"
+      ],
+      "optimal_movement_actions": [
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP"
+      ],
+      "optimal_value": {
+        "decimal": 2.497543439382958,
+        "exact": "13986243260544563/5600000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.47487672355022764,
+        "exact": "11871918088755691/25000000000000000"
+      },
+      "stops_before_sentence_end": false,
+      "task": "real_length_7",
+      "words": [
+        "Dorchester",
+        "County,",
+        "Maryland,",
+        "the",
+        "second",
+        "son",
+        "of"
+      ]
+    },
+    {
+      "all_read_gap": {
+        "decimal": 105.6255341398531,
+        "exact": "3380017092475299207/32000000000000000"
+      },
+      "all_skip_gap": {
+        "decimal": 3.40001,
+        "exact": "340001/100000"
+      },
+      "contains_read": false,
+      "contains_skip": true,
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "226",
+        "source_word_offset_zero_based": 6,
+        "window_length": 8
+      },
+      "has_preview_ratio": {
+        "decimal": 0.875,
+        "exact": "7/8"
+      },
+      "length": 8,
+      "memoized_nonterminal_states": 54700,
+      "optimal_action_sequence": [
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "STOP"
+      ],
+      "optimal_movement_actions": [
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP"
+      ],
+      "optimal_value": {
+        "decimal": 3.4249341398531,
+        "exact": "109597892475299207/32000000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.4755542879817781,
+        "exact": "380443430385422481/800000000000000000"
+      },
+      "stops_before_sentence_end": true,
+      "task": "real_length_8",
+      "words": [
+        "Award",
+        "for",
+        "Best",
+        "Supporting",
+        "Actress",
+        "for",
+        "The",
+        "Godfather,"
+      ]
+    }
+  ],
+  "pre_fix_configuration": {
+    "comprehension_utility_mode": "mean",
+    "comprehension_utility_weight": {
+      "decimal": 100.0,
+      "exact": "100"
+    },
+    "historical_config_sha256": "e9b463d839be77a9b3c23c6acc5b1a859db43df766b7a8bb811ee5eba40fda38",
+    "read_cost": {
+      "decimal": 25.275075,
+      "exact": "1011003/40000"
+    },
+    "read_over_skip_cost": {
+      "decimal": 21.875065,
+      "exact": "4375013/200000"
+    },
+    "skip_cost": {
+      "decimal": 3.40001,
+      "exact": "340001/100000"
+    },
+    "time_cost_per_ms": {
+      "decimal": 0.111667,
+      "exact": "111667/1000000"
+    }
+  },
+  "purpose": "T7a S4c attribution before changing utility scale",
+  "solver_version": "t7a-exact-fraction-dp-v3-per-word"
+}

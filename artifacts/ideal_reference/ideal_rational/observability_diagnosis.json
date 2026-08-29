@@ -1,0 +1,148 @@
+{
+  "schema_version": "s4d-observability-diagnosis-v1",
+  "generated_at": "2026-08-29T14:52:14+08:00",
+  "config": "sentence_rr/configs/ideal_rational_reader.yaml",
+  "environment_semantics_version": "v2_ideal",
+  "observation_schema_version": "srr-obs-v2",
+  "observation_shape": [
+    10
+  ],
+  "observation_dimensions": [
+    {
+      "index": 0,
+      "name": "cursor_position",
+      "source": "clip((cursor_index + 1) / sentence_len, 0, 1)"
+    },
+    {
+      "index": 1,
+      "name": "frontier_coverage",
+      "source": "count(ever_reached) / sentence_len"
+    },
+    {
+      "index": 2,
+      "name": "information_coverage",
+      "source": "task-relevance-weighted acquired-information coverage"
+    },
+    {
+      "index": 3,
+      "name": "current_belief",
+      "source": "posterior belief at cursor; 0 before the first word"
+    },
+    {
+      "index": 4,
+      "name": "previous_belief",
+      "source": "posterior belief at previous_cursor_idx; 0 when absent"
+    },
+    {
+      "index": 5,
+      "name": "next_preview_signal",
+      "source": "_sample_event(next_index, level='preview') -> sample_preview_evidence_strength; q comes from config.preview_quality_source, missing preview is exactly 0, otherwise preview_strength * sample_evidence(q, perception_noise_sigma)",
+      "carries_next_word_preview_quality": true,
+      "legacy_bidirectional_q_used": false,
+      "sigma_zero_identity": "observation[5] = preview_strength * q = 0.75 * q when a preview exists; observation[5] = 0 when no preview exists or next_index is out of bounds"
+    },
+    {
+      "index": 6,
+      "name": "posterior_mean",
+      "source": "task-relevance-weighted mean posterior belief"
+    },
+    {
+      "index": 7,
+      "name": "minimum_reached_information",
+      "source": "minimum acquired-information value over ever_reached words; 1 before any word is reached"
+    },
+    {
+      "index": 8,
+      "name": "remaining_time",
+      "source": "clip(1 - time_spent_ms / time_budget_ms, 0, 1) when observable; otherwise 1 (this config uses 1)"
+    },
+    {
+      "index": 9,
+      "name": "step_fraction",
+      "source": "steps / max_steps"
+    }
+  ],
+  "collection": {
+    "protocol": "Reset every real processed-data sentence in train, validation, and test; record the actual environment observation before every next-word choice; advance with READ only so every word contributes exactly one frontier state.",
+    "state_count": 6589,
+    "minimum_required_state_count": 2000,
+    "sentence_count": 300,
+    "by_split": {
+      "train": {
+        "sentences": 180,
+        "states": 3896
+      },
+      "validation": {
+        "sentences": 60,
+        "states": 1361
+      },
+      "test": {
+        "sentences": 60,
+        "states": 1332
+      }
+    },
+    "preview_available_states": 5805,
+    "no_preview_states": 784,
+    "perception_noise_sigma": 0.0,
+    "preview_strength": 0.75,
+    "preview_quality_source": "length_frequency_causal_placeholder"
+  },
+  "exact_action_label": {
+    "method": "The locked separable per-word exact inequality; SKIP iff a preview exists and q > q_star, otherwise READ.",
+    "read_skip_cost_difference": 1.10035,
+    "theoretical_q_threshold": 0.5997666666666666,
+    "read_states": 4081,
+    "skip_states": 2508
+  },
+  "next_preview_signal_distribution": {
+    "min": 0.0,
+    "median": 0.2667784094810486,
+    "mean": 0.33482150980824765,
+    "max": 0.6808955669403076,
+    "unique_value_count": 1452,
+    "mode": 0.0,
+    "mode_count": 784,
+    "mode_fraction": 0.11898618910305053,
+    "zero_count": 784,
+    "one_count": 0
+  },
+  "source_q_distribution": {
+    "min": 0.050105639532092995,
+    "median": 0.388881071794876,
+    "mean": 0.4747784845896582,
+    "max": 0.9167752533092909,
+    "unique_value_count": 1614,
+    "mode": 0.8784205046101242,
+    "mode_count": 353,
+    "mode_fraction": 0.053574138716041886
+  },
+  "correlations": {
+    "observation_index_5_vs_raw_source_q_all_states": 0.9514189085623466,
+    "observation_index_5_vs_raw_source_q_preview_available_only": 0.9999999999999994,
+    "observation_index_5_vs_effective_q_all_states": 0.9999999999999997,
+    "effective_q_definition": "raw source q when effective_has_preview is true, otherwise 0",
+    "max_abs_error_from_0_75_times_effective_q": 2.977291657657588e-08,
+    "precision_note": "The residual is only the declared float32 observation cast."
+  },
+  "discrimination": {
+    "positive_class": "exact-optimal SKIP",
+    "score": "observation[5]",
+    "roc_auc_all_states": 1.0,
+    "roc_auc_preview_available_only": 1.0,
+    "observation_signal_threshold_equivalent_to_q_star": 0.449825,
+    "conclusion": "The observation perfectly ranks exact READ versus SKIP states under the configured deterministic preview channel."
+  },
+  "boundary_semantics": {
+    "no_next_word": "observation[5] is exactly 0.0",
+    "no_preview_candidate": "observation[5] is exactly 0.0 before noise; the RNG is not called",
+    "interpretation": "Both cases correctly carry zero usable preview information and do not alias any exact-optimal SKIP state."
+  },
+  "diagnosis": {
+    "observation_sufficient": true,
+    "observability_defect": false,
+    "technical_lead_hypothesis": "refuted",
+    "reason": "v2 index 5 is sourced from the configured causal placeholder through the perception channel, has broad variance, is invertible to effective q at sigma=0, and achieves ROC AUC 1.0 for exact READ/SKIP labels.",
+    "next_phase": "training_diagnosis",
+    "schema_change_required": false
+  }
+}

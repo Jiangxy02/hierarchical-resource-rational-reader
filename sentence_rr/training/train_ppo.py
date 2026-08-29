@@ -1,11 +1,13 @@
-"""SB3 PPO construction and training for the locked sentence environment."""
+"""Versioned PPO construction and training for the sentence environment."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import partial
+from pathlib import Path
 from typing import Any
 
+from sb3_contrib import MaskablePPO
 from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.env_util import make_vec_env
@@ -16,7 +18,9 @@ from sentence_rr.configs.schema import ExperimentConfig
 from sentence_rr.envs.sentence_rr_env import SentenceResourceRationalEnv
 
 
-MAX_TOTAL_TIMESTEPS = 200_000
+MAX_TOTAL_TIMESTEPS = 300_000
+
+PolicyModel = PPO | MaskablePPO
 
 
 class RolloutCurveCallback(BaseCallback):
@@ -35,8 +39,16 @@ class RolloutCurveCallback(BaseCallback):
         self.rollout_size = rollout_size
         self.stop_on_partial = timestep_limit % rollout_size != 0
         self.history: list[dict[str, Any]] = []
+        self.environment_steps = 0
+        self.invalid_actions = 0
 
     def _on_step(self) -> bool:
+        infos = self.locals.get("infos", ())
+        for info in infos:
+            if not isinstance(info, dict) or "action_valid" not in info:
+                continue
+            self.environment_steps += 1
+            self.invalid_actions += int(not bool(info["action_valid"]))
         if self.stop_on_partial and self.num_timesteps >= self.timestep_limit:
             return False
         return True
@@ -51,6 +63,13 @@ class RolloutCurveCallback(BaseCallback):
                 "ep_rew_mean": float(safe_mean(rewards)) if rewards else None,
                 "ep_len_mean": float(safe_mean(lengths)) if lengths else None,
                 "episodes_in_rolling_buffer": len(episode_infos),
+                "invalid_action_count": self.invalid_actions,
+                "environment_step_count": self.environment_steps,
+                "invalid_action_rate": (
+                    self.invalid_actions / self.environment_steps
+                    if self.environment_steps
+                    else 0.0
+                ),
             }
         )
 
@@ -59,12 +78,15 @@ class RolloutCurveCallback(BaseCallback):
 class PPOTrainingResult:
     """The trained model and exact accounting needed by the CLI manifest."""
 
-    model: PPO
+    model: PolicyModel
     training_curve: list[dict[str, Any]]
     requested_total_timesteps: int
     actual_total_timesteps: int
     rollout_size: int
     partial_rollout_discarded: bool
+    training_environment_steps: int
+    training_invalid_action_count: int
+    training_invalid_action_rate: float
 
     def close(self) -> None:
         environment = self.model.get_env()
@@ -92,8 +114,8 @@ def build_ppo_model(
     vec_env: VecEnv,
     *,
     verbose: int = 1,
-) -> PPO:
-    """Build the configured untrained PPO policy.
+) -> PolicyModel:
+    """Build the configured untrained version-selected PPO policy.
 
     ``policy`` and ``net_arch`` are explicit RL training hyperparameters.  They
     describe the optimizer's artificial network and must never be used as human
@@ -103,22 +125,49 @@ def build_ppo_model(
     if not isinstance(cfg, ExperimentConfig):
         raise TypeError("cfg must be an ExperimentConfig")
     if cfg.training.policy != "MlpPolicy":
-        raise ValueError("training.policy must be 'MlpPolicy' in env v1")
-    return PPO(
-        # Keep the literal after strict validation so the source-tree audit can
-        # prove that new mode contains exactly one supported policy class.
-        "MlpPolicy",
-        vec_env,
-        policy_kwargs={"net_arch": list(cfg.training.net_arch)},
-        learning_rate=cfg.training.learning_rate,
-        gamma=cfg.training.gamma,
-        n_steps=cfg.training.n_steps,
-        batch_size=cfg.training.batch_size,
-        n_epochs=cfg.training.n_epochs,
-        ent_coef=cfg.training.ent_coef,
-        seed=cfg.training.seed,
-        device=cfg.training.device,
-        verbose=verbose,
+        raise ValueError("training.policy must be 'MlpPolicy'")
+    common_kwargs = {
+        "policy_kwargs": {"net_arch": list(cfg.training.net_arch)},
+        "learning_rate": cfg.training.learning_rate,
+        "gamma": cfg.training.gamma,
+        "n_steps": cfg.training.n_steps,
+        "batch_size": cfg.training.batch_size,
+        "n_epochs": cfg.training.n_epochs,
+        "ent_coef": cfg.training.ent_coef,
+        "seed": cfg.training.seed,
+        "device": cfg.training.device,
+        "verbose": verbose,
+    }
+    if cfg.environment_semantics_version == "v1":
+        # Keep the literal after strict validation so the v1 source-tree audit
+        # continues to see the same frozen base-PPO construction.
+        return PPO("MlpPolicy", vec_env, **common_kwargs)
+    if cfg.environment_semantics_version == "v2_ideal":
+        return MaskablePPO("MlpPolicy", vec_env, **common_kwargs)
+    raise ValueError(
+        "unsupported environment_semantics_version for training: "
+        f"{cfg.environment_semantics_version!r}"
+    )
+
+
+def load_ppo_model(
+    cfg: ExperimentConfig,
+    checkpoint: str | Path,
+    *,
+    device: str | None = None,
+) -> PolicyModel:
+    """Reload a checkpoint with the algorithm selected by environment semantics."""
+
+    if not isinstance(cfg, ExperimentConfig):
+        raise TypeError("cfg must be an ExperimentConfig")
+    resolved_device = cfg.training.device if device is None else device
+    if cfg.environment_semantics_version == "v1":
+        return PPO.load(checkpoint, device=resolved_device)
+    if cfg.environment_semantics_version == "v2_ideal":
+        return MaskablePPO.load(checkpoint, device=resolved_device)
+    raise ValueError(
+        "unsupported environment_semantics_version for checkpoint loading: "
+        f"{cfg.environment_semantics_version!r}"
     )
 
 
@@ -189,4 +238,11 @@ def train_ppo(
         actual_total_timesteps=int(model.num_timesteps),
         rollout_size=rollout_size,
         partial_rollout_discarded=(target % rollout_size != 0),
+        training_environment_steps=callback.environment_steps,
+        training_invalid_action_count=callback.invalid_actions,
+        training_invalid_action_rate=(
+            callback.invalid_actions / callback.environment_steps
+            if callback.environment_steps
+            else 0.0
+        ),
     )

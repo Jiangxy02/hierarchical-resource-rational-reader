@@ -1,9 +1,11 @@
 """Evaluate deterministic fixed policies and a seeded uniform-random policy.
 
 The evaluators are task-agnostic: task behavior comes entirely from the supplied
-``ExperimentConfig``.  ``selective_skip`` uses only the next word's extracted
-``preview_predictability`` and ``has_preview`` flag, with a default threshold of
-0.5.  ``stop_when_satisfied`` reads until its current all-word belief mean reaches
+``ExperimentConfig``.  In v1, ``selective_skip`` uses only the next word's
+extracted ``preview_predictability`` and ``has_preview`` flag; in v2 it uses the
+configured causal placeholder quality and effective preview flag.  Its default
+threshold is 0.5.  ``stop_when_satisfied`` reads until its current versioned
+comprehension score reaches
 the satisficing threshold; it never inspects future word truth.  Its provisional
 default 0.40 was selected in T4b2 on this environment's arithmetic-mean bounded
 belief scale, replacing the unreachable earlier evaluator default 0.60.  It
@@ -23,6 +25,7 @@ import json
 from statistics import fmean, median
 from typing import Any
 
+import numpy as np
 from numpy.random import Generator, default_rng
 
 from sentence_rr.configs.schema import ExperimentConfig, load_config
@@ -58,7 +61,7 @@ def _all_read(
     satisficing_threshold: float,
 ) -> Action:
     del rng, selective_threshold, satisficing_threshold
-    return Action.READ if env.idx < env.sentence_len - 1 else Action.STOP
+    return Action.READ if bool(env.action_masks()[Action.READ]) else Action.STOP
 
 
 def _all_skip(
@@ -68,9 +71,10 @@ def _all_skip(
     satisficing_threshold: float,
 ) -> Action:
     del rng, selective_threshold, satisficing_threshold
-    if env.idx + 2 <= env.sentence_len - 1:
+    mask = env.action_masks()
+    if bool(mask[Action.SKIP]):
         return Action.SKIP
-    if env.idx + 1 <= env.sentence_len - 1:
+    if bool(mask[Action.READ]):
         return Action.READ
     return Action.STOP
 
@@ -85,16 +89,22 @@ def _selective_skip(
     if env.current_sentence is None:
         raise RuntimeError("policy requires a reset environment")
     next_index = env.idx + 1
-    skip_is_spatially_valid = env.idx + 2 <= env.sentence_len - 1
+    skip_is_spatially_valid = bool(env.action_masks()[Action.SKIP])
     has_preview = (
         next_index <= env.sentence_len - 1
-        and bool(env.current_sentence["has_preview"][next_index])
+        and bool(env.effective_has_preview[next_index])
     )
-    predictable = (
-        next_index <= env.sentence_len - 1
-        and float(env.current_sentence["preview_predictability"][next_index])
-        >= selective_threshold
-    )
+    if env.environment_semantics_version == "v1":
+        predictable = (
+            next_index <= env.sentence_len - 1
+            and float(env.current_sentence["preview_predictability"][next_index])
+            >= selective_threshold
+        )
+    else:
+        predictable = (
+            next_index <= env.sentence_len - 1
+            and float(env.preview_qualities[next_index]) >= selective_threshold
+        )
     if skip_is_spatially_valid and has_preview and predictable:
         return Action.SKIP
     if next_index <= env.sentence_len - 1:
@@ -108,7 +118,7 @@ def _stop_when_satisfied(
     selective_threshold: float,
     satisficing_threshold: float,
 ) -> Action:
-    """READ until the agent's current belief mean is sufficient, then STOP."""
+    """READ until the versioned comprehension score is sufficient, then STOP."""
 
     del rng, selective_threshold
     current_comprehension = env._terminal_comprehension()
@@ -126,8 +136,9 @@ def _random_policy(
     selective_threshold: float,
     satisficing_threshold: float,
 ) -> Action:
-    del env, selective_threshold, satisficing_threshold
-    return Action(int(rng.integers(0, len(Action))))
+    del selective_threshold, satisficing_threshold
+    legal_actions = np.flatnonzero(env.action_masks())
+    return Action(int(legal_actions[int(rng.integers(0, legal_actions.size))]))
 
 
 _POLICIES: dict[str, Policy] = {
@@ -189,7 +200,10 @@ def _resolve_sentence_ids(
     num_sentences: int,
     sentence_ids: Sequence[str] | None,
 ) -> list[str]:
-    available = load_split(split, str(config.data["split_manifest_path"]))
+    if config.data["dataset_source"] == "micro":
+        available = [f"micro:{config.data['micro_task_name']}"]
+    else:
+        available = load_split(split, str(config.data["split_manifest_path"]))
     if sentence_ids is not None:
         selected = [str(identifier) for identifier in sentence_ids]
         if not selected:
@@ -254,6 +268,9 @@ def evaluate_baselines(
         selector = _POLICIES[policy_name]
         returns: list[float] = []
         coverages: list[float] = []
+        frontier_coverages: list[float] = []
+        cursor_positions: list[float] = []
+        information_coverages: list[float] = []
         comprehensions: list[float] = []
         step_counts: list[float] = []
         skip_rates: list[float] = []
@@ -285,6 +302,9 @@ def evaluate_baselines(
             returns.append(episode_return)
             episode_returns[sentence_id] = episode_return
             coverages.append(float(info["coverage"]))
+            frontier_coverages.append(float(info["frontier_coverage"]))
+            cursor_positions.append(float(info["cursor_position"]))
+            information_coverages.append(float(info["information_coverage"]))
             comprehensions.append(float(info["terminal_comprehension"]))
             step_counts.append(float(info["steps"]))
             skip_rates.append(
@@ -297,6 +317,10 @@ def evaluate_baselines(
             "mean_return": float(fmean(returns)),
             "median_return": float(median(returns)),
             "coverage": float(fmean(coverages)),
+            "frontier_coverage": float(fmean(frontier_coverages)),
+            "cursor_position": float(fmean(cursor_positions)),
+            "information_coverage": float(fmean(information_coverages)),
+            "comprehension_score": float(fmean(comprehensions)),
             "terminal_comprehension": float(fmean(comprehensions)),
             "mean_steps": float(fmean(step_counts)),
             "skip_rate": float(fmean(skip_rates)),
@@ -332,8 +356,10 @@ def format_table(result: dict[str, Any]) -> str:
         "policy",
         "mean_return",
         "median_return",
-        "coverage",
-        "terminal_comp",
+        "frontier",
+        "cursor",
+        "information",
+        "comprehension",
         "mean_steps",
         "skip_rate",
     )
@@ -347,8 +373,10 @@ def format_table(result: dict[str, Any]) -> str:
                 name,
                 f"{values['mean_return']:.6f}",
                 f"{values['median_return']:.6f}",
-                f"{values['coverage']:.6f}",
-                f"{values['terminal_comprehension']:.6f}",
+                f"{values['frontier_coverage']:.6f}",
+                f"{values['cursor_position']:.6f}",
+                f"{values['information_coverage']:.6f}",
+                f"{values['comprehension_score']:.6f}",
                 f"{values['mean_steps']:.3f}",
                 f"{values['skip_rate']:.6f}",
             )

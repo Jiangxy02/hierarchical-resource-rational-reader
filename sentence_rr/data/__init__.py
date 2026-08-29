@@ -5,6 +5,7 @@ from sentence_rr.data.sentences import (
     load_sentence_map,
     load_sentences,
 )
+from sentence_rr.data.micro_tasks import load_micro_task, list_micro_tasks
 
 
 def load_split(name: str, manifest_path=None):
@@ -14,4 +15,11 @@ def load_split(name: str, manifest_path=None):
 
     return _load_split(name, manifest_path)
 
-__all__ = ["DEFAULT_DATASET_PATH", "load_sentence_map", "load_sentences", "load_split"]
+__all__ = [
+    "DEFAULT_DATASET_PATH",
+    "list_micro_tasks",
+    "load_micro_task",
+    "load_sentence_map",
+    "load_sentences",
+    "load_split",
+]

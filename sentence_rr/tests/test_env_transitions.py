@@ -44,6 +44,8 @@ def test_observation_shape_dtype_and_bounds_on_reset_and_step() -> None:
     env = _env()
     observation, _ = env.reset(seed=1, options={"sentence_idx": 0})
     assert env.current_sentence is not None
+    assert env.environment_semantics_version == "v1"
+    assert env.observation_schema_version == "srr-obs-v1"
     assert observation.shape == (9,)
     assert observation.dtype == np.float32
     assert env.observation_space.contains(observation)
@@ -73,10 +75,11 @@ def test_read_moves_one_word_and_uses_read_evidence() -> None:
     assert not terminated and not truncated
 
 
-def test_skip_crosses_one_word_lands_two_ahead_and_updates_both() -> None:
+def test_v1_skip_crosses_one_word_lands_two_ahead_and_updates_both() -> None:
     env = _env()
     env.reset(seed=1, options={"sentence_idx": 0})
     assert env.current_sentence is not None
+    assert env.environment_semantics_version == "v1"
     preview_truth = env.current_sentence["preview_integration_probability"][0]
     landing_truth = env.current_sentence["ranked_word_integration_probability"][1]
     _, _, terminated, truncated, info = env.step(Action.SKIP)
@@ -171,6 +174,7 @@ def test_step_limit_truncates_without_terminating() -> None:
     )
     env = SentenceResourceRationalEnv(config)
     env.reset(seed=1, options={"sentence_idx": 0})
+    assert env.action_masks()[Action.REGRESS] == np.bool_(False)
     for step_index in range(10):
         _, _, terminated, truncated, info = env.step(Action.REGRESS)
         if step_index < 9:

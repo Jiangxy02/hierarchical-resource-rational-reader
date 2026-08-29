@@ -6,13 +6,12 @@ import argparse
 import json
 from pathlib import Path
 
-from stable_baselines3 import PPO
-
 from sentence_rr.configs.schema import load_config
 from sentence_rr.envs.sentence_rr_env import SentenceResourceRationalEnv
 from sentence_rr.evaluation.metrics import compute_behavior_metrics
 from sentence_rr.evaluation.rollout import rollout
 from sentence_rr.evaluation.run_io import write_run_artifacts
+from sentence_rr.training.train_ppo import load_ppo_model
 
 
 VALID_SPLITS = ("train", "validation", "test")
@@ -36,7 +35,7 @@ def main() -> int:
     checkpoint = args.checkpoint.expanduser().resolve()
     if not checkpoint.is_file():
         raise FileNotFoundError(f"checkpoint does not exist: {checkpoint}")
-    model = PPO.load(checkpoint, device=cfg.training.device)
+    model = load_ppo_model(cfg, checkpoint)
     env = SentenceResourceRationalEnv(cfg, split=args.split)
     try:
         episode_logs = rollout(

@@ -1,0 +1,1008 @@
+{
+  "generated_at": "2026-08-29T15:43:38+08:00",
+  "config": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/configs/ideal_rational_reader.yaml",
+  "config_sha256": "1547a798cf481d36f9f244cf5069359750c5b4a4754d9ee915baa46585f5f495",
+  "protocol": {
+    "split": "test",
+    "sentences": "all 60 test sentence IDs exactly once in manifest order per seed",
+    "deterministic": true,
+    "preview_strength": 0.75,
+    "theoretical_q_threshold": 0.5997666666666667,
+    "threshold_rule": "READ below q*, SKIP above q* when preview exists"
+  },
+  "seeds": {
+    "42": {
+      "episodes_completed": 60,
+      "action_counts": {
+        "read": 698,
+        "skip": 644,
+        "regress": 10,
+        "stop": 60,
+        "invalid": 0
+      },
+      "read_rate": {
+        "value": 0.5201192250372578,
+        "numerator": 698,
+        "denominator": 1342,
+        "definition": "valid READ / (valid READ + valid SKIP) forward decisions"
+      },
+      "skip_rate_forward_only": {
+        "value": 0.4798807749627422,
+        "numerator": 644,
+        "denominator": 1342,
+        "definition": "valid SKIP / (valid READ + valid SKIP) forward decisions"
+      },
+      "preview_quality_by_forward_action": {
+        "skipped_words": {
+          "n": 644,
+          "mean": 0.7740536459987146,
+          "median": 0.8567478403900504,
+          "sample_std": 0.14827724475781184,
+          "min": 0.3778247202786272,
+          "q1": 0.7145685862839647,
+          "q3": 0.8784205046101242,
+          "max": 0.9078607371039285
+        },
+        "read_words": {
+          "n": 698,
+          "mean": 0.21521242813039,
+          "median": 0.18901873857518126,
+          "sample_std": 0.1320985883836492,
+          "min": 0.05123670213447444,
+          "q1": 0.11910257903154292,
+          "q3": 0.2920472792329956,
+          "max": 0.9167752533092909
+        }
+      },
+      "two_group_statistic": {
+        "mean_difference_skip_minus_read": 0.5588412178683246,
+        "cohens_d_skip_minus_read": 3.989007916679302,
+        "status": "defined with sample-standard-deviation pooled effect size"
+      },
+      "no_preview_words_read_rate": {
+        "conditional_on_reached_forward_decision": {
+          "numerator": 144,
+          "denominator": 144,
+          "value": 1.0
+        },
+        "across_all_test_tokens": {
+          "numerator": 144,
+          "denominator": 144,
+          "value": 1.0
+        }
+      },
+      "empirical_decision_threshold": {
+        "estimated_q_threshold": 0.40594736531871756,
+        "best_threshold_interval": [
+          0.40538239861764214,
+          0.40651233201979303
+        ],
+        "fit_accuracy": 0.9807852965747702,
+        "states": 1197,
+        "read_below_threshold": 538,
+        "read_at_or_above_threshold": 15,
+        "skip_below_threshold": 8,
+        "skip_at_or_above_threshold": 636,
+        "status": "estimated by maximum-accuracy monotone threshold on preview-available forward decisions",
+        "theoretical_q_threshold": 0.5997666666666667,
+        "difference_empirical_minus_theoretical": -0.1938193013479491
+      },
+      "q_action_histogram": [
+        {
+          "q_min_inclusive": 0.0,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.1,
+          "read": 119,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.1,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.2,
+          "read": 281,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.2,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.30000000000000004,
+          "read": 151,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.30000000000000004,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.4,
+          "read": 101,
+          "skip": 3,
+          "skip_fraction": 0.028846153846153848
+        },
+        {
+          "q_min_inclusive": 0.4,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.5,
+          "read": 31,
+          "skip": 61,
+          "skip_fraction": 0.6630434782608695
+        },
+        {
+          "q_min_inclusive": 0.5,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.6000000000000001,
+          "read": 3,
+          "skip": 56,
+          "skip_fraction": 0.9491525423728814
+        },
+        {
+          "q_min_inclusive": 0.6000000000000001,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.7000000000000001,
+          "read": 1,
+          "skip": 40,
+          "skip_fraction": 0.975609756097561
+        },
+        {
+          "q_min_inclusive": 0.7000000000000001,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.8,
+          "read": 2,
+          "skip": 65,
+          "skip_fraction": 0.9701492537313433
+        },
+        {
+          "q_min_inclusive": 0.8,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.9,
+          "read": 6,
+          "skip": 391,
+          "skip_fraction": 0.9848866498740554
+        },
+        {
+          "q_min_inclusive": 0.9,
+          "q_max_inclusive": 1.0,
+          "q_max_exclusive": null,
+          "read": 3,
+          "skip": 28,
+          "skip_fraction": 0.9032258064516129
+        }
+      ],
+      "selectivity_supported": true,
+      "behavior_metrics": {
+        "num_episodes": 60,
+        "skip_rate": {
+          "value": 0.47633136094674555,
+          "numerator": 644.0,
+          "denominator": 1352.0,
+          "definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+        },
+        "regression_rate": {
+          "value": 0.0073964497041420114,
+          "numerator": 10.0,
+          "denominator": 1352.0,
+          "definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+        },
+        "mean_episode_steps": {
+          "value": 23.533333333333335,
+          "numerator": 1412.0,
+          "denominator": 60.0,
+          "definition": "Sum of environment steps, including STOP and invalid actions, divided by the number of completed episodes."
+        },
+        "stop_position": {
+          "value": 1.0,
+          "numerator": 60.0,
+          "denominator": 60.0,
+          "definition": "Sum across episodes of the normalized final cursor position (cursor_index + 1) / sentence_len divided by episode count. This is the end position for truncated episodes and is 0 for STOP before word 0."
+        },
+        "frontier_coverage": {
+          "value": 1.0,
+          "numerator": 1332.0,
+          "denominator": 1332.0,
+          "definition": "Total true entries in the terminal ever_reached bitmaps divided by total sentence word positions; this monotone reach metric is never used as v2 comprehension."
+        },
+        "cursor_position": {
+          "value": 1.0,
+          "numerator": 60.0,
+          "denominator": 60.0,
+          "definition": "Mean across episodes of the terminal normalized cursor position (cursor_index + 1) / sentence_len; unlike frontier coverage this can decrease after REGRESS."
+        },
+        "information_coverage": {
+          "value": 0.802240007668868,
+          "numerator": 1068.5836902149322,
+          "denominator": 1332.0,
+          "definition": "Sum of terminal task-relevance-weighted acquired information divided by the sum of task relevance weights."
+        },
+        "comprehension_score": {
+          "value": 0.802240007668868,
+          "numerator": 1068.5836902149322,
+          "denominator": 1332.0,
+          "definition": "Versioned terminal comprehension: v1 posterior-belief mean; v2 task-weighted information coverage."
+        },
+        "coverage": {
+          "value": 0.802240007668868,
+          "numerator": 1068.5836902149322,
+          "denominator": 1332.0,
+          "definition": "Compatibility alias: v1 terminal belief>0 position coverage; v2 information coverage."
+        },
+        "terminal_comprehension": {
+          "value": 0.802240007668868,
+          "numerator": 1068.5836902149322,
+          "denominator": 1332.0,
+          "definition": "Compatibility alias for comprehension_score: v1 is the word-weighted posterior-belief mean; v2 is task-weighted information coverage."
+        },
+        "episode_return": {
+          "value": 16.78506062953107,
+          "numerator": 1007.1036377718642,
+          "denominator": 60.0,
+          "definition": "Sum of undiscounted episode returns divided by the number of completed episodes."
+        },
+        "skip_on_no_preview_rate": {
+          "value": 0.0,
+          "numerator": 0.0,
+          "denominator": 644.0,
+          "definition": "Total valid SKIP actions crossing a word with no preview candidates divided by total valid SKIP actions; defined as 0 when there are no skips."
+        },
+        "invalid_action_rate": {
+          "value": 0.0,
+          "numerator": 0.0,
+          "denominator": 1412.0,
+          "definition": "Total invalid actions divided by total environment steps across episodes."
+        },
+        "truncation_rate": {
+          "value": 0.0,
+          "numerator": 0.0,
+          "denominator": 60.0,
+          "definition": "Number of truncated episodes divided by the number of completed episodes."
+        }
+      },
+      "seed": 42,
+      "checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_42/ideal_rational/model.zip",
+      "checkpoint_sha256": "11ce8c91d245bf856cd79b2fcc1f618ca6dd41a01279815d3494e3507307146a",
+      "checkpoint_reload": {
+        "passed": true,
+        "algorithm": "MaskablePPO",
+        "episodes_completed": 5
+      },
+      "training": {
+        "requested_total_timesteps": 20480,
+        "actual_total_timesteps": 20480,
+        "rollout_size": 2048,
+        "partial_rollout_discarded": false,
+        "environment_step_count": 20480,
+        "invalid_action_count": 0,
+        "invalid_action_rate": 0.0,
+        "curve_definition": "One entry per completed PPO rollout; ep_rew_mean is the mean Monitor episode return in SB3's rolling episode buffer."
+      },
+      "micro_agreement": {
+        "matching_states": 16,
+        "compared_states": 20,
+        "value": 0.8,
+        "meets_threshold": false
+      },
+      "long_agreement": {
+        "matching_states": 39,
+        "compared_states": 42,
+        "value": 0.9285714285714286,
+        "meets_threshold": true
+      }
+    },
+    "43": {
+      "episodes_completed": 60,
+      "action_counts": {
+        "read": 740,
+        "skip": 592,
+        "regress": 0,
+        "stop": 60,
+        "invalid": 0
+      },
+      "read_rate": {
+        "value": 0.5555555555555556,
+        "numerator": 740,
+        "denominator": 1332,
+        "definition": "valid READ / (valid READ + valid SKIP) forward decisions"
+      },
+      "skip_rate_forward_only": {
+        "value": 0.4444444444444444,
+        "numerator": 592,
+        "denominator": 1332,
+        "definition": "valid SKIP / (valid READ + valid SKIP) forward decisions"
+      },
+      "preview_quality_by_forward_action": {
+        "skipped_words": {
+          "n": 592,
+          "mean": 0.8020475975930973,
+          "median": 0.8567478403900504,
+          "sample_std": 0.11825953780390655,
+          "min": 0.4096106569715153,
+          "q1": 0.7820866706839367,
+          "q3": 0.8784205046101242,
+          "max": 0.9078607371039285
+        },
+        "read_words": {
+          "n": 740,
+          "mean": 0.23057564277380546,
+          "median": 0.18901873857518126,
+          "sample_std": 0.1400372229706668,
+          "min": 0.05123670213447444,
+          "q1": 0.12357767960095112,
+          "q3": 0.3078296981376523,
+          "max": 0.9167752533092909
+        }
+      },
+      "two_group_statistic": {
+        "mean_difference_skip_minus_read": 0.5714719548192918,
+        "cohens_d_skip_minus_read": 4.36876988727418,
+        "status": "defined with sample-standard-deviation pooled effect size"
+      },
+      "no_preview_words_read_rate": {
+        "conditional_on_reached_forward_decision": {
+          "numerator": 144,
+          "denominator": 144,
+          "value": 1.0
+        },
+        "across_all_test_tokens": {
+          "numerator": 144,
+          "denominator": 144,
+          "value": 1.0
+        }
+      },
+      "empirical_decision_threshold": {
+        "estimated_q_threshold": 0.4726268421496672,
+        "best_threshold_interval": [
+          0.461433854770655,
+          0.4838198295286794
+        ],
+        "fit_accuracy": 0.9789562289562289,
+        "states": 1188,
+        "read_below_threshold": 580,
+        "read_at_or_above_threshold": 16,
+        "skip_below_threshold": 9,
+        "skip_at_or_above_threshold": 583,
+        "status": "estimated by maximum-accuracy monotone threshold on preview-available forward decisions",
+        "theoretical_q_threshold": 0.5997666666666667,
+        "difference_empirical_minus_theoretical": -0.12713982451699946
+      },
+      "q_action_histogram": [
+        {
+          "q_min_inclusive": 0.0,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.1,
+          "read": 118,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.1,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.2,
+          "read": 279,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.2,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.30000000000000004,
+          "read": 148,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.30000000000000004,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.4,
+          "read": 103,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.4,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.5,
+          "read": 70,
+          "skip": 20,
+          "skip_fraction": 0.2222222222222222
+        },
+        {
+          "q_min_inclusive": 0.5,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.6000000000000001,
+          "read": 11,
+          "skip": 48,
+          "skip_fraction": 0.8135593220338984
+        },
+        {
+          "q_min_inclusive": 0.6000000000000001,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.7000000000000001,
+          "read": 1,
+          "skip": 40,
+          "skip_fraction": 0.975609756097561
+        },
+        {
+          "q_min_inclusive": 0.7000000000000001,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.8,
+          "read": 2,
+          "skip": 65,
+          "skip_fraction": 0.9701492537313433
+        },
+        {
+          "q_min_inclusive": 0.8,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.9,
+          "read": 6,
+          "skip": 391,
+          "skip_fraction": 0.9848866498740554
+        },
+        {
+          "q_min_inclusive": 0.9,
+          "q_max_inclusive": 1.0,
+          "q_max_exclusive": null,
+          "read": 2,
+          "skip": 28,
+          "skip_fraction": 0.9333333333333333
+        }
+      ],
+      "selectivity_supported": true,
+      "behavior_metrics": {
+        "num_episodes": 60,
+        "skip_rate": {
+          "value": 0.4444444444444444,
+          "numerator": 592.0,
+          "denominator": 1332.0,
+          "definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+        },
+        "regression_rate": {
+          "value": 0.0,
+          "numerator": 0.0,
+          "denominator": 1332.0,
+          "definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+        },
+        "mean_episode_steps": {
+          "value": 23.2,
+          "numerator": 1392.0,
+          "denominator": 60.0,
+          "definition": "Sum of environment steps, including STOP and invalid actions, divided by the number of completed episodes."
+        },
+        "stop_position": {
+          "value": 1.0,
+          "numerator": 60.0,
+          "denominator": 60.0,
+          "definition": "Sum across episodes of the normalized final cursor position (cursor_index + 1) / sentence_len divided by episode count. This is the end position for truncated episodes and is 0 for STOP before word 0."
+        },
+        "frontier_coverage": {
+          "value": 1.0,
+          "numerator": 1332.0,
+          "denominator": 1332.0,
+          "definition": "Total true entries in the terminal ever_reached bitmaps divided by total sentence word positions; this monotone reach metric is never used as v2 comprehension."
+        },
+        "cursor_position": {
+          "value": 1.0,
+          "numerator": 60.0,
+          "denominator": 60.0,
+          "definition": "Mean across episodes of the terminal normalized cursor position (cursor_index + 1) / sentence_len; unlike frontier coverage this can decrease after REGRESS."
+        },
+        "information_coverage": {
+          "value": 0.8229047547532549,
+          "numerator": 1096.1091333313354,
+          "denominator": 1332.0,
+          "definition": "Sum of terminal task-relevance-weighted acquired information divided by the sum of task relevance weights."
+        },
+        "comprehension_score": {
+          "value": 0.8229047547532549,
+          "numerator": 1096.1091333313354,
+          "denominator": 1332.0,
+          "definition": "Versioned terminal comprehension: v1 posterior-belief mean; v2 task-weighted information coverage."
+        },
+        "coverage": {
+          "value": 0.8229047547532549,
+          "numerator": 1096.1091333313354,
+          "denominator": 1332.0,
+          "definition": "Compatibility alias: v1 terminal belief>0 position coverage; v2 information coverage."
+        },
+        "terminal_comprehension": {
+          "value": 0.8229047547532549,
+          "numerator": 1096.1091333313354,
+          "denominator": 1332.0,
+          "definition": "Compatibility alias for comprehension_score: v1 is the word-weighted posterior-belief mean; v2 is task-weighted information coverage."
+        },
+        "episode_return": {
+          "value": 17.755889374745017,
+          "numerator": 1065.353362484701,
+          "denominator": 60.0,
+          "definition": "Sum of undiscounted episode returns divided by the number of completed episodes."
+        },
+        "skip_on_no_preview_rate": {
+          "value": 0.0,
+          "numerator": 0.0,
+          "denominator": 592.0,
+          "definition": "Total valid SKIP actions crossing a word with no preview candidates divided by total valid SKIP actions; defined as 0 when there are no skips."
+        },
+        "invalid_action_rate": {
+          "value": 0.0,
+          "numerator": 0.0,
+          "denominator": 1392.0,
+          "definition": "Total invalid actions divided by total environment steps across episodes."
+        },
+        "truncation_rate": {
+          "value": 0.0,
+          "numerator": 0.0,
+          "denominator": 60.0,
+          "definition": "Number of truncated episodes divided by the number of completed episodes."
+        }
+      },
+      "seed": 43,
+      "checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_43/ideal_rational/model.zip",
+      "checkpoint_sha256": "3a9120f50abcb04eacb751682f7dd84fb41d0d92213099d53e3d47e79ecde337",
+      "checkpoint_reload": {
+        "passed": true,
+        "algorithm": "MaskablePPO",
+        "episodes_completed": 5
+      },
+      "training": {
+        "requested_total_timesteps": 20480,
+        "actual_total_timesteps": 20480,
+        "rollout_size": 2048,
+        "partial_rollout_discarded": false,
+        "environment_step_count": 20480,
+        "invalid_action_count": 0,
+        "invalid_action_rate": 0.0,
+        "curve_definition": "One entry per completed PPO rollout; ep_rew_mean is the mean Monitor episode return in SB3's rolling episode buffer."
+      },
+      "micro_agreement": {
+        "matching_states": 19,
+        "compared_states": 20,
+        "value": 0.95,
+        "meets_threshold": true
+      },
+      "long_agreement": {
+        "matching_states": 42,
+        "compared_states": 42,
+        "value": 1.0,
+        "meets_threshold": true
+      }
+    },
+    "44": {
+      "episodes_completed": 60,
+      "action_counts": {
+        "read": 849,
+        "skip": 483,
+        "regress": 0,
+        "stop": 60,
+        "invalid": 0
+      },
+      "read_rate": {
+        "value": 0.6373873873873874,
+        "numerator": 849,
+        "denominator": 1332,
+        "definition": "valid READ / (valid READ + valid SKIP) forward decisions"
+      },
+      "skip_rate_forward_only": {
+        "value": 0.36261261261261263,
+        "numerator": 483,
+        "denominator": 1332,
+        "definition": "valid SKIP / (valid READ + valid SKIP) forward decisions"
+      },
+      "preview_quality_by_forward_action": {
+        "skipped_words": {
+          "n": 483,
+          "mean": 0.8513541290545491,
+          "median": 0.8745618611426376,
+          "sample_std": 0.04829432580964975,
+          "min": 0.6097063319992253,
+          "q1": 0.8270688134223921,
+          "q3": 0.8784205046101242,
+          "max": 0.9078607371039285
+        },
+        "read_words": {
+          "n": 849,
+          "mean": 0.2758941214303679,
+          "median": 0.22467570139343035,
+          "sample_std": 0.1787447163909968,
+          "min": 0.05123670213447444,
+          "q1": 0.12997579737443193,
+          "q3": 0.3781832167257159,
+          "max": 0.9167752533092909
+        }
+      },
+      "two_group_statistic": {
+        "mean_difference_skip_minus_read": 0.5754600076241811,
+        "cohens_d_skip_minus_read": 3.950768733365597,
+        "status": "defined with sample-standard-deviation pooled effect size"
+      },
+      "no_preview_words_read_rate": {
+        "conditional_on_reached_forward_decision": {
+          "numerator": 144,
+          "denominator": 144,
+          "value": 1.0
+        },
+        "across_all_test_tokens": {
+          "numerator": 144,
+          "denominator": 144,
+          "value": 1.0
+        }
+      },
+      "empirical_decision_threshold": {
+        "estimated_q_threshold": 0.6915811584112974,
+        "best_threshold_interval": [
+          0.6915811584112974,
+          0.6915811584112974
+        ],
+        "fit_accuracy": 0.9848484848484849,
+        "states": 1188,
+        "read_below_threshold": 693,
+        "read_at_or_above_threshold": 12,
+        "skip_below_threshold": 6,
+        "skip_at_or_above_threshold": 477,
+        "status": "estimated by maximum-accuracy monotone threshold on preview-available forward decisions",
+        "theoretical_q_threshold": 0.5997666666666667,
+        "difference_empirical_minus_theoretical": 0.09181449174463074
+      },
+      "q_action_histogram": [
+        {
+          "q_min_inclusive": 0.0,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.1,
+          "read": 118,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.1,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.2,
+          "read": 279,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.2,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.30000000000000004,
+          "read": 148,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.30000000000000004,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.4,
+          "read": 103,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.4,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.5,
+          "read": 90,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.5,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.6000000000000001,
+          "read": 59,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.6000000000000001,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.7000000000000001,
+          "read": 32,
+          "skip": 9,
+          "skip_fraction": 0.21951219512195122
+        },
+        {
+          "q_min_inclusive": 0.7000000000000001,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.8,
+          "read": 12,
+          "skip": 55,
+          "skip_fraction": 0.8208955223880597
+        },
+        {
+          "q_min_inclusive": 0.8,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.9,
+          "read": 6,
+          "skip": 391,
+          "skip_fraction": 0.9848866498740554
+        },
+        {
+          "q_min_inclusive": 0.9,
+          "q_max_inclusive": 1.0,
+          "q_max_exclusive": null,
+          "read": 2,
+          "skip": 28,
+          "skip_fraction": 0.9333333333333333
+        }
+      ],
+      "selectivity_supported": true,
+      "behavior_metrics": {
+        "num_episodes": 60,
+        "skip_rate": {
+          "value": 0.36261261261261263,
+          "numerator": 483.0,
+          "denominator": 1332.0,
+          "definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+        },
+        "regression_rate": {
+          "value": 0.0,
+          "numerator": 0.0,
+          "denominator": 1332.0,
+          "definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+        },
+        "mean_episode_steps": {
+          "value": 23.2,
+          "numerator": 1392.0,
+          "denominator": 60.0,
+          "definition": "Sum of environment steps, including STOP and invalid actions, divided by the number of completed episodes."
+        },
+        "stop_position": {
+          "value": 1.0,
+          "numerator": 60.0,
+          "denominator": 60.0,
+          "definition": "Sum across episodes of the normalized final cursor position (cursor_index + 1) / sentence_len divided by episode count. This is the end position for truncated episodes and is 0 for STOP before word 0."
+        },
+        "frontier_coverage": {
+          "value": 1.0,
+          "numerator": 1332.0,
+          "denominator": 1332.0,
+          "definition": "Total true entries in the terminal ever_reached bitmaps divided by total sentence word positions; this monotone reach metric is never used as v2 comprehension."
+        },
+        "cursor_position": {
+          "value": 1.0,
+          "numerator": 60.0,
+          "denominator": 60.0,
+          "definition": "Mean across episodes of the terminal normalized cursor position (cursor_index + 1) / sentence_len; unlike frontier coverage this can decrease after REGRESS."
+        },
+        "information_coverage": {
+          "value": 0.8689211961336414,
+          "numerator": 1157.4030332500104,
+          "denominator": 1332.0,
+          "definition": "Sum of terminal task-relevance-weighted acquired information divided by the sum of task relevance weights."
+        },
+        "comprehension_score": {
+          "value": 0.8689211961336414,
+          "numerator": 1157.4030332500104,
+          "denominator": 1332.0,
+          "definition": "Versioned terminal comprehension: v1 posterior-belief mean; v2 task-weighted information coverage."
+        },
+        "coverage": {
+          "value": 0.8689211961336414,
+          "numerator": 1157.4030332500104,
+          "denominator": 1332.0,
+          "definition": "Compatibility alias: v1 terminal belief>0 position coverage; v2 information coverage."
+        },
+        "terminal_comprehension": {
+          "value": 0.8689211961336414,
+          "numerator": 1157.4030332500104,
+          "denominator": 1332.0,
+          "definition": "Compatibility alias for comprehension_score: v1 is the word-weighted posterior-belief mean; v2 is task-weighted information coverage."
+        },
+        "episode_return": {
+          "value": 18.48356860833368,
+          "numerator": 1109.014116500021,
+          "denominator": 60.0,
+          "definition": "Sum of undiscounted episode returns divided by the number of completed episodes."
+        },
+        "skip_on_no_preview_rate": {
+          "value": 0.0,
+          "numerator": 0.0,
+          "denominator": 483.0,
+          "definition": "Total valid SKIP actions crossing a word with no preview candidates divided by total valid SKIP actions; defined as 0 when there are no skips."
+        },
+        "invalid_action_rate": {
+          "value": 0.0,
+          "numerator": 0.0,
+          "denominator": 1392.0,
+          "definition": "Total invalid actions divided by total environment steps across episodes."
+        },
+        "truncation_rate": {
+          "value": 0.0,
+          "numerator": 0.0,
+          "denominator": 60.0,
+          "definition": "Number of truncated episodes divided by the number of completed episodes."
+        }
+      },
+      "seed": 44,
+      "checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_44/ideal_rational/model.zip",
+      "checkpoint_sha256": "a03cf2529999daf98b6215193a1f0ac0f576cf34038fd1924dfa8b6442eefbdb",
+      "checkpoint_reload": {
+        "passed": true,
+        "algorithm": "MaskablePPO",
+        "episodes_completed": 5
+      },
+      "training": {
+        "requested_total_timesteps": 20480,
+        "actual_total_timesteps": 20480,
+        "rollout_size": 2048,
+        "partial_rollout_discarded": false,
+        "environment_step_count": 20480,
+        "invalid_action_count": 0,
+        "invalid_action_rate": 0.0,
+        "curve_definition": "One entry per completed PPO rollout; ep_rew_mean is the mean Monitor episode return in SB3's rolling episode buffer."
+      },
+      "micro_agreement": {
+        "matching_states": 17,
+        "compared_states": 20,
+        "value": 0.85,
+        "meets_threshold": false
+      },
+      "long_agreement": {
+        "matching_states": 38,
+        "compared_states": 42,
+        "value": 0.9047619047619048,
+        "meets_threshold": true
+      }
+    }
+  },
+  "pooled": {
+    "action_counts": {
+      "read": 2287,
+      "skip": 1719,
+      "regress": 10,
+      "stop": 180,
+      "invalid": 0
+    },
+    "read_rate": {
+      "value": 0.5708936595107339,
+      "numerator": 2287,
+      "denominator": 4006,
+      "definition": "valid READ / (valid READ + valid SKIP) forward decisions"
+    },
+    "skip_rate_forward_only": {
+      "value": 0.4291063404892661,
+      "numerator": 1719,
+      "denominator": 4006,
+      "definition": "valid SKIP / (valid READ + valid SKIP) forward decisions"
+    },
+    "preview_quality_by_forward_action": {
+      "skipped_words": {
+        "n": 1719,
+        "mean": 0.8054140605768662,
+        "median": 0.8680261521577745,
+        "sample_std": 0.12107885915820966,
+        "min": 0.3778247202786272,
+        "q1": 0.7828727891217165,
+        "q3": 0.8784205046101242,
+        "max": 0.9078607371039285
+      },
+      "read_words": {
+        "n": 2287,
+        "mean": 0.24271025779711872,
+        "median": 0.19197019907727614,
+        "sample_std": 0.1555614361935708,
+        "min": 0.05123670213447444,
+        "q1": 0.12485542684453015,
+        "q3": 0.3158211456096737,
+        "max": 0.9167752533092909
+      }
+    },
+    "two_group_statistic": {
+      "mean_difference_skip_minus_read": 0.5627038027797474,
+      "cohens_d_skip_minus_read": 3.9683811031106906,
+      "status": "defined with sample-standard-deviation pooled effect size"
+    },
+    "no_preview_words_read_rate": {
+      "conditional_on_reached_forward_decision": {
+        "numerator": 432,
+        "denominator": 432,
+        "value": 1.0
+      },
+      "across_all_test_tokens": {
+        "numerator": 432,
+        "denominator": 432,
+        "value": 1.0
+      }
+    },
+    "empirical_decision_threshold": {
+      "estimated_q_threshold": 0.4726268421496672,
+      "best_threshold_interval": [
+        0.461433854770655,
+        0.4838198295286794
+      ],
+      "fit_accuracy": 0.9479429051217464,
+      "states": 3573,
+      "read_below_threshold": 1722,
+      "read_at_or_above_threshold": 132,
+      "skip_below_threshold": 54,
+      "skip_at_or_above_threshold": 1665,
+      "status": "estimated by maximum-accuracy monotone threshold on preview-available forward decisions",
+      "theoretical_q_threshold": 0.5997666666666667,
+      "difference_empirical_minus_theoretical": -0.12713982451699946
+    },
+    "q_action_histogram": [
+      {
+        "q_min_inclusive": 0.0,
+        "q_max_inclusive": null,
+        "q_max_exclusive": 0.1,
+        "read": 355,
+        "skip": 0,
+        "skip_fraction": 0.0
+      },
+      {
+        "q_min_inclusive": 0.1,
+        "q_max_inclusive": null,
+        "q_max_exclusive": 0.2,
+        "read": 839,
+        "skip": 0,
+        "skip_fraction": 0.0
+      },
+      {
+        "q_min_inclusive": 0.2,
+        "q_max_inclusive": null,
+        "q_max_exclusive": 0.30000000000000004,
+        "read": 447,
+        "skip": 0,
+        "skip_fraction": 0.0
+      },
+      {
+        "q_min_inclusive": 0.30000000000000004,
+        "q_max_inclusive": null,
+        "q_max_exclusive": 0.4,
+        "read": 307,
+        "skip": 3,
+        "skip_fraction": 0.00967741935483871
+      },
+      {
+        "q_min_inclusive": 0.4,
+        "q_max_inclusive": null,
+        "q_max_exclusive": 0.5,
+        "read": 191,
+        "skip": 81,
+        "skip_fraction": 0.2977941176470588
+      },
+      {
+        "q_min_inclusive": 0.5,
+        "q_max_inclusive": null,
+        "q_max_exclusive": 0.6000000000000001,
+        "read": 73,
+        "skip": 104,
+        "skip_fraction": 0.5875706214689266
+      },
+      {
+        "q_min_inclusive": 0.6000000000000001,
+        "q_max_inclusive": null,
+        "q_max_exclusive": 0.7000000000000001,
+        "read": 34,
+        "skip": 89,
+        "skip_fraction": 0.7235772357723578
+      },
+      {
+        "q_min_inclusive": 0.7000000000000001,
+        "q_max_inclusive": null,
+        "q_max_exclusive": 0.8,
+        "read": 16,
+        "skip": 185,
+        "skip_fraction": 0.9203980099502488
+      },
+      {
+        "q_min_inclusive": 0.8,
+        "q_max_inclusive": null,
+        "q_max_exclusive": 0.9,
+        "read": 18,
+        "skip": 1173,
+        "skip_fraction": 0.9848866498740554
+      },
+      {
+        "q_min_inclusive": 0.9,
+        "q_max_inclusive": 1.0,
+        "q_max_exclusive": null,
+        "read": 7,
+        "skip": 84,
+        "skip_fraction": 0.9230769230769231
+      }
+    ],
+    "selectivity_supported": true,
+    "seed_episode_pairs": 180
+  },
+  "all_seeds_selective": true,
+  "all_seeds_meet_micro_and_long_agreement": false
+}

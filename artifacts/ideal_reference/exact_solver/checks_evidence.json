@@ -1,0 +1,883 @@
+{
+  "A1": {
+    "initial_optimal_actions": [
+      "READ"
+    ],
+    "task": "single_word_no_preview"
+  },
+  "A2": {
+    "optimal_terminal_information_levels": [
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    "task": "three_all_relevant"
+  },
+  "A3": {
+    "all_skip_in_optimal_set": false,
+    "task": "three_all_relevant"
+  },
+  "A4": {
+    "immediate_stop_in_optimal_set": false,
+    "task": "three_all_relevant"
+  },
+  "B1": [
+    {
+      "optimal_sequence_witness": [
+        "READ",
+        "SKIP",
+        "READ",
+        "STOP"
+      ],
+      "preview_acquired_information": {
+        "decimal": 0.4875,
+        "exact": "39/80"
+      },
+      "preview_quality": {
+        "decimal": 0.65,
+        "exact": "13/20"
+      },
+      "state": {
+        "cursor": 0,
+        "ever_reached_bitmap": 1,
+        "ever_reached_bits": "001",
+        "info_levels": [
+          2,
+          0,
+          0
+        ],
+        "steps": 1,
+        "time_ms": 225,
+        "time_ticks": 45
+      },
+      "task": "one_low_relevance",
+      "understood_threshold": {
+        "decimal": 0.45,
+        "exact": "9/20"
+      },
+      "word": "aside",
+      "word_index": 1
+    },
+    {
+      "optimal_sequence_witness": [
+        "READ",
+        "SKIP",
+        "STOP"
+      ],
+      "preview_acquired_information": {
+        "decimal": 0.5625,
+        "exact": "9/16"
+      },
+      "preview_quality": {
+        "decimal": 0.75,
+        "exact": "3/4"
+      },
+      "state": {
+        "cursor": 0,
+        "ever_reached_bitmap": 1,
+        "ever_reached_bits": "01",
+        "info_levels": [
+          2,
+          0
+        ],
+        "steps": 1,
+        "time_ms": 225,
+        "time_ticks": 45
+      },
+      "task": "one_missing_preview",
+      "understood_threshold": {
+        "decimal": 0.45,
+        "exact": "9/20"
+      },
+      "word": "seen",
+      "word_index": 1
+    },
+    {
+      "optimal_sequence_witness": [
+        "SKIP",
+        "READ",
+        "STOP"
+      ],
+      "preview_acquired_information": {
+        "decimal": 0.5625,
+        "exact": "9/16"
+      },
+      "preview_quality": {
+        "decimal": 0.75,
+        "exact": "3/4"
+      },
+      "state": {
+        "cursor": -1,
+        "ever_reached_bitmap": 0,
+        "ever_reached_bits": "00",
+        "info_levels": [
+          0,
+          0
+        ],
+        "steps": 0,
+        "time_ms": 0,
+        "time_ticks": 0
+      },
+      "task": "one_valid_preview",
+      "understood_threshold": {
+        "decimal": 0.45,
+        "exact": "9/20"
+      },
+      "word": "seen",
+      "word_index": 0
+    },
+    {
+      "optimal_sequence_witness": [
+        "READ",
+        "SKIP",
+        "READ",
+        "STOP"
+      ],
+      "preview_acquired_information": {
+        "decimal": 0.525,
+        "exact": "21/40"
+      },
+      "preview_quality": {
+        "decimal": 0.7,
+        "exact": "7/10"
+      },
+      "state": {
+        "cursor": 0,
+        "ever_reached_bitmap": 1,
+        "ever_reached_bits": "001",
+        "info_levels": [
+          2,
+          0,
+          0
+        ],
+        "steps": 1,
+        "time_ms": 225,
+        "time_ticks": 45
+      },
+      "task": "skip_then_regress",
+      "understood_threshold": {
+        "decimal": 0.45,
+        "exact": "9/20"
+      },
+      "word": "after",
+      "word_index": 1
+    },
+    {
+      "optimal_sequence_witness": [
+        "SKIP",
+        "READ",
+        "READ",
+        "STOP"
+      ],
+      "preview_acquired_information": {
+        "decimal": 0.6,
+        "exact": "3/5"
+      },
+      "preview_quality": {
+        "decimal": 0.8,
+        "exact": "4/5"
+      },
+      "state": {
+        "cursor": -1,
+        "ever_reached_bitmap": 0,
+        "ever_reached_bits": "000",
+        "info_levels": [
+          0,
+          0,
+          0
+        ],
+        "steps": 0,
+        "time_ms": 0,
+        "time_ticks": 0
+      },
+      "task": "three_all_relevant",
+      "understood_threshold": {
+        "decimal": 0.45,
+        "exact": "9/20"
+      },
+      "word": "all",
+      "word_index": 0
+    }
+  ],
+  "B10": {
+    "criterion": "max optimal skip ratio - min optimal skip ratio <= 1/4",
+    "lengths": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "maximum_skip_ratio": {
+      "decimal": 0.5,
+      "exact": "1/2"
+    },
+    "minimum_skip_ratio": {
+      "decimal": 0.3333333333333333,
+      "exact": "1/3"
+    },
+    "satisfied": true,
+    "skip_ratio_interval_width": {
+      "decimal": 0.16666666666666666,
+      "exact": "1/6"
+    },
+    "threshold": {
+      "decimal": 0.25,
+      "exact": "1/4"
+    }
+  },
+  "B2": {
+    "has_preview": false,
+    "optimal_sequence_witness": [
+      "SKIP",
+      "READ",
+      "STOP"
+    ],
+    "required_full_level_in_every_optimal_terminal": true,
+    "state": {
+      "cursor": 0,
+      "ever_reached_bitmap": 1,
+      "ever_reached_bits": "01",
+      "info_levels": [
+        1,
+        0
+      ],
+      "steps": 1,
+      "time_ms": 30,
+      "time_ticks": 6
+    },
+    "task": "one_valid_preview",
+    "task_relevance_weight": {
+      "decimal": 1.0,
+      "exact": "1"
+    },
+    "word": "opaque",
+    "word_index": 1
+  },
+  "B3": {
+    "all_action_values": {
+      "REGRESS": {
+        "decimal": 1.32685,
+        "exact": "26537/20000"
+      },
+      "STOP": {
+        "decimal": -7.6,
+        "exact": "-38/5"
+      }
+    },
+    "best_non_regress_value": {
+      "decimal": -7.6,
+      "exact": "-38/5"
+    },
+    "reachable_prefix": [
+      "SKIP",
+      "SKIP",
+      "SKIP"
+    ],
+    "regress_advantage": {
+      "decimal": 8.92685,
+      "exact": "178537/20000"
+    },
+    "regress_value": {
+      "decimal": 1.32685,
+      "exact": "26537/20000"
+    },
+    "state": {
+      "cursor": 2,
+      "ever_reached_bitmap": 7,
+      "ever_reached_bits": "111",
+      "info_levels": [
+        1,
+        1,
+        1
+      ],
+      "steps": 3,
+      "time_ms": 90,
+      "time_ticks": 18
+    },
+    "task": "skip_then_regress"
+  },
+  "B4": {
+    "all_action_values": {
+      "REGRESS": {
+        "decimal": 3.6175,
+        "exact": "1447/400"
+      },
+      "STOP": {
+        "decimal": 5.2,
+        "exact": "26/5"
+      }
+    },
+    "information_coverage": {
+      "decimal": 0.8666666666666667,
+      "exact": "13/15"
+    },
+    "reachable_optimal_prefix": [
+      "SKIP",
+      "READ",
+      "READ"
+    ],
+    "state": {
+      "cursor": 2,
+      "ever_reached_bitmap": 7,
+      "ever_reached_bits": "111",
+      "info_levels": [
+        1,
+        2,
+        2
+      ],
+      "steps": 3,
+      "time_ms": 480,
+      "time_ticks": 96
+    },
+    "stop_is_optimal": true,
+    "stop_value": {
+      "decimal": 5.2,
+      "exact": "26/5"
+    },
+    "task": "three_all_relevant"
+  },
+  "B5": {
+    "one_low_relevance": true,
+    "one_missing_preview": true,
+    "one_valid_preview": true,
+    "single_word_no_preview": true,
+    "skip_then_regress": true,
+    "three_all_relevant": true
+  },
+  "B6": {
+    "all_read_gap_by_task": {
+      "one_low_relevance": {
+        "decimal": 0.99785,
+        "exact": "19957/20000"
+      },
+      "one_missing_preview": {
+        "decimal": 0.22535,
+        "exact": "4507/20000"
+      },
+      "one_valid_preview": {
+        "decimal": 0.22535,
+        "exact": "4507/20000"
+      },
+      "single_word_no_preview": {
+        "decimal": 0.0,
+        "exact": "0"
+      },
+      "skip_then_regress": {
+        "decimal": 0.15035,
+        "exact": "3007/20000"
+      },
+      "three_all_relevant": {
+        "decimal": 0.30035,
+        "exact": "6007/20000"
+      }
+    },
+    "any_optimal_skip": true
+  },
+  "B7": {
+    "all_task_relevance_weights_equal": true,
+    "has_preview": true,
+    "initial_optimal_actions": [
+      "SKIP"
+    ],
+    "no_preview_counterfactual": {
+      "changed_field": "has_preview[0]: true -> false; preview_value[0] -> 0",
+      "initial_optimal_actions": [
+        "READ"
+      ],
+      "optimal_action_sequences": [
+        [
+          "READ",
+          "READ",
+          "STOP"
+        ]
+      ],
+      "read_value": {
+        "decimal": 1.3915,
+        "exact": "2783/2000"
+      },
+      "skip_value": {
+        "decimal": 0.90935,
+        "exact": "18187/20000"
+      },
+      "strict_read_advantage": {
+        "decimal": 0.48215,
+        "exact": "9643/20000"
+      }
+    },
+    "optimal_action_sequences": [
+      [
+        "SKIP",
+        "READ",
+        "STOP"
+      ]
+    ],
+    "optimal_terminal_information_levels": [
+      [
+        1,
+        2
+      ]
+    ],
+    "preview_acquired_information": {
+      "decimal": 0.5625,
+      "exact": "9/16"
+    },
+    "preview_quality": {
+      "decimal": 0.75,
+      "exact": "3/4"
+    },
+    "read_value": {
+      "decimal": 1.3915,
+      "exact": "2783/2000"
+    },
+    "satisfied": true,
+    "skip_value": {
+      "decimal": 1.61685,
+      "exact": "32337/20000"
+    },
+    "strict_skip_advantage": {
+      "decimal": 0.22535,
+      "exact": "4507/20000"
+    },
+    "target_remains_preview_in_every_optimum": true,
+    "task": "one_valid_preview",
+    "task_relevance_weights": [
+      {
+        "decimal": 1.0,
+        "exact": "1"
+      },
+      {
+        "decimal": 1.0,
+        "exact": "1"
+      }
+    ],
+    "understood_threshold": {
+      "decimal": 0.45,
+      "exact": "9/20"
+    },
+    "word": "seen",
+    "word_index": 0
+  },
+  "B8": {
+    "has_preview": false,
+    "initial_optimal_actions": [
+      "READ"
+    ],
+    "optimal_action_sequences": [
+      [
+        "READ",
+        "SKIP",
+        "STOP"
+      ]
+    ],
+    "optimal_terminal_information_levels": [
+      [
+        2,
+        1
+      ]
+    ],
+    "read_value": {
+      "decimal": 1.61685,
+      "exact": "32337/20000"
+    },
+    "required_full_level_in_every_optimum": true,
+    "satisfied": true,
+    "skip_value": {
+      "decimal": 1.1347,
+      "exact": "11347/10000"
+    },
+    "strict_read_advantage": {
+      "decimal": 0.48215,
+      "exact": "9643/20000"
+    },
+    "task": "one_missing_preview",
+    "word": "opaque",
+    "word_index": 0
+  },
+  "B9": {
+    "criterion": "all-SKIP and all-READ are both strictly suboptimal and every exact optimum mixes READ with SKIP",
+    "lengths": [
+      6,
+      7,
+      8
+    ],
+    "satisfied": true
+  },
+  "length_scaling": {
+    "real_length_2": {
+      "all_materialized_optima_mixed": true,
+      "all_materialized_skip_ratios": [
+        {
+          "decimal": 0.5,
+          "exact": "1/2"
+        }
+      ],
+      "all_optimal_sequences_materialized": true,
+      "all_read_gap": {
+        "decimal": 0.40238922823666173,
+        "exact": "1609556912946647/4000000000000000"
+      },
+      "all_read_in_optimal_set": false,
+      "all_skip_gap": {
+        "decimal": 8.39965,
+        "exact": "167993/20000"
+      },
+      "all_skip_in_optimal_set": false,
+      "canonical_actions": [
+        "READ",
+        "SKIP",
+        "STOP"
+      ],
+      "canonical_skip_ratio": {
+        "decimal": 0.5,
+        "exact": "1/2"
+      },
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "22",
+        "source_word_offset_zero_based": 21,
+        "window_length": 2
+      },
+      "has_preview_count": 1,
+      "has_preview_ratio": {
+        "decimal": 0.5,
+        "exact": "1/2"
+      },
+      "length": 2,
+      "optimal_value": {
+        "decimal": 1.7938892282366619,
+        "exact": "7175556912946647/4000000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.4744256079328867,
+        "exact": "47442560793288669/100000000000000000"
+      }
+    },
+    "real_length_3": {
+      "all_materialized_optima_mixed": true,
+      "all_materialized_skip_ratios": [
+        {
+          "decimal": 0.3333333333333333,
+          "exact": "1/3"
+        }
+      ],
+      "all_optimal_sequences_materialized": true,
+      "all_read_gap": {
+        "decimal": 0.340258910066171,
+        "exact": "340258910066171/1000000000000000"
+      },
+      "all_read_in_optimal_set": false,
+      "all_skip_gap": {
+        "decimal": 11.090089926167403,
+        "exact": "27725224815418509/2500000000000000"
+      },
+      "all_skip_in_optimal_set": false,
+      "canonical_actions": [
+        "SKIP",
+        "READ",
+        "READ",
+        "STOP"
+      ],
+      "canonical_skip_ratio": {
+        "decimal": 0.3333333333333333,
+        "exact": "1/3"
+      },
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "228",
+        "source_word_offset_zero_based": 5,
+        "window_length": 3
+      },
+      "has_preview_count": 2,
+      "has_preview_ratio": {
+        "decimal": 0.6666666666666666,
+        "exact": "2/3"
+      },
+      "length": 3,
+      "optimal_value": {
+        "decimal": 2.427508910066171,
+        "exact": "2427508910066171/1000000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.47475602759234725,
+        "exact": "1899024110369389/4000000000000000"
+      }
+    },
+    "real_length_4": {
+      "all_materialized_optima_mixed": true,
+      "all_materialized_skip_ratios": [
+        {
+          "decimal": 0.5,
+          "exact": "1/2"
+        }
+      ],
+      "all_optimal_sequences_materialized": true,
+      "all_read_gap": {
+        "decimal": 0.6805573925227876,
+        "exact": "1701393481306969/2500000000000000"
+      },
+      "all_read_in_optimal_set": false,
+      "all_skip_gap": {
+        "decimal": 9.211514091164373,
+        "exact": "1842302818232874547/200000000000000000"
+      },
+      "all_skip_in_optimal_set": false,
+      "canonical_actions": [
+        "READ",
+        "SKIP",
+        "READ",
+        "SKIP",
+        "STOP"
+      ],
+      "canonical_skip_ratio": {
+        "decimal": 0.5,
+        "exact": "1/2"
+      },
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "4",
+        "source_word_offset_zero_based": 2,
+        "window_length": 4
+      },
+      "has_preview_count": 3,
+      "has_preview_ratio": {
+        "decimal": 0.75,
+        "exact": "3/4"
+      },
+      "length": 4,
+      "optimal_value": {
+        "decimal": 3.4635573925227874,
+        "exact": "8658893481306969/2500000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.47519523487019777,
+        "exact": "190078093948079117/400000000000000000"
+      }
+    },
+    "real_length_5": {
+      "all_materialized_optima_mixed": true,
+      "all_materialized_skip_ratios": [
+        {
+          "decimal": 0.4,
+          "exact": "2/5"
+        }
+      ],
+      "all_optimal_sequences_materialized": true,
+      "all_read_gap": {
+        "decimal": 0.6094634275718704,
+        "exact": "380914642232419/625000000000000"
+      },
+      "all_read_in_optimal_set": false,
+      "all_skip_gap": {
+        "decimal": 10.663340574961154,
+        "exact": "106633405749611547/10000000000000000"
+      },
+      "all_skip_in_optimal_set": false,
+      "canonical_actions": [
+        "READ",
+        "SKIP",
+        "READ",
+        "READ",
+        "SKIP",
+        "STOP"
+      ],
+      "canonical_skip_ratio": {
+        "decimal": 0.4,
+        "exact": "2/5"
+      },
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "68",
+        "source_word_offset_zero_based": 8,
+        "window_length": 5
+      },
+      "has_preview_count": 4,
+      "has_preview_ratio": {
+        "decimal": 0.8,
+        "exact": "4/5"
+      },
+      "length": 5,
+      "optimal_value": {
+        "decimal": 4.08821342757187,
+        "exact": "2555133392232419/625000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.4747881083657154,
+        "exact": "2373940541828577/5000000000000000"
+      }
+    },
+    "real_length_6": {
+      "all_materialized_optima_mixed": true,
+      "all_materialized_skip_ratios": [
+        {
+          "decimal": 0.5,
+          "exact": "1/2"
+        }
+      ],
+      "all_optimal_sequences_materialized": true,
+      "all_read_gap": {
+        "decimal": 0.9334461332187156,
+        "exact": "2333615333046789/2500000000000000"
+      },
+      "all_read_in_optimal_set": false,
+      "all_skip_gap": {
+        "decimal": 9.70390840069839,
+        "exact": "970390840069838973/100000000000000000"
+      },
+      "all_skip_in_optimal_set": false,
+      "canonical_actions": [
+        "READ",
+        "READ",
+        "SKIP",
+        "READ",
+        "SKIP",
+        "SKIP",
+        "STOP"
+      ],
+      "canonical_skip_ratio": {
+        "decimal": 0.5,
+        "exact": "1/2"
+      },
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "52",
+        "source_word_offset_zero_based": 15,
+        "window_length": 6
+      },
+      "has_preview_count": 5,
+      "has_preview_ratio": {
+        "decimal": 0.8333333333333334,
+        "exact": "5/6"
+      },
+      "length": 6,
+      "optimal_value": {
+        "decimal": 5.107946133218715,
+        "exact": "12769865333046789/2500000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.47477661889029055,
+        "exact": "56973194266834867/120000000000000000"
+      }
+    },
+    "real_length_7": {
+      "all_materialized_optima_mixed": true,
+      "all_materialized_skip_ratios": [
+        {
+          "decimal": 0.42857142857142855,
+          "exact": "3/7"
+        }
+      ],
+      "all_optimal_sequences_materialized": true,
+      "all_read_gap": {
+        "decimal": 0.9636812061688859,
+        "exact": "19273624123377717/20000000000000000"
+      },
+      "all_read_in_optimal_set": false,
+      "all_skip_gap": {
+        "decimal": 10.950993896083844,
+        "exact": "3066278290903476097/280000000000000000"
+      },
+      "all_skip_in_optimal_set": false,
+      "canonical_actions": [
+        "READ",
+        "READ",
+        "READ",
+        "SKIP",
+        "READ",
+        "SKIP",
+        "SKIP",
+        "STOP"
+      ],
+      "canonical_skip_ratio": {
+        "decimal": 0.42857142857142855,
+        "exact": "3/7"
+      },
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "96",
+        "source_word_offset_zero_based": 4,
+        "window_length": 7
+      },
+      "has_preview_count": 6,
+      "has_preview_ratio": {
+        "decimal": 0.8571428571428571,
+        "exact": "6/7"
+      },
+      "length": 7,
+      "optimal_value": {
+        "decimal": 5.833931206168886,
+        "exact": "116678624123377717/20000000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.47487672355022764,
+        "exact": "11871918088755691/25000000000000000"
+      }
+    },
+    "real_length_8": {
+      "all_materialized_optima_mixed": true,
+      "all_materialized_skip_ratios": [
+        {
+          "decimal": 0.5,
+          "exact": "1/2"
+        }
+      ],
+      "all_optimal_sequences_materialized": true,
+      "all_read_gap": {
+        "decimal": 1.1419295983188742,
+        "exact": "22838591966377483/20000000000000000"
+      },
+      "all_read_in_optimal_set": false,
+      "all_skip_gap": {
+        "decimal": 10.283128935942377,
+        "exact": "2056625787188475623/200000000000000000"
+      },
+      "all_skip_in_optimal_set": false,
+      "canonical_actions": [
+        "READ",
+        "SKIP",
+        "SKIP",
+        "READ",
+        "READ",
+        "SKIP",
+        "SKIP",
+        "READ",
+        "STOP"
+      ],
+      "canonical_skip_ratio": {
+        "decimal": 0.5,
+        "exact": "1/2"
+      },
+      "diagnostic_source": {
+        "dataset_sha256": "100dcdfb32904029c0322dac96725f9268ae0d5105ae6ee2088a955fb31571f8",
+        "preview_quality_source": "length_frequency_causal_placeholder",
+        "source_sentence_id": "226",
+        "source_word_offset_zero_based": 6,
+        "window_length": 8
+      },
+      "has_preview_count": 7,
+      "has_preview_ratio": {
+        "decimal": 0.875,
+        "exact": "7/8"
+      },
+      "length": 8,
+      "optimal_value": {
+        "decimal": 6.7079295983188745,
+        "exact": "134158591966377483/20000000000000000"
+      },
+      "preview_quality_mean": {
+        "decimal": 0.4755542879817781,
+        "exact": "380443430385422481/800000000000000000"
+      }
+    }
+  }
+}

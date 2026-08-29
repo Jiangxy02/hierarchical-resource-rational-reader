@@ -1,0 +1,421 @@
+{
+  "generated_at": "2026-08-29T15:42:33+08:00",
+  "solutions": {
+    "ideal_accuracy_sanity": {
+      "complete_state_policy": [
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": -15.0,
+              "exact": "-15"
+            },
+            "STOP": {
+              "decimal": -15.0,
+              "exact": "-15"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": -1,
+            "ever_reached_bitmap": 0,
+            "ever_reached_bits": "0",
+            "info_levels": [
+              0
+            ],
+            "steps": 0,
+            "time_ms": 0,
+            "time_ticks": 0
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "STOP": {
+              "decimal": -15.0,
+              "exact": "-15"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 1,
+            "ever_reached_bits": "1",
+            "info_levels": [
+              0
+            ],
+            "steps": 1,
+            "time_ms": 30,
+            "time_ticks": 6
+          },
+          "value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          }
+        },
+        {
+          "action_values": {
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 1,
+            "ever_reached_bits": "1",
+            "info_levels": [
+              2
+            ],
+            "steps": 1,
+            "time_ms": 225,
+            "time_ticks": 45
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        }
+      ],
+      "comprehension_utility_mode": "mean",
+      "comprehension_utility_weight": {
+        "decimal": 100.0,
+        "exact": "100"
+      },
+      "comprehension_utility_weight_per_word": {
+        "decimal": 1.0,
+        "exact": "1"
+      },
+      "config": "ideal_accuracy_sanity",
+      "enumeration_complete": true,
+      "initial_optimal_actions": [
+        "READ"
+      ],
+      "max_steps": 10,
+      "named_policies": {
+        "all_read": {
+          "actions": [
+            "READ",
+            "STOP"
+          ],
+          "gap_to_optimal": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "in_optimal_set": true,
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        "all_skip": {
+          "actions": [
+            "SKIP",
+            "STOP"
+          ],
+          "gap_to_optimal": {
+            "decimal": 115.0,
+            "exact": "115"
+          },
+          "in_optimal_set": false,
+          "value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          }
+        },
+        "immediate_stop": {
+          "actions": [
+            "STOP"
+          ],
+          "gap_to_optimal": {
+            "decimal": 115.0,
+            "exact": "115"
+          },
+          "in_optimal_set": false,
+          "value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          }
+        }
+      },
+      "optimal_action_sequences": [
+        [
+          "READ",
+          "STOP"
+        ]
+      ],
+      "optimal_sequence_count": 1,
+      "optimal_terminal_information_levels": [
+        [
+          2
+        ]
+      ],
+      "optimal_value": {
+        "decimal": 100.0,
+        "exact": "100"
+      },
+      "reachability_with_dominance": {
+        "equal_prefix_merges": 0,
+        "exact_state_dominated_arrivals": 0,
+        "generated_nonterminal_arrivals": 2,
+        "removed_structural_states": 0,
+        "retained_states": 3,
+        "structural_dominated_arrivals": 0
+      },
+      "sequence_serialization_note": "all tied optimal sequences are listed",
+      "state_space": {
+        "compact_cursor_readmask_steps_states": 3,
+        "compact_sanity_theoretical_bound": 44,
+        "memo_cache_hits": 12,
+        "memoized_nonterminal_states": 3,
+        "terminal_transitions": 3,
+        "transitions_evaluated": 5
+      },
+      "task": "single_word_no_preview",
+      "word_inputs": [
+        {
+          "has_preview": false,
+          "index": 0,
+          "preview_acquired_information": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "preview_quality": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "task_relevance_weight": {
+            "decimal": 1.0,
+            "exact": "1"
+          },
+          "word": "solo"
+        }
+      ],
+      "words": [
+        "solo"
+      ]
+    },
+    "ideal_rational_reader": {
+      "complete_state_policy": [
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 0.69575,
+              "exact": "2783/4000"
+            },
+            "SKIP": {
+              "decimal": -15.2039,
+              "exact": "-152039/10000"
+            },
+            "STOP": {
+              "decimal": -15.0,
+              "exact": "-15"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": -1,
+            "ever_reached_bitmap": 0,
+            "ever_reached_bits": "0",
+            "info_levels": [
+              0
+            ],
+            "steps": 0,
+            "time_ms": 0,
+            "time_ticks": 0
+          },
+          "value": {
+            "decimal": 0.69575,
+            "exact": "2783/4000"
+          }
+        },
+        {
+          "action_values": {
+            "STOP": {
+              "decimal": -15.0,
+              "exact": "-15"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 1,
+            "ever_reached_bits": "1",
+            "info_levels": [
+              0
+            ],
+            "steps": 1,
+            "time_ms": 30,
+            "time_ticks": 6
+          },
+          "value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          }
+        },
+        {
+          "action_values": {
+            "STOP": {
+              "decimal": 2.0,
+              "exact": "2"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 1,
+            "ever_reached_bits": "1",
+            "info_levels": [
+              2
+            ],
+            "steps": 1,
+            "time_ms": 225,
+            "time_ticks": 45
+          },
+          "value": {
+            "decimal": 2.0,
+            "exact": "2"
+          }
+        }
+      ],
+      "comprehension_utility_mode": "per_word",
+      "comprehension_utility_weight": {
+        "decimal": 100.0,
+        "exact": "100"
+      },
+      "comprehension_utility_weight_per_word": {
+        "decimal": 2.0,
+        "exact": "2"
+      },
+      "config": "ideal_rational_reader",
+      "enumeration_complete": true,
+      "initial_optimal_actions": [
+        "READ"
+      ],
+      "max_steps": 10,
+      "named_policies": {
+        "all_read": {
+          "actions": [
+            "READ",
+            "STOP"
+          ],
+          "gap_to_optimal": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "in_optimal_set": true,
+          "value": {
+            "decimal": 0.69575,
+            "exact": "2783/4000"
+          }
+        },
+        "all_skip": {
+          "actions": [
+            "SKIP",
+            "STOP"
+          ],
+          "gap_to_optimal": {
+            "decimal": 15.89965,
+            "exact": "317993/20000"
+          },
+          "in_optimal_set": false,
+          "value": {
+            "decimal": -15.2039,
+            "exact": "-152039/10000"
+          }
+        },
+        "immediate_stop": {
+          "actions": [
+            "STOP"
+          ],
+          "gap_to_optimal": {
+            "decimal": 15.69575,
+            "exact": "62783/4000"
+          },
+          "in_optimal_set": false,
+          "value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          }
+        }
+      },
+      "optimal_action_sequences": [
+        [
+          "READ",
+          "STOP"
+        ]
+      ],
+      "optimal_sequence_count": 1,
+      "optimal_terminal_information_levels": [
+        [
+          2
+        ]
+      ],
+      "optimal_value": {
+        "decimal": 0.69575,
+        "exact": "2783/4000"
+      },
+      "reachability_with_dominance": {
+        "equal_prefix_merges": 0,
+        "exact_state_dominated_arrivals": 0,
+        "generated_nonterminal_arrivals": 2,
+        "removed_structural_states": 0,
+        "retained_states": 3,
+        "structural_dominated_arrivals": 0
+      },
+      "sequence_serialization_note": "all tied optimal sequences are listed",
+      "state_space": {
+        "compact_cursor_readmask_steps_states": 3,
+        "compact_sanity_theoretical_bound": 44,
+        "memo_cache_hits": 24,
+        "memoized_nonterminal_states": 3,
+        "terminal_transitions": 3,
+        "transitions_evaluated": 5
+      },
+      "task": "single_word_no_preview",
+      "word_inputs": [
+        {
+          "has_preview": false,
+          "index": 0,
+          "preview_acquired_information": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "preview_quality": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "task_relevance_weight": {
+            "decimal": 1.0,
+            "exact": "1"
+          },
+          "word": "solo"
+        }
+      ],
+      "words": [
+        "solo"
+      ]
+    }
+  },
+  "solver_version": "t7a-exact-fraction-dp-v3-per-word",
+  "task": "single_word_no_preview"
+}

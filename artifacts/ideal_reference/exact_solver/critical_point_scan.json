@@ -1,0 +1,2502 @@
+{
+  "baselines": {
+    "audited_s3_attempt_2": {
+      "held_fixed": {
+        "preview_strength": {
+          "decimal": 0.75,
+          "exact": "3/4"
+        },
+        "read_effort_cost": {
+          "decimal": 1.1,
+          "exact": "11/10"
+        },
+        "regress_duration_ms": {
+          "decimal": 275.0,
+          "exact": "275"
+        },
+        "regression_effort_cost": {
+          "decimal": 1.25,
+          "exact": "5/4"
+        },
+        "skip_effort_cost": {
+          "decimal": 0.05,
+          "exact": "1/20"
+        },
+        "time_cost_per_ms": {
+          "decimal": 0.008,
+          "exact": "1/125"
+        },
+        "understood_threshold": {
+          "decimal": 0.45,
+          "exact": "9/20"
+        }
+      },
+      "label": "audited_s3_attempt_2",
+      "preview_strength": {
+        "direction": "READ throughout the legal domain; the affine crossing is an explicitly infeasible extrapolation above 1",
+        "extrapolated_exact_threshold": {
+          "decimal": 1.2637333333333334,
+          "exact": "4739/3750"
+        },
+        "feasible_flip_in_schema_domain": false,
+        "legal_domain_supremum_skip_minus_read": {
+          "decimal": -0.84,
+          "exact": "-21/25"
+        },
+        "local_affine_bracket": [
+          {
+            "decimal": 1.263,
+            "exact": "1263/1000"
+          },
+          {
+            "decimal": 1.264,
+            "exact": "158/125"
+          }
+        ],
+        "scan_points": [
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "SKIP": {
+                "decimal": 93.36,
+                "exact": "2334/25"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 94.2,
+              "exact": "471/5"
+            },
+            "parameter": {
+              "decimal": 0.0,
+              "exact": "0"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "SKIP": {
+                "decimal": 93.36,
+                "exact": "2334/25"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 94.2,
+              "exact": "471/5"
+            },
+            "parameter": {
+              "decimal": 0.75,
+              "exact": "3/4"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "SKIP": {
+                "decimal": 93.36,
+                "exact": "2334/25"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 94.2,
+              "exact": "471/5"
+            },
+            "parameter": {
+              "decimal": 0.9,
+              "exact": "9/10"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "SKIP": {
+                "decimal": 93.36,
+                "exact": "2334/25"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 94.2,
+              "exact": "471/5"
+            },
+            "parameter": {
+              "decimal": 0.999999,
+              "exact": "999999/1000000"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "SKIP": {
+                "decimal": 93.36,
+                "exact": "2334/25"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 94.2,
+              "exact": "471/5"
+            },
+            "parameter": {
+              "decimal": 1.0,
+              "exact": "1"
+            },
+            "schema_feasible": false,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "SKIP": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ",
+              "SKIP"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ],
+              [
+                "SKIP",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 94.2,
+              "exact": "471/5"
+            },
+            "parameter": {
+              "decimal": 1.2637333333333334,
+              "exact": "4739/3750"
+            },
+            "schema_feasible": false,
+            "skip_minus_read": {
+              "decimal": 0.0,
+              "exact": "0"
+            }
+          }
+        ],
+        "schema_domain": "[0, 1)"
+      },
+      "time_cost_per_ms": {
+        "affine_bracket": [
+          {
+            "decimal": 0.1,
+            "exact": "1/10"
+          },
+          {
+            "decimal": 0.12,
+            "exact": "3/25"
+          }
+        ],
+        "direction": "READ below; exact tie at threshold; SKIP above",
+        "exact_threshold": {
+          "decimal": 0.10679487179487179,
+          "exact": "833/7800"
+        },
+        "feasible_flip_in_schema_domain": true,
+        "policies_at_exact_threshold": {
+          "b3_strict_regress_witness": null,
+          "one_missing_preview_no_preview_word_is_read": true,
+          "tasks": {
+            "one_low_relevance": {
+              "all_read_gap": {
+                "decimal": 19.43452380952381,
+                "exact": "3265/168"
+              },
+              "optimal_action_sequences": [
+                [
+                  "READ",
+                  "SKIP",
+                  "READ",
+                  "STOP"
+                ]
+              ],
+              "optimal_terminal_information_levels": [
+                [
+                  2,
+                  1,
+                  2
+                ]
+              ],
+              "optimal_value": {
+                "decimal": 44.047985347985346,
+                "exact": "120251/2730"
+              }
+            },
+            "one_missing_preview": {
+              "all_read_gap": {
+                "decimal": 0.0,
+                "exact": "0"
+              },
+              "optimal_action_sequences": [
+                [
+                  "READ",
+                  "READ",
+                  "STOP"
+                ],
+                [
+                  "READ",
+                  "SKIP",
+                  "STOP"
+                ]
+              ],
+              "optimal_terminal_information_levels": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "optimal_value": {
+                "decimal": 49.74230769230769,
+                "exact": "12933/260"
+              }
+            },
+            "one_valid_preview": {
+              "all_read_gap": {
+                "decimal": 0.0,
+                "exact": "0"
+              },
+              "optimal_action_sequences": [
+                [
+                  "READ",
+                  "READ",
+                  "STOP"
+                ],
+                [
+                  "SKIP",
+                  "READ",
+                  "STOP"
+                ]
+              ],
+              "optimal_terminal_information_levels": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "optimal_value": {
+                "decimal": 49.74230769230769,
+                "exact": "12933/260"
+              }
+            },
+            "single_word_no_preview": {
+              "all_read_gap": {
+                "decimal": 0.0,
+                "exact": "0"
+              },
+              "optimal_action_sequences": [
+                [
+                  "READ",
+                  "STOP"
+                ]
+              ],
+              "optimal_terminal_information_levels": [
+                [
+                  2
+                ]
+              ],
+              "optimal_value": {
+                "decimal": 74.87115384615385,
+                "exact": "38933/520"
+              }
+            },
+            "skip_then_regress": {
+              "all_read_gap": {
+                "decimal": 6.041666666666667,
+                "exact": "145/24"
+              },
+              "optimal_action_sequences": [
+                [
+                  "READ",
+                  "SKIP",
+                  "READ",
+                  "STOP"
+                ]
+              ],
+              "optimal_terminal_information_levels": [
+                [
+                  2,
+                  1,
+                  2
+                ]
+              ],
+              "optimal_value": {
+                "decimal": 30.655128205128204,
+                "exact": "23911/780"
+              }
+            },
+            "three_all_relevant": {
+              "all_read_gap": {
+                "decimal": 8.541666666666666,
+                "exact": "205/24"
+              },
+              "optimal_action_sequences": [
+                [
+                  "SKIP",
+                  "READ",
+                  "READ",
+                  "STOP"
+                ]
+              ],
+              "optimal_terminal_information_levels": [
+                [
+                  1,
+                  2,
+                  2
+                ]
+              ],
+              "optimal_value": {
+                "decimal": 33.15512820512821,
+                "exact": "25861/780"
+              }
+            }
+          }
+        },
+        "scan_points": [
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "SKIP": {
+                "decimal": 93.36,
+                "exact": "2334/25"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 94.2,
+              "exact": "471/5"
+            },
+            "parameter": {
+              "decimal": 0.008,
+              "exact": "1/125"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 52.8,
+                "exact": "264/5"
+              },
+              "SKIP": {
+                "decimal": 51.475,
+                "exact": "2059/40"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 52.8,
+              "exact": "264/5"
+            },
+            "parameter": {
+              "decimal": 0.1,
+              "exact": "1/10"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -1.325,
+              "exact": "-53/40"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 49.74275769230769,
+                "exact": "12933117/260000"
+              },
+              "SKIP": {
+                "decimal": 49.74256269230769,
+                "exact": "129330663/2600000"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 49.74275769230769,
+              "exact": "12933117/260000"
+            },
+            "parameter": {
+              "decimal": 0.10679387179487179,
+              "exact": "4164961/39000000"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.000195,
+              "exact": "-39/200000"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 49.74230769230769,
+                "exact": "12933/260"
+              },
+              "SKIP": {
+                "decimal": 49.74230769230769,
+                "exact": "12933/260"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ",
+              "SKIP"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ],
+              [
+                "SKIP",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 49.74230769230769,
+              "exact": "12933/260"
+            },
+            "parameter": {
+              "decimal": 0.10679487179487179,
+              "exact": "833/7800"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": 0.0,
+              "exact": "0"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 49.74185769230769,
+                "exact": "12932883/260000"
+              },
+              "SKIP": {
+                "decimal": 49.742052692307695,
+                "exact": "129329337/2600000"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "SKIP"
+            ],
+            "optimal_action_sequences": [
+              [
+                "SKIP",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                1,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 49.742052692307695,
+              "exact": "129329337/2600000"
+            },
+            "parameter": {
+              "decimal": 0.1067958717948718,
+              "exact": "4165039/39000000"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": 0.000195,
+              "exact": "39/200000"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 43.8,
+                "exact": "219/5"
+              },
+              "SKIP": {
+                "decimal": 46.375,
+                "exact": "371/8"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "SKIP"
+            ],
+            "optimal_action_sequences": [
+              [
+                "SKIP",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                1,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 46.375,
+              "exact": "371/8"
+            },
+            "parameter": {
+              "decimal": 0.12,
+              "exact": "3/25"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": 2.575,
+              "exact": "103/40"
+            }
+          }
+        ],
+        "strict_probe_delta": {
+          "decimal": 1e-06,
+          "exact": "1/1000000"
+        }
+      },
+      "understood_threshold": {
+        "best_skip_minus_read": {
+          "decimal": -0.84,
+          "exact": "-21/25"
+        },
+        "direction": "no initial-action crossing: through the preview-value hinge the payoff is unchanged; above it the best SKIP suffix uses REGRESS to avoid the added missed-information penalty, leaving the same strict READ advantage",
+        "feasible_flip_in_schema_domain": false,
+        "preview_value_discontinuity": {
+          "decimal": 0.5625,
+          "exact": "9/16"
+        },
+        "scan_points": [
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "SKIP": {
+                "decimal": 93.36,
+                "exact": "2334/25"
+              },
+              "STOP": {
+                "decimal": 0.0,
+                "exact": "0"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 94.2,
+              "exact": "471/5"
+            },
+            "parameter": {
+              "decimal": 0.0,
+              "exact": "0"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "SKIP": {
+                "decimal": 93.36,
+                "exact": "2334/25"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 94.2,
+              "exact": "471/5"
+            },
+            "parameter": {
+              "decimal": 0.45,
+              "exact": "9/20"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "SKIP": {
+                "decimal": 93.36,
+                "exact": "2334/25"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 94.2,
+              "exact": "471/5"
+            },
+            "parameter": {
+              "decimal": 0.5625,
+              "exact": "9/16"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "SKIP": {
+                "decimal": 93.36,
+                "exact": "2334/25"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 94.2,
+              "exact": "471/5"
+            },
+            "parameter": {
+              "decimal": 0.562501,
+              "exact": "562501/1000000"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 94.2,
+                "exact": "471/5"
+              },
+              "SKIP": {
+                "decimal": 93.36,
+                "exact": "2334/25"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 94.2,
+              "exact": "471/5"
+            },
+            "parameter": {
+              "decimal": 1.0,
+              "exact": "1"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          }
+        ],
+        "schema_domain": "[0, 1]"
+      }
+    },
+    "effort_rollback_baseline": {
+      "held_fixed": {
+        "preview_strength": {
+          "decimal": 0.75,
+          "exact": "3/4"
+        },
+        "read_effort_cost": {
+          "decimal": 0.15,
+          "exact": "3/20"
+        },
+        "regress_duration_ms": {
+          "decimal": 275.0,
+          "exact": "275"
+        },
+        "regression_effort_cost": {
+          "decimal": 0.3,
+          "exact": "3/10"
+        },
+        "skip_effort_cost": {
+          "decimal": 0.05,
+          "exact": "1/20"
+        },
+        "time_cost_per_ms": {
+          "decimal": 0.008,
+          "exact": "1/125"
+        },
+        "understood_threshold": {
+          "decimal": 0.45,
+          "exact": "9/20"
+        }
+      },
+      "label": "effort_rollback_baseline",
+      "preview_strength": {
+        "direction": "READ throughout the legal domain; the affine crossing is an explicitly infeasible extrapolation above 1",
+        "extrapolated_exact_threshold": {
+          "decimal": 1.2890666666666666,
+          "exact": "2417/1875"
+        },
+        "feasible_flip_in_schema_domain": false,
+        "legal_domain_supremum_skip_minus_read": {
+          "decimal": -0.84,
+          "exact": "-21/25"
+        },
+        "local_affine_bracket": [
+          {
+            "decimal": 1.289,
+            "exact": "1289/1000"
+          },
+          {
+            "decimal": 1.29,
+            "exact": "129/100"
+          }
+        ],
+        "scan_points": [
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "SKIP": {
+                "decimal": 95.26,
+                "exact": "4763/50"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 96.1,
+              "exact": "961/10"
+            },
+            "parameter": {
+              "decimal": 0.0,
+              "exact": "0"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "SKIP": {
+                "decimal": 95.26,
+                "exact": "4763/50"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 96.1,
+              "exact": "961/10"
+            },
+            "parameter": {
+              "decimal": 0.75,
+              "exact": "3/4"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "SKIP": {
+                "decimal": 95.26,
+                "exact": "4763/50"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 96.1,
+              "exact": "961/10"
+            },
+            "parameter": {
+              "decimal": 0.9,
+              "exact": "9/10"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "SKIP": {
+                "decimal": 95.26,
+                "exact": "4763/50"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 96.1,
+              "exact": "961/10"
+            },
+            "parameter": {
+              "decimal": 0.999999,
+              "exact": "999999/1000000"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "SKIP": {
+                "decimal": 95.26,
+                "exact": "4763/50"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 96.1,
+              "exact": "961/10"
+            },
+            "parameter": {
+              "decimal": 1.0,
+              "exact": "1"
+            },
+            "schema_feasible": false,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "SKIP": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ",
+              "SKIP"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ],
+              [
+                "SKIP",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 96.1,
+              "exact": "961/10"
+            },
+            "parameter": {
+              "decimal": 1.2890666666666666,
+              "exact": "2417/1875"
+            },
+            "schema_feasible": false,
+            "skip_minus_read": {
+              "decimal": 0.0,
+              "exact": "0"
+            }
+          }
+        ],
+        "schema_domain": "[0, 1)"
+      },
+      "time_cost_per_ms": {
+        "affine_bracket": [
+          {
+            "decimal": 0.1,
+            "exact": "1/10"
+          },
+          {
+            "decimal": 0.12,
+            "exact": "3/25"
+          }
+        ],
+        "direction": "READ below; exact tie at threshold; SKIP above",
+        "exact_threshold": {
+          "decimal": 0.11166666666666666,
+          "exact": "67/600"
+        },
+        "feasible_flip_in_schema_domain": true,
+        "policies_at_exact_threshold": {
+          "b3_strict_regress_witness": null,
+          "one_missing_preview_no_preview_word_is_read": true,
+          "tasks": {
+            "one_low_relevance": {
+              "all_read_gap": {
+                "decimal": 19.43452380952381,
+                "exact": "3265/168"
+              },
+              "optimal_action_sequences": [
+                [
+                  "READ",
+                  "SKIP",
+                  "READ",
+                  "STOP"
+                ]
+              ],
+              "optimal_terminal_information_levels": [
+                [
+                  2,
+                  1,
+                  2
+                ]
+              ],
+              "optimal_value": {
+                "decimal": 43.60952380952381,
+                "exact": "4579/105"
+              }
+            },
+            "one_missing_preview": {
+              "all_read_gap": {
+                "decimal": 0.0,
+                "exact": "0"
+              },
+              "optimal_action_sequences": [
+                [
+                  "READ",
+                  "READ",
+                  "STOP"
+                ],
+                [
+                  "READ",
+                  "SKIP",
+                  "STOP"
+                ]
+              ],
+              "optimal_terminal_information_levels": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "optimal_value": {
+                "decimal": 49.45,
+                "exact": "989/20"
+              }
+            },
+            "one_valid_preview": {
+              "all_read_gap": {
+                "decimal": 0.0,
+                "exact": "0"
+              },
+              "optimal_action_sequences": [
+                [
+                  "READ",
+                  "READ",
+                  "STOP"
+                ],
+                [
+                  "SKIP",
+                  "READ",
+                  "STOP"
+                ]
+              ],
+              "optimal_terminal_information_levels": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "optimal_value": {
+                "decimal": 49.45,
+                "exact": "989/20"
+              }
+            },
+            "single_word_no_preview": {
+              "all_read_gap": {
+                "decimal": 0.0,
+                "exact": "0"
+              },
+              "optimal_action_sequences": [
+                [
+                  "READ",
+                  "STOP"
+                ]
+              ],
+              "optimal_terminal_information_levels": [
+                [
+                  2
+                ]
+              ],
+              "optimal_value": {
+                "decimal": 74.725,
+                "exact": "2989/40"
+              }
+            },
+            "skip_then_regress": {
+              "all_read_gap": {
+                "decimal": 6.041666666666667,
+                "exact": "145/24"
+              },
+              "optimal_action_sequences": [
+                [
+                  "READ",
+                  "SKIP",
+                  "READ",
+                  "STOP"
+                ]
+              ],
+              "optimal_terminal_information_levels": [
+                [
+                  2,
+                  1,
+                  2
+                ]
+              ],
+              "optimal_value": {
+                "decimal": 30.216666666666665,
+                "exact": "1813/60"
+              }
+            },
+            "three_all_relevant": {
+              "all_read_gap": {
+                "decimal": 8.541666666666666,
+                "exact": "205/24"
+              },
+              "optimal_action_sequences": [
+                [
+                  "SKIP",
+                  "READ",
+                  "READ",
+                  "STOP"
+                ]
+              ],
+              "optimal_terminal_information_levels": [
+                [
+                  1,
+                  2,
+                  2
+                ]
+              ],
+              "optimal_value": {
+                "decimal": 32.71666666666667,
+                "exact": "1963/60"
+              }
+            }
+          }
+        },
+        "scan_points": [
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "SKIP": {
+                "decimal": 95.26,
+                "exact": "4763/50"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 96.1,
+              "exact": "961/10"
+            },
+            "parameter": {
+              "decimal": 0.008,
+              "exact": "1/125"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 54.7,
+                "exact": "547/10"
+              },
+              "SKIP": {
+                "decimal": 52.425,
+                "exact": "2097/40"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 54.7,
+              "exact": "547/10"
+            },
+            "parameter": {
+              "decimal": 0.1,
+              "exact": "1/10"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -2.275,
+              "exact": "-91/40"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 49.45045,
+                "exact": "989009/20000"
+              },
+              "SKIP": {
+                "decimal": 49.450255,
+                "exact": "9890051/200000"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 49.45045,
+              "exact": "989009/20000"
+            },
+            "parameter": {
+              "decimal": 0.11166566666666666,
+              "exact": "334997/3000000"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.000195,
+              "exact": "-39/200000"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 49.45,
+                "exact": "989/20"
+              },
+              "SKIP": {
+                "decimal": 49.45,
+                "exact": "989/20"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ",
+              "SKIP"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ],
+              [
+                "SKIP",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 49.45,
+              "exact": "989/20"
+            },
+            "parameter": {
+              "decimal": 0.11166666666666666,
+              "exact": "67/600"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": 0.0,
+              "exact": "0"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 49.44955,
+                "exact": "988991/20000"
+              },
+              "SKIP": {
+                "decimal": 49.449745,
+                "exact": "9889949/200000"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "SKIP"
+            ],
+            "optimal_action_sequences": [
+              [
+                "SKIP",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                1,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 49.449745,
+              "exact": "9889949/200000"
+            },
+            "parameter": {
+              "decimal": 0.11166766666666667,
+              "exact": "335003/3000000"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": 0.000195,
+              "exact": "39/200000"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 45.7,
+                "exact": "457/10"
+              },
+              "SKIP": {
+                "decimal": 47.325,
+                "exact": "1893/40"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "SKIP"
+            ],
+            "optimal_action_sequences": [
+              [
+                "SKIP",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                1,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 47.325,
+              "exact": "1893/40"
+            },
+            "parameter": {
+              "decimal": 0.12,
+              "exact": "3/25"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": 1.625,
+              "exact": "13/8"
+            }
+          }
+        ],
+        "strict_probe_delta": {
+          "decimal": 1e-06,
+          "exact": "1/1000000"
+        }
+      },
+      "understood_threshold": {
+        "best_skip_minus_read": {
+          "decimal": -0.84,
+          "exact": "-21/25"
+        },
+        "direction": "no initial-action crossing: through the preview-value hinge the payoff is unchanged; above it the best SKIP suffix uses REGRESS to avoid the added missed-information penalty, leaving the same strict READ advantage",
+        "feasible_flip_in_schema_domain": false,
+        "preview_value_discontinuity": {
+          "decimal": 0.5625,
+          "exact": "9/16"
+        },
+        "scan_points": [
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "SKIP": {
+                "decimal": 95.26,
+                "exact": "4763/50"
+              },
+              "STOP": {
+                "decimal": 0.0,
+                "exact": "0"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 96.1,
+              "exact": "961/10"
+            },
+            "parameter": {
+              "decimal": 0.0,
+              "exact": "0"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "SKIP": {
+                "decimal": 95.26,
+                "exact": "4763/50"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 96.1,
+              "exact": "961/10"
+            },
+            "parameter": {
+              "decimal": 0.45,
+              "exact": "9/20"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "SKIP": {
+                "decimal": 95.26,
+                "exact": "4763/50"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 96.1,
+              "exact": "961/10"
+            },
+            "parameter": {
+              "decimal": 0.5625,
+              "exact": "9/16"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "SKIP": {
+                "decimal": 95.26,
+                "exact": "4763/50"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 96.1,
+              "exact": "961/10"
+            },
+            "parameter": {
+              "decimal": 0.562501,
+              "exact": "562501/1000000"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          },
+          {
+            "initial_action_values": {
+              "READ": {
+                "decimal": 96.1,
+                "exact": "961/10"
+              },
+              "SKIP": {
+                "decimal": 95.26,
+                "exact": "4763/50"
+              },
+              "STOP": {
+                "decimal": -15.0,
+                "exact": "-15"
+              }
+            },
+            "initial_optimal_actions": [
+              "READ"
+            ],
+            "optimal_action_sequences": [
+              [
+                "READ",
+                "READ",
+                "STOP"
+              ]
+            ],
+            "optimal_terminal_information_levels": [
+              [
+                2,
+                2
+              ]
+            ],
+            "optimal_value": {
+              "decimal": 96.1,
+              "exact": "961/10"
+            },
+            "parameter": {
+              "decimal": 1.0,
+              "exact": "1"
+            },
+            "schema_feasible": true,
+            "skip_minus_read": {
+              "decimal": -0.84,
+              "exact": "-21/25"
+            }
+          }
+        ],
+        "schema_domain": "[0, 1]"
+      }
+    }
+  },
+  "generated_at": "2026-08-29T15:42:33+08:00",
+  "sanity_control": {
+    "all_optimal_values": {
+      "one_low_relevance": {
+        "decimal": 100.0,
+        "exact": "100"
+      },
+      "one_missing_preview": {
+        "decimal": 100.0,
+        "exact": "100"
+      },
+      "one_valid_preview": {
+        "decimal": 100.0,
+        "exact": "100"
+      },
+      "single_word_no_preview": {
+        "decimal": 100.0,
+        "exact": "100"
+      },
+      "skip_then_regress": {
+        "decimal": 100.0,
+        "exact": "100"
+      },
+      "three_all_relevant": {
+        "decimal": 100.0,
+        "exact": "100"
+      }
+    },
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true
+    },
+    "config": "ideal_accuracy_sanity",
+    "config_sha256": "aee9fb4e8330564ba33d6085c33b6b008f78997a0d8d46c94051bc012d651707",
+    "reason": "the scan mutates only in-memory rational-reader copies; the separate sanity config retains time_cost_per_ms=0",
+    "time_cost_per_ms": {
+      "decimal": 0.0,
+      "exact": "0"
+    },
+    "unaffected": true
+  },
+  "scan_method": "Fraction Bellman solves at every listed point; affine crossings are reconstructed from exact bracketing gaps and re-solved at the root",
+  "selected_b7": {
+    "all_task_relevance_weights_equal": true,
+    "has_preview": true,
+    "initial_optimal_actions": [
+      "SKIP"
+    ],
+    "no_preview_counterfactual": {
+      "changed_field": "has_preview[0]: true -> false; preview_value[0] -> 0",
+      "initial_optimal_actions": [
+        "READ"
+      ],
+      "optimal_action_sequences": [
+        [
+          "READ",
+          "READ",
+          "STOP"
+        ]
+      ],
+      "read_value": {
+        "decimal": 1.3915,
+        "exact": "2783/2000"
+      },
+      "skip_value": {
+        "decimal": 0.90935,
+        "exact": "18187/20000"
+      },
+      "strict_read_advantage": {
+        "decimal": 0.48215,
+        "exact": "9643/20000"
+      }
+    },
+    "optimal_action_sequences": [
+      [
+        "SKIP",
+        "READ",
+        "STOP"
+      ]
+    ],
+    "optimal_terminal_information_levels": [
+      [
+        1,
+        2
+      ]
+    ],
+    "preview_acquired_information": {
+      "decimal": 0.5625,
+      "exact": "9/16"
+    },
+    "preview_quality": {
+      "decimal": 0.75,
+      "exact": "3/4"
+    },
+    "read_value": {
+      "decimal": 1.3915,
+      "exact": "2783/2000"
+    },
+    "satisfied": true,
+    "skip_value": {
+      "decimal": 1.61685,
+      "exact": "32337/20000"
+    },
+    "strict_skip_advantage": {
+      "decimal": 0.22535,
+      "exact": "4507/20000"
+    },
+    "target_remains_preview_in_every_optimum": true,
+    "task": "one_valid_preview",
+    "task_relevance_weights": [
+      {
+        "decimal": 1.0,
+        "exact": "1"
+      },
+      {
+        "decimal": 1.0,
+        "exact": "1"
+      }
+    ],
+    "understood_threshold": {
+      "decimal": 0.45,
+      "exact": "9/20"
+    },
+    "word": "seen",
+    "word_index": 0
+  },
+  "selected_b8": {
+    "has_preview": false,
+    "initial_optimal_actions": [
+      "READ"
+    ],
+    "optimal_action_sequences": [
+      [
+        "READ",
+        "SKIP",
+        "STOP"
+      ]
+    ],
+    "optimal_terminal_information_levels": [
+      [
+        2,
+        1
+      ]
+    ],
+    "read_value": {
+      "decimal": 1.61685,
+      "exact": "32337/20000"
+    },
+    "required_full_level_in_every_optimum": true,
+    "satisfied": true,
+    "skip_value": {
+      "decimal": 1.1347,
+      "exact": "11347/10000"
+    },
+    "strict_read_advantage": {
+      "decimal": 0.48215,
+      "exact": "9643/20000"
+    },
+    "task": "one_missing_preview",
+    "word": "opaque",
+    "word_index": 0
+  },
+  "selected_parameters": {
+    "preview_strength": {
+      "decimal": 0.75,
+      "exact": "3/4"
+    },
+    "read_effort_cost": {
+      "decimal": 0.15,
+      "exact": "3/20"
+    },
+    "regress_duration_ms": {
+      "decimal": 250.0,
+      "exact": "250"
+    },
+    "regression_effort_cost": {
+      "decimal": 0.3,
+      "exact": "3/10"
+    },
+    "time_cost_per_ms": {
+      "decimal": 0.00513,
+      "exact": "513/100000"
+    },
+    "understood_threshold": {
+      "decimal": 0.45,
+      "exact": "9/20"
+    }
+  },
+  "selected_policy_snapshot": {
+    "b3_strict_regress_witness": {
+      "all_action_values": {
+        "REGRESS": {
+          "decimal": 1.32685,
+          "exact": "26537/20000"
+        },
+        "STOP": {
+          "decimal": -7.6,
+          "exact": "-38/5"
+        }
+      },
+      "best_non_regress_value": {
+        "decimal": -7.6,
+        "exact": "-38/5"
+      },
+      "reachable_prefix": [
+        "SKIP",
+        "SKIP",
+        "SKIP"
+      ],
+      "regress_advantage": {
+        "decimal": 8.92685,
+        "exact": "178537/20000"
+      },
+      "regress_value": {
+        "decimal": 1.32685,
+        "exact": "26537/20000"
+      },
+      "state": {
+        "cursor": 2,
+        "ever_reached_bitmap": 7,
+        "ever_reached_bits": "111",
+        "info_levels": [
+          1,
+          1,
+          1
+        ],
+        "steps": 3,
+        "time_ms": 90,
+        "time_ticks": 18
+      },
+      "task": "skip_then_regress"
+    },
+    "one_missing_preview_no_preview_word_is_read": true,
+    "tasks": {
+      "one_low_relevance": {
+        "all_read_gap": {
+          "decimal": 0.99785,
+          "exact": "19957/20000"
+        },
+        "optimal_action_sequences": [
+          [
+            "READ",
+            "SKIP",
+            "READ",
+            "STOP"
+          ]
+        ],
+        "optimal_terminal_information_levels": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "optimal_value": {
+          "decimal": 1.2851,
+          "exact": "12851/10000"
+        }
+      },
+      "one_missing_preview": {
+        "all_read_gap": {
+          "decimal": 0.22535,
+          "exact": "4507/20000"
+        },
+        "optimal_action_sequences": [
+          [
+            "READ",
+            "SKIP",
+            "STOP"
+          ]
+        ],
+        "optimal_terminal_information_levels": [
+          [
+            2,
+            1
+          ]
+        ],
+        "optimal_value": {
+          "decimal": 1.61685,
+          "exact": "32337/20000"
+        }
+      },
+      "one_valid_preview": {
+        "all_read_gap": {
+          "decimal": 0.22535,
+          "exact": "4507/20000"
+        },
+        "optimal_action_sequences": [
+          [
+            "SKIP",
+            "READ",
+            "STOP"
+          ]
+        ],
+        "optimal_terminal_information_levels": [
+          [
+            1,
+            2
+          ]
+        ],
+        "optimal_value": {
+          "decimal": 1.61685,
+          "exact": "32337/20000"
+        }
+      },
+      "single_word_no_preview": {
+        "all_read_gap": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "optimal_action_sequences": [
+          [
+            "READ",
+            "STOP"
+          ]
+        ],
+        "optimal_terminal_information_levels": [
+          [
+            2
+          ]
+        ],
+        "optimal_value": {
+          "decimal": 0.69575,
+          "exact": "2783/4000"
+        }
+      },
+      "skip_then_regress": {
+        "all_read_gap": {
+          "decimal": 0.15035,
+          "exact": "3007/20000"
+        },
+        "optimal_action_sequences": [
+          [
+            "READ",
+            "SKIP",
+            "READ",
+            "STOP"
+          ]
+        ],
+        "optimal_terminal_information_levels": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "optimal_value": {
+          "decimal": 2.2376,
+          "exact": "2797/1250"
+        }
+      },
+      "three_all_relevant": {
+        "all_read_gap": {
+          "decimal": 0.30035,
+          "exact": "6007/20000"
+        },
+        "optimal_action_sequences": [
+          [
+            "SKIP",
+            "READ",
+            "READ",
+            "STOP"
+          ]
+        ],
+        "optimal_terminal_information_levels": [
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "optimal_value": {
+          "decimal": 2.3876,
+          "exact": "5969/2500"
+        }
+      }
+    }
+  },
+  "sensitivity_comparison": {
+    "audited_s3_time_threshold": {
+      "decimal": 0.10679487179487179,
+      "exact": "833/7800"
+    },
+    "interpretation": "time price is the only individually feasible knob, but its threshold is more than thirteen times the original 0.008 and therefore represents strong time pressure rather than a small perturbation",
+    "preview_strength": "no legal crossing: both extrapolated roots exceed the strict upper bound 1",
+    "rollback_time_threshold": {
+      "decimal": 0.11166666666666666,
+      "exact": "67/600"
+    },
+    "smallest_feasible_single_knob": "time_cost_per_ms",
+    "understood_threshold": "no crossing: it is payoff-neutral at or below 9/16 and hurts SKIP above 9/16"
+  },
+  "solver_version": "t7a-exact-fraction-dp-v3-per-word",
+  "target_task_relevance_weights": [
+    "1",
+    "1"
+  ],
+  "target_word": "seen",
+  "target_word_index": 0,
+  "task": "one_valid_preview"
+}

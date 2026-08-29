@@ -1,0 +1,4124 @@
+{
+  "generated_at": "2026-08-29T15:43:38+08:00",
+  "config": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/configs/ideal_rational_reader.yaml",
+  "config_sha256": "1547a798cf481d36f9f244cf5069359750c5b4a4754d9ee915baa46585f5f495",
+  "threshold": 0.9,
+  "method": "The same state-level deterministic masked agreement method, applied to the seven stratified real-data length fixtures L=2..8.",
+  "scope": "real_length_scaling_fixtures_L2_to_L8",
+  "task_names": [
+    "real_length_2",
+    "real_length_3",
+    "real_length_4",
+    "real_length_5",
+    "real_length_6",
+    "real_length_7",
+    "real_length_8"
+  ],
+  "seeds": {
+    "42": {
+      "seed": 42,
+      "matching_states": 39,
+      "compared_states": 42,
+      "agreement": 0.9285714285714286,
+      "threshold": 0.9,
+      "meets_threshold": true,
+      "tasks": {
+        "real_length_2": {
+          "matching_states": 3,
+          "compared_states": 3,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "00",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "01",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  1
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "11",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_3": {
+          "matching_states": 3,
+          "compared_states": 4,
+          "agreement": 0.75,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "SKIP",
+            "READ",
+            "READ",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  1,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "001",
+                "steps": 1,
+                "time_ticks": 6,
+                "time_ms": 30
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  1,
+                  2,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "011",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": false,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  1,
+                  2,
+                  2
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "111",
+                "steps": 3,
+                "time_ticks": 96,
+                "time_ms": 480
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_4": {
+          "matching_states": 5,
+          "compared_states": 5,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "SKIP",
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "0000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "0001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  1,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "0011",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "0111",
+                "steps": 3,
+                "time_ticks": 96,
+                "time_ms": 480
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  1
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "1111",
+                "steps": 4,
+                "time_ticks": 102,
+                "time_ms": 510
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_5": {
+          "matching_states": 6,
+          "compared_states": 6,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "SKIP",
+            "READ",
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "00000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "00001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "00011",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "00111",
+                "steps": 3,
+                "time_ticks": 96,
+                "time_ms": 480
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  2,
+                  0
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "01111",
+                "steps": 4,
+                "time_ticks": 141,
+                "time_ms": 705
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 4,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  2,
+                  1
+                ],
+                "ever_reached_bitmap": 31,
+                "ever_reached_bits": "11111",
+                "steps": 5,
+                "time_ticks": 147,
+                "time_ms": 735
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_6": {
+          "matching_states": 6,
+          "compared_states": 7,
+          "agreement": 0.8571428571428571,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "READ",
+            "SKIP",
+            "READ",
+            "SKIP",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "000000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "000001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "000011",
+                "steps": 2,
+                "time_ticks": 90,
+                "time_ms": 450
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  2,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "000111",
+                "steps": 3,
+                "time_ticks": 96,
+                "time_ms": 480
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  2,
+                  1,
+                  2,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "001111",
+                "steps": 4,
+                "time_ticks": 141,
+                "time_ms": 705
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 4,
+                "info_levels": [
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "ever_reached_bitmap": 31,
+                "ever_reached_bits": "011111",
+                "steps": 5,
+                "time_ticks": 147,
+                "time_ms": 735
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 5,
+                "info_levels": [
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  1
+                ],
+                "ever_reached_bitmap": 63,
+                "ever_reached_bits": "111111",
+                "steps": 6,
+                "time_ticks": 153,
+                "time_ms": 765
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "REGRESS",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": false,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_7": {
+          "matching_states": 7,
+          "compared_states": 8,
+          "agreement": 0.875,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "READ",
+            "READ",
+            "SKIP",
+            "READ",
+            "SKIP",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "0000000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "0000001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "0000011",
+                "steps": 2,
+                "time_ticks": 90,
+                "time_ms": 450
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "0000111",
+                "steps": 3,
+                "time_ticks": 135,
+                "time_ms": 675
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "0001111",
+                "steps": 4,
+                "time_ticks": 141,
+                "time_ms": 705
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 4,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  1,
+                  2,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 31,
+                "ever_reached_bits": "0011111",
+                "steps": 5,
+                "time_ticks": 186,
+                "time_ms": 930
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 5,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "ever_reached_bitmap": 63,
+                "ever_reached_bits": "0111111",
+                "steps": 6,
+                "time_ticks": 192,
+                "time_ms": 960
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 6,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  1
+                ],
+                "ever_reached_bitmap": 127,
+                "ever_reached_bits": "1111111",
+                "steps": 7,
+                "time_ticks": 198,
+                "time_ms": 990
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "REGRESS",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": false,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_8": {
+          "matching_states": 9,
+          "compared_states": 9,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "SKIP",
+            "SKIP",
+            "READ",
+            "READ",
+            "SKIP",
+            "SKIP",
+            "READ",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "00000000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "00000001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "00000011",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "00000111",
+                "steps": 3,
+                "time_ticks": 57,
+                "time_ms": 285
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "00001111",
+                "steps": 4,
+                "time_ticks": 102,
+                "time_ms": 510
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 4,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 31,
+                "ever_reached_bits": "00011111",
+                "steps": 5,
+                "time_ticks": 147,
+                "time_ms": 735
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 5,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  2,
+                  1,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 63,
+                "ever_reached_bits": "00111111",
+                "steps": 6,
+                "time_ticks": 153,
+                "time_ms": 765
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 6,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  2,
+                  1,
+                  1,
+                  0
+                ],
+                "ever_reached_bitmap": 127,
+                "ever_reached_bits": "01111111",
+                "steps": 7,
+                "time_ticks": 159,
+                "time_ms": 795
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 7,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  2,
+                  1,
+                  1,
+                  2
+                ],
+                "ever_reached_bitmap": 255,
+                "ever_reached_bits": "11111111",
+                "steps": 8,
+                "time_ticks": 204,
+                "time_ms": 1020
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        }
+      }
+    },
+    "43": {
+      "seed": 43,
+      "matching_states": 42,
+      "compared_states": 42,
+      "agreement": 1.0,
+      "threshold": 0.9,
+      "meets_threshold": true,
+      "tasks": {
+        "real_length_2": {
+          "matching_states": 3,
+          "compared_states": 3,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "00",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "01",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  1
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "11",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_3": {
+          "matching_states": 4,
+          "compared_states": 4,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "SKIP",
+            "READ",
+            "READ",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  1,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "001",
+                "steps": 1,
+                "time_ticks": 6,
+                "time_ms": 30
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  1,
+                  2,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "011",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  1,
+                  2,
+                  2
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "111",
+                "steps": 3,
+                "time_ticks": 96,
+                "time_ms": 480
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_4": {
+          "matching_states": 5,
+          "compared_states": 5,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "SKIP",
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "0000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "0001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  1,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "0011",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "0111",
+                "steps": 3,
+                "time_ticks": 96,
+                "time_ms": 480
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  1
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "1111",
+                "steps": 4,
+                "time_ticks": 102,
+                "time_ms": 510
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_5": {
+          "matching_states": 6,
+          "compared_states": 6,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "SKIP",
+            "READ",
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "00000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "00001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "00011",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "00111",
+                "steps": 3,
+                "time_ticks": 96,
+                "time_ms": 480
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  2,
+                  0
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "01111",
+                "steps": 4,
+                "time_ticks": 141,
+                "time_ms": 705
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 4,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  2,
+                  1
+                ],
+                "ever_reached_bitmap": 31,
+                "ever_reached_bits": "11111",
+                "steps": 5,
+                "time_ticks": 147,
+                "time_ms": 735
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_6": {
+          "matching_states": 7,
+          "compared_states": 7,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "READ",
+            "SKIP",
+            "READ",
+            "SKIP",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "000000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "000001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "000011",
+                "steps": 2,
+                "time_ticks": 90,
+                "time_ms": 450
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  2,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "000111",
+                "steps": 3,
+                "time_ticks": 96,
+                "time_ms": 480
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  2,
+                  1,
+                  2,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "001111",
+                "steps": 4,
+                "time_ticks": 141,
+                "time_ms": 705
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 4,
+                "info_levels": [
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "ever_reached_bitmap": 31,
+                "ever_reached_bits": "011111",
+                "steps": 5,
+                "time_ticks": 147,
+                "time_ms": 735
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 5,
+                "info_levels": [
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  1
+                ],
+                "ever_reached_bitmap": 63,
+                "ever_reached_bits": "111111",
+                "steps": 6,
+                "time_ticks": 153,
+                "time_ms": 765
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_7": {
+          "matching_states": 8,
+          "compared_states": 8,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "READ",
+            "READ",
+            "SKIP",
+            "READ",
+            "SKIP",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "0000000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "0000001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "0000011",
+                "steps": 2,
+                "time_ticks": 90,
+                "time_ms": 450
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "0000111",
+                "steps": 3,
+                "time_ticks": 135,
+                "time_ms": 675
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "0001111",
+                "steps": 4,
+                "time_ticks": 141,
+                "time_ms": 705
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 4,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  1,
+                  2,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 31,
+                "ever_reached_bits": "0011111",
+                "steps": 5,
+                "time_ticks": 186,
+                "time_ms": 930
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 5,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "ever_reached_bitmap": 63,
+                "ever_reached_bits": "0111111",
+                "steps": 6,
+                "time_ticks": 192,
+                "time_ms": 960
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 6,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  1
+                ],
+                "ever_reached_bitmap": 127,
+                "ever_reached_bits": "1111111",
+                "steps": 7,
+                "time_ticks": 198,
+                "time_ms": 990
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_8": {
+          "matching_states": 9,
+          "compared_states": 9,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "SKIP",
+            "SKIP",
+            "READ",
+            "READ",
+            "SKIP",
+            "SKIP",
+            "READ",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "00000000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "00000001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "00000011",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "00000111",
+                "steps": 3,
+                "time_ticks": 57,
+                "time_ms": 285
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "00001111",
+                "steps": 4,
+                "time_ticks": 102,
+                "time_ms": 510
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 4,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 31,
+                "ever_reached_bits": "00011111",
+                "steps": 5,
+                "time_ticks": 147,
+                "time_ms": 735
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 5,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  2,
+                  1,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 63,
+                "ever_reached_bits": "00111111",
+                "steps": 6,
+                "time_ticks": 153,
+                "time_ms": 765
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 6,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  2,
+                  1,
+                  1,
+                  0
+                ],
+                "ever_reached_bitmap": 127,
+                "ever_reached_bits": "01111111",
+                "steps": 7,
+                "time_ticks": 159,
+                "time_ms": 795
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 7,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  2,
+                  1,
+                  1,
+                  2
+                ],
+                "ever_reached_bitmap": 255,
+                "ever_reached_bits": "11111111",
+                "steps": 8,
+                "time_ticks": 204,
+                "time_ms": 1020
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        }
+      }
+    },
+    "44": {
+      "seed": 44,
+      "matching_states": 38,
+      "compared_states": 42,
+      "agreement": 0.9047619047619048,
+      "threshold": 0.9,
+      "meets_threshold": true,
+      "tasks": {
+        "real_length_2": {
+          "matching_states": 3,
+          "compared_states": 3,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "00",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "01",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  1
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "11",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_3": {
+          "matching_states": 4,
+          "compared_states": 4,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "SKIP",
+            "READ",
+            "READ",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  1,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "001",
+                "steps": 1,
+                "time_ticks": 6,
+                "time_ms": 30
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  1,
+                  2,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "011",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  1,
+                  2,
+                  2
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "111",
+                "steps": 3,
+                "time_ticks": 96,
+                "time_ms": 480
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_4": {
+          "matching_states": 5,
+          "compared_states": 5,
+          "agreement": 1.0,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "SKIP",
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "0000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "0001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  1,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "0011",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "0111",
+                "steps": 3,
+                "time_ticks": 96,
+                "time_ms": 480
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  1
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "1111",
+                "steps": 4,
+                "time_ticks": 102,
+                "time_ms": 510
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_5": {
+          "matching_states": 5,
+          "compared_states": 6,
+          "agreement": 0.8333333333333334,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "SKIP",
+            "READ",
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "00000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "00001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "00011",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "00111",
+                "steps": 3,
+                "time_ticks": 96,
+                "time_ms": 480
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  2,
+                  0
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "01111",
+                "steps": 4,
+                "time_ticks": 141,
+                "time_ms": 705
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": false,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 4,
+                "info_levels": [
+                  2,
+                  1,
+                  2,
+                  2,
+                  1
+                ],
+                "ever_reached_bitmap": 31,
+                "ever_reached_bits": "11111",
+                "steps": 5,
+                "time_ticks": 147,
+                "time_ms": 735
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_6": {
+          "matching_states": 6,
+          "compared_states": 7,
+          "agreement": 0.8571428571428571,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "READ",
+            "SKIP",
+            "READ",
+            "SKIP",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "000000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "000001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "000011",
+                "steps": 2,
+                "time_ticks": 90,
+                "time_ms": 450
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  2,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "000111",
+                "steps": 3,
+                "time_ticks": 96,
+                "time_ms": 480
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  2,
+                  1,
+                  2,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "001111",
+                "steps": 4,
+                "time_ticks": 141,
+                "time_ms": 705
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": false,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 4,
+                "info_levels": [
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "ever_reached_bitmap": 31,
+                "ever_reached_bits": "011111",
+                "steps": 5,
+                "time_ticks": 147,
+                "time_ms": 735
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 5,
+                "info_levels": [
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  1
+                ],
+                "ever_reached_bitmap": 63,
+                "ever_reached_bits": "111111",
+                "steps": 6,
+                "time_ticks": 153,
+                "time_ms": 765
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_7": {
+          "matching_states": 7,
+          "compared_states": 8,
+          "agreement": 0.875,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "READ",
+            "READ",
+            "SKIP",
+            "READ",
+            "SKIP",
+            "SKIP",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "0000000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "0000001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "0000011",
+                "steps": 2,
+                "time_ticks": 90,
+                "time_ms": 450
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "0000111",
+                "steps": 3,
+                "time_ticks": 135,
+                "time_ms": 675
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "0001111",
+                "steps": 4,
+                "time_ticks": 141,
+                "time_ms": 705
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 4,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  1,
+                  2,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 31,
+                "ever_reached_bits": "0011111",
+                "steps": 5,
+                "time_ticks": 186,
+                "time_ms": 930
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": false,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 5,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "ever_reached_bitmap": 63,
+                "ever_reached_bits": "0111111",
+                "steps": 6,
+                "time_ticks": 192,
+                "time_ms": 960
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 6,
+                "info_levels": [
+                  2,
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  1
+                ],
+                "ever_reached_bitmap": 127,
+                "ever_reached_bits": "1111111",
+                "steps": 7,
+                "time_ticks": 198,
+                "time_ms": 990
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        },
+        "real_length_8": {
+          "matching_states": 8,
+          "compared_states": 9,
+          "agreement": 0.8888888888888888,
+          "optimal_sequence_count": 1,
+          "canonical_optimal_sequence": [
+            "READ",
+            "SKIP",
+            "SKIP",
+            "READ",
+            "READ",
+            "SKIP",
+            "SKIP",
+            "READ",
+            "STOP"
+          ],
+          "states": [
+            {
+              "state": {
+                "cursor": -1,
+                "info_levels": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 0,
+                "ever_reached_bits": "00000000",
+                "steps": 0,
+                "time_ticks": 0,
+                "time_ms": 0
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 0,
+                "info_levels": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 1,
+                "ever_reached_bits": "00000001",
+                "steps": 1,
+                "time_ticks": 45,
+                "time_ms": 225
+              },
+              "action_mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 1,
+                "info_levels": [
+                  2,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 3,
+                "ever_reached_bits": "00000011",
+                "steps": 2,
+                "time_ticks": 51,
+                "time_ms": 255
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": false,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 2,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 7,
+                "ever_reached_bits": "00000111",
+                "steps": 3,
+                "time_ticks": 57,
+                "time_ms": 285
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 3,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 15,
+                "ever_reached_bits": "00001111",
+                "steps": 4,
+                "time_ticks": 102,
+                "time_ms": 510
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 4,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 31,
+                "ever_reached_bits": "00011111",
+                "steps": 5,
+                "time_ticks": 147,
+                "time_ms": 735
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 5,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  2,
+                  1,
+                  0,
+                  0
+                ],
+                "ever_reached_bitmap": 63,
+                "ever_reached_bits": "00111111",
+                "steps": 6,
+                "time_ticks": 153,
+                "time_ms": 765
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "SKIP",
+              "exact_optimal_actions": [
+                "SKIP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "SKIP"
+            },
+            {
+              "state": {
+                "cursor": 6,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  2,
+                  1,
+                  1,
+                  0
+                ],
+                "ever_reached_bitmap": 127,
+                "ever_reached_bits": "01111111",
+                "steps": 7,
+                "time_ticks": 159,
+                "time_ms": 795
+              },
+              "action_mask": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "predicted_action": "READ",
+              "exact_optimal_actions": [
+                "READ"
+              ],
+              "matched": true,
+              "canonical_expert_action": "READ"
+            },
+            {
+              "state": {
+                "cursor": 7,
+                "info_levels": [
+                  2,
+                  1,
+                  1,
+                  2,
+                  2,
+                  1,
+                  1,
+                  2
+                ],
+                "ever_reached_bitmap": 255,
+                "ever_reached_bits": "11111111",
+                "steps": 8,
+                "time_ticks": 204,
+                "time_ms": 1020
+              },
+              "action_mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "predicted_action": "STOP",
+              "exact_optimal_actions": [
+                "STOP"
+              ],
+              "matched": true,
+              "canonical_expert_action": "STOP"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "all_seeds_meet_threshold": true
+}

@@ -7,6 +7,7 @@ import inspect
 from typing import Any
 
 import numpy as np
+from sb3_contrib.common.maskable.utils import get_action_masks
 
 from sentence_rr.envs.sentence_rr_env import SentenceResourceRationalEnv
 
@@ -57,7 +58,20 @@ def _choose_action(
     deterministic: bool,
 ) -> int:
     if hasattr(policy_fn, "predict") and callable(policy_fn.predict):
-        action, _ = policy_fn.predict(observation, deterministic=deterministic)
+        predict_signature = inspect.signature(policy_fn.predict)
+        supports_mask = "action_masks" in predict_signature.parameters or any(
+            parameter.kind is parameter.VAR_KEYWORD
+            for parameter in predict_signature.parameters.values()
+        )
+        predict_kwargs: dict[str, Any] = {"deterministic": deterministic}
+        if env.environment_semantics_version == "v2_ideal":
+            if not supports_mask:
+                raise TypeError(
+                    "v2_ideal rollout requires a mask-aware policy.predict(..., "
+                    "action_masks=...); a base PPO predictor is not permitted"
+                )
+            predict_kwargs["action_masks"] = get_action_masks(env)
+        action, _ = policy_fn.predict(observation, **predict_kwargs)
         array = np.asarray(action)
         if array.size != 1:
             raise ValueError(f"policy returned {array.size} actions for one environment")

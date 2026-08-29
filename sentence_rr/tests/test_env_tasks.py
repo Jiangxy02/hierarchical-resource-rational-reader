@@ -49,9 +49,11 @@ def test_early_stop_is_executable_and_has_finite_return() -> None:
     env = SentenceResourceRationalEnv(load_config(ORDINARY_PATH))
     env.reset(seed=42, options={"sentence_idx": 0})
     _, reward, terminated, truncated, info = env.step(Action.STOP)
+    assert env.environment_semantics_version == "v1"
     assert terminated and not truncated
     assert np.isfinite(reward)
     assert info["coverage"] == 0.0
+    assert info["coverage"] == info["terminal_comprehension"]
     assert info["read_count"] == 0
 
 
@@ -188,6 +190,36 @@ def test_saturating_and_linear_shapes_both_work() -> None:
     assert saturating["shaped_comprehension"] == pytest.approx(expected_saturated)
     assert saturating_reward == pytest.approx(100.0 * expected_saturated)
     assert saturating_reward > linear_reward
+
+
+def test_per_word_utility_has_length_invariant_single_word_margin() -> None:
+    valuation = ValuationConfig(
+        comprehension_utility_mode="per_word",
+        comprehension_utility_weight_per_word=2.0,
+        comprehension_utility_shape="linear",
+        missed_information_cost=0.0,
+        overtime_cost=0.0,
+    )
+    short_reward, short = terminal_reward(
+        [1.0, 0.0],
+        time_spent=0.0,
+        time_budget=1.0,
+        valuation=valuation,
+    )
+    long_reward, long = terminal_reward(
+        [1.0] + [0.0] * 7,
+        time_spent=0.0,
+        time_budget=1.0,
+        valuation=valuation,
+    )
+
+    assert short["raw_comprehension"] == pytest.approx(0.5)
+    assert long["raw_comprehension"] == pytest.approx(0.125)
+    assert short["weighted_information_sum"] == pytest.approx(1.0)
+    assert long["weighted_information_sum"] == pytest.approx(1.0)
+    assert short["comprehension_utility_mode"] == "per_word"
+    assert short_reward == pytest.approx(2.0)
+    assert long_reward == pytest.approx(short_reward)
 
 
 def test_deadline_miss_cost_only_applies_to_time_truncation() -> None:

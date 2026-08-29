@@ -73,6 +73,7 @@ def test_unknown_nested_and_top_level_keys_are_rejected(tmp_path: Path) -> None:
         (CognitiveBoundsConfig, {"perceptual_span_words": 2}, "span"),
         (CognitiveBoundsConfig, {"read_gain": 0.0}, "read_gain"),
         (CognitiveBoundsConfig, {"skip_gain": 1.01}, "skip_gain"),
+        (CognitiveBoundsConfig, {"preview_strength": 1.0}, "preview_strength"),
         (TaskConfig, {"time_budget_ms_per_word": 0.0}, "time_budget"),
         (TaskConfig, {"target_coverage": -0.1}, "target_coverage"),
         (TaskConfig, {"max_steps_per_word": 0.0}, "max_steps"),
@@ -105,10 +106,34 @@ def test_invalid_utility_shape_rejected(invalid_shape: object) -> None:
         ValuationConfig(comprehension_utility_shape=invalid_shape)  # type: ignore[arg-type]
 
 
+@pytest.mark.parametrize("invalid_mode", ["sum", "PerWord", 1, None])
+def test_invalid_comprehension_utility_mode_rejected(
+    invalid_mode: object,
+) -> None:
+    with pytest.raises(ValueError, match="comprehension_utility_mode"):
+        ValuationConfig(comprehension_utility_mode=invalid_mode)  # type: ignore[arg-type]
+
+
+def test_per_word_utility_requires_linear_shape() -> None:
+    with pytest.raises(ValueError, match="requires.*linear"):
+        ValuationConfig(
+            comprehension_utility_mode="per_word",
+            comprehension_utility_shape="saturating",
+        )
+
+
+def test_mean_utility_mode_is_backward_compatible_default() -> None:
+    valuation = ValuationConfig()
+    assert valuation.comprehension_utility_mode == "mean"
+    assert valuation.comprehension_utility_weight == 100.0
+
+
 def test_all_new_mode_yaml_configs_load() -> None:
     ordinary = load_config(CONFIG_DIR / "mechanism_v1_ordinary.yaml")
     pressure = load_config(CONFIG_DIR / "mechanism_v1_time_pressure.yaml")
     smoke = load_config(CONFIG_DIR / "mechanism_v1_smoke.yaml")
+    sanity = load_config(CONFIG_DIR / "ideal_accuracy_sanity.yaml")
+    rational = load_config(CONFIG_DIR / "ideal_rational_reader.yaml")
     assert ordinary.task.task_name == "ordinary_comprehension"
     assert pressure.task.task_name == "time_pressure"
     assert smoke.training.total_timesteps == 60000
@@ -118,6 +143,24 @@ def test_all_new_mode_yaml_configs_load() -> None:
     assert ordinary.cognitive_bounds.perception_noise_model == "additive_clipped"
     assert ordinary.training.policy == "MlpPolicy"
     assert ordinary.training.net_arch == [64, 64]
+    assert ordinary.environment_semantics_version == "v1"
+    assert ordinary.observation_schema_version == "srr-obs-v1"
+    assert sanity.environment_semantics_version == "v2_ideal"
+    assert rational.training.algorithm == "MaskablePPO"
+    assert sanity.valuation.comprehension_utility_mode == "mean"
+    assert rational.valuation.comprehension_utility_mode == "per_word"
+    assert rational.valuation.comprehension_utility_weight_per_word == 2.0
+
+
+def test_missing_environment_semantics_version_requires_explicit_migration(
+    tmp_path: Path,
+) -> None:
+    path = _write_yaml(tmp_path, {})
+    with pytest.raises(ValueError) as error:
+        load_config(path)
+    message = str(error.value)
+    assert "environment_semantics_version" in message
+    assert "需显式迁移，禁止静默默认" in message
 
 
 def test_explicit_default_policy_architecture_preserves_9925_parameters() -> None:
@@ -153,6 +196,8 @@ def test_save_then_load_is_exactly_equal(tmp_path: Path) -> None:
     reloaded = load_config(resolved_path)
     assert isinstance(reloaded, ExperimentConfig)
     assert reloaded == original
+    resolved = yaml.safe_load(resolved_path.read_text(encoding="utf-8"))
+    assert resolved["environment_semantics_version"] == "v1"
 
 
 def test_data_mapping_is_strict(tmp_path: Path) -> None:

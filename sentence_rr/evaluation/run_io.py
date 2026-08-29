@@ -20,6 +20,7 @@ from typing import Any, Iterable, Mapping
 
 import gymnasium
 import numpy as np
+import sb3_contrib
 import stable_baselines3
 import torch
 
@@ -28,11 +29,18 @@ from sentence_rr.data.splits import resolve_manifest_path
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_EXACT_SOLVER_GATE_PATH = (
+    REPOSITORY_ROOT / "artifacts" / "ideal_reference" / "exact_solver" / "gate.json"
+)
 _RESERVED_MANIFEST_FIELDS = {
     "seed",
     "checkpoint",
+    "algorithm",
+    "environment_semantics_version",
+    "exact_solver_gate",
     "env_version",
     "observation_schema_version",
+    "preview_quality_source",
     "split_manifest_path",
     "split_manifest_sha256",
     "library_versions",
@@ -42,12 +50,79 @@ _RESERVED_MANIFEST_FIELDS = {
 }
 
 
+class ExactSolverGateError(RuntimeError):
+    """Raised when v2 training is not authorized by the exact-solver gate."""
+
+
 def _sha256(path: Path) -> str:
     digest = sha256()
     with path.open("rb") as handle:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def exact_solver_gate_record(
+    gate_path: str | Path = DEFAULT_EXACT_SOLVER_GATE_PATH,
+    *,
+    require_pass: bool,
+) -> dict[str, Any]:
+    """Read one gate and return the immutable provenance stored in manifests.
+
+    ``require_pass=True`` is used only by the v2 training entry point.  A JSON
+    boolean ``true`` is required exactly; truthy substitutes such as ``1`` are
+    rejected so the gate remains machine-executable rather than advisory.
+    """
+
+    resolved = Path(gate_path).expanduser().resolve()
+    if not resolved.is_file():
+        reason = f"exact-solver gate file does not exist: {resolved}"
+        if require_pass:
+            raise ExactSolverGateError(reason)
+        return {
+            "path": str(resolved),
+            "pass": None,
+            "sha256": None,
+            "reason": reason,
+        }
+    try:
+        payload = json.loads(resolved.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        reason = f"exact-solver gate cannot be read as JSON: {resolved}: {exc}"
+        if require_pass:
+            raise ExactSolverGateError(reason) from exc
+        return {
+            "path": str(resolved),
+            "pass": None,
+            "sha256": _sha256(resolved),
+            "reason": reason,
+        }
+    if not isinstance(payload, Mapping):
+        reason = f"exact-solver gate must contain a JSON object: {resolved}"
+        if require_pass:
+            raise ExactSolverGateError(reason)
+        return {
+            "path": str(resolved),
+            "pass": None,
+            "sha256": _sha256(resolved),
+            "reason": reason,
+        }
+
+    passed = payload.get("pass") is True
+    gate_reason = str(payload.get("reason", "no reason supplied"))
+    record = {
+        "path": str(resolved),
+        "pass": passed,
+        "sha256": _sha256(resolved),
+        "reason": gate_reason,
+    }
+    if require_pass and not passed:
+        observed = repr(payload.get("pass", "<missing>"))
+        raise ExactSolverGateError(
+            "exact-solver gate refused v2_ideal training: expected pass=true, "
+            f"observed pass={observed} in {resolved}; reason: {gate_reason}"
+        )
+    return record
 
 
 def _git_commit() -> str | None:
@@ -105,8 +180,8 @@ def write_run_artifacts(
     """Write the locked four-file run bundle and return its paths.
 
     ``manifest_extra`` supplies run-specific metadata such as ``checkpoint`` and
-    ``split``.  Core provenance fields are owned here; only ``seed``,
-    ``checkpoint``, ``command_line``, and ``timestamp`` have intentional
+    ``split``.  Core provenance fields are owned here; ``seed``, ``checkpoint``,
+    ``exact_solver_gate``, ``command_line``, and ``timestamp`` have intentional
     per-run overrides.
     """
 
@@ -118,6 +193,14 @@ def write_run_artifacts(
 
     seed = extra.pop("seed", cfg.training.seed)
     checkpoint = _normalise_checkpoint(extra.pop("checkpoint", None))
+    gate_record = extra.pop("exact_solver_gate", None)
+    if gate_record is None and cfg.environment_semantics_version == "v2_ideal":
+        gate_record = exact_solver_gate_record(require_pass=False)
+    if gate_record is not None and not isinstance(gate_record, Mapping):
+        raise TypeError("manifest exact_solver_gate must be a mapping or None")
+    normalized_gate_record = (
+        dict(gate_record) if isinstance(gate_record, Mapping) else None
+    )
     command_line = extra.pop(
         "command_line", shlex.join([sys.executable, *sys.argv])
     )
@@ -153,20 +236,33 @@ def write_run_artifacts(
                 + "\n"
             )
 
-    split_manifest = resolve_manifest_path(str(cfg.data["split_manifest_path"]))
+    split_manifest = (
+        None
+        if cfg.data["dataset_source"] == "micro"
+        else resolve_manifest_path(str(cfg.data["split_manifest_path"]))
+    )
     manifest: dict[str, Any] = {
         "seed": int(seed),
         "checkpoint": checkpoint,
+        "algorithm": cfg.training.algorithm,
+        "environment_semantics_version": cfg.environment_semantics_version,
+        "exact_solver_gate": normalized_gate_record,
         "env_version": cfg.env_version,
         "observation_schema_version": cfg.observation_schema_version,
-        "split_manifest_path": str(split_manifest.resolve()),
-        "split_manifest_sha256": _sha256(split_manifest),
+        "preview_quality_source": cfg.preview_quality_source,
+        "split_manifest_path": (
+            str(split_manifest.resolve()) if split_manifest is not None else None
+        ),
+        "split_manifest_sha256": (
+            _sha256(split_manifest) if split_manifest is not None else None
+        ),
         "library_versions": {
             "python": platform.python_version(),
             "numpy": np.__version__,
             "torch": torch.__version__,
             "gymnasium": gymnasium.__version__,
             "sb3": stable_baselines3.__version__,
+            "sb3_contrib": sb3_contrib.__version__,
         },
         "git_commit": _git_commit(),
         "command_line": str(command_line),

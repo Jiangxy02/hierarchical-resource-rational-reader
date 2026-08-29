@@ -2,9 +2,9 @@
 
 **模型范围声明：本模型是“用于解释句内视觉信息采样、跳读、回视和停止决策的单层资源理性阅读模型”。它不是完整篇章阅读理解模型；不是完整人类语言理解模型；不是词—句—篇章统一模型。**
 
-> **本轮是 smoke 级验证，不是最终科学结论。** 60000-step PPO 已证明环境、
-> 训练、checkpoint、评价和敏感性管线可运行，但策略退化为全 SKIP，不能作为
-> 最终人类行为拟合或机制证据。
+> **本项目不是最终科学结论。** 冻结 v1 的 60000-step smoke 曾退化为全 SKIP；
+> T7a `v2_ideal` 已修复信息语义并通过精确门禁，但 rational learned policy 的
+> 三 seed 决策边界仍不稳定。两者都不能作为人类行为拟合或机制证据。
 
 `sentence_rr` 提供一个独立的 Gymnasium 句子环境。唯一决策层在
 READ、SKIP、REGRESS、STOP 之间分配时间；感知噪声、bounded belief update、
@@ -29,7 +29,7 @@ sentence_rr/
 
 运行产物位于仓库根 `artifacts/`；设计、参数、运行和问题说明位于 `docs/`。
 
-## 快速开始：5 条命令
+## 快速开始：v1 历史管线
 
 以下是本轮实际跑通过的 2048-step connectivity 路径。它会写入已有
 `artifacts/_pipeline_probe/`；若要保留现有证据，请先在命令中换一个
@@ -69,8 +69,67 @@ sentence_rr/
 train→save→load 的连通性，最终 partial rollout 不做 PPO 更新。正式 smoke 的
 两个 60000-step 命令、time-pressure、legacy 与 sensitivity 流程见 RUNBOOK。
 
+## T7a：理想参考读者
+
+T7a 严格区分三类读者：
+
+- **omniscient oracle** 初始即知全文，只是理论上界，不作为人的模型；
+- **unbounded reference reader** 是本轮实现：认知加工取中性限制，但仍须 READ
+  才获得 full 词信息；
+- **bounded reader** 是后续在同一 perception→belief→memory→policy→action 架构
+  中逐项加入认知限制的 agent。
+
+两套 `v2_ideal` 配置是：
+
+| 配置 | 用途 | Preview | Utility | 实际训练 |
+|---|---|---|---|---|
+| `sentence_rr/configs/ideal_accuracy_sanity.yaml` | 验证 READ 才能得到 full 信息 | `none` | `mean`、无时间/effort 成本 | 42/43/44 各 100000 steps，exact agreement 均 20/20 |
+| `sentence_rr/configs/ideal_rational_reader.yaml` | 在统一 reward 下学习选择性 READ/SKIP | 词长/词频 causal placeholder | `per_word=2.0`、`time_cost_per_ms=0.00513` | 42/43/44 各 20480 steps；只有 seed 43 同时通过两个 90% 一致率门槛 |
+
+两者都取 `perception_noise_sigma=0`、`memory_capacity_k=65`、
+`memory_retention_lambda=1`、`gamma=1`，并使用 env 内 action mask 的
+`MaskablePPO`。这些是理想基线与内部标定，不是人类参数。
+
+### T7a 快速开始：仅列本轮实际跑过的命令
+
+```bash
+cd /home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr
+```
+
+```bash
+/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python -m pytest sentence_rr/tests -q
+```
+
+```bash
+/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python -c "import json;d=json.load(open('artifacts/ideal_reference/exact_solver/gate.json'));print(d['pass'], d.get('b7_satisfied'), len(d['checks']))"
+```
+
+下列两条训练命令来自 seed 42 的实际 `run_manifest.json`。现有 `--out` 是保留证据
+目录；**不要在未备份产物时原地重跑**。
+
+```bash
+/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python sentence_rr/scripts/train.py --config sentence_rr/configs/ideal_accuracy_sanity.yaml --out artifacts/ideal_reference/seed_42/ideal_accuracy --seed 42
+```
+
+```bash
+/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python sentence_rr/scripts/train.py --config sentence_rr/configs/ideal_rational_reader.yaml --out artifacts/ideal_reference/seed_42/ideal_rational --seed 42
+```
+
+完整语义、参数来源和下一阶段顺序见：
+
+- [理想参考读者规范](../docs/IDEAL_READER_SPEC.md)
+- [下一阶段有界机制计划](../docs/NEXT_BOUNDED_MECHANISM_PLAN.md)
+- [T7a 精确策略与训练诊断](../docs/IDEAL_POLICY_SANITY_CHECK.md)
+- [T7a 信息核算](../docs/INFORMATION_ACCOUNTING.md)
+- [开放问题与阻塞项](../docs/OPEN_ISSUES.md)
+
+> **显著状态声明：本轮是理想基线验证，不是人类行为拟合。当前状态为
+> `NOT_READY_FOR_ADDING_COGNITIVE_BOUNDS`。**
+
 ## 文档
 
+- [理想参考读者规范](../docs/IDEAL_READER_SPEC.md)
+- [下一阶段有界机制计划](../docs/NEXT_BOUNDED_MECHANISM_PLAN.md)
 - [模型形式规范](../docs/SINGLE_LEVEL_MODEL_SPEC.md)
 - [机制与参数语义](../docs/MECHANISM_PARAMETER_SEMANTICS.md)
 - [完整运行手册](../docs/RUNBOOK.md)
@@ -92,5 +151,5 @@ train→save→load 的连通性，最终 partial rollout 不做 PPO 更新。�
 - fixed-policy sensitivity 冻结 checkpoint；adapted-policy manifest 的
   `executed` 仍是 false。
 
-**因此，本目录当前交付的是可审计、可运行的单层 smoke 原型，不是完整阅读理解
-系统，也不是最终科学结论。**
+**因此，本目录当前交付的是可审计、可运行的单层环境与理想参考基线，不是完整
+阅读理解系统，不是人类行为拟合，也尚未准备好加入认知限制。**

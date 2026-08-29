@@ -1,0 +1,1187 @@
+{
+  "generated_at": "2026-08-29T15:46:12+08:00",
+  "scope": "T7a S4d targeted observability diagnosis and bounded training follow-up",
+  "metric_scope_note": "ideal_accuracy is preserved byte-for-value from S4b. Rational selectivity uses all 60 held-out test sentences exactly once per seed; agreement uses exact canonical states on 20 micro and 42 L=2..8 comparisons.",
+  "attribution": {
+    "path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/exact_solver/length_scaling_diagnosis.json",
+    "sha256": "5f9fe889bde87da8c3df2d55104305e6646cad52dc123e5f71dd8a0c4d6e7515",
+    "result": {
+      "cause": "environment_utility_scaling_defect",
+      "nuance": "The exact optimum is the observed degenerate class: no READ, and only SKIP before an early STOP. A literal full-sentence all-SKIP sweep is often worse than stopping even earlier.",
+      "s4b_training_failure_attribution_overturned": true,
+      "technical_lead_counter_hypothesis": "SUPPORTED_WITH_NUANCE"
+    },
+    "first_length_without_any_optimal_read": 6,
+    "length_22": {
+      "all_length_22_optima_are_skip_only_prefix_or_immediate_stop": true,
+      "all_length_22_optima_use_no_read": true,
+      "certificate": "READ has the same forward cursor effect as SKIP but can improve only one word; its maximum utility-plus-missed-cost gain is 115/L. REGRESS also upgrades at most one word and unlocks no forward state. At L=22 both bounds are below their resource costs.",
+      "equal_relevance_length": 22,
+      "exact_train_sentences_of_length_22": [
+        {
+          "full_all_skip_gap": {
+            "decimal": 36.353736370174644,
+            "exact": "399891100071921109/11000000000000000"
+          },
+          "immediate_stop_gap": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "optimal_action_sequence": [
+            "STOP"
+          ],
+          "optimal_skip_prefix_lengths": [
+            0
+          ],
+          "optimal_value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          },
+          "sentence_id": "7"
+        },
+        {
+          "full_all_skip_gap": {
+            "decimal": 33.14484637703769,
+            "exact": "729186620294829201/22000000000000000"
+          },
+          "immediate_stop_gap": {
+            "decimal": 0.27642353844360523,
+            "exact": "1216263569151863/4400000000000000"
+          },
+          "optimal_action_sequence": [
+            "SKIP",
+            "STOP"
+          ],
+          "optimal_skip_prefix_lengths": [
+            1
+          ],
+          "optimal_value": {
+            "decimal": -14.723576461556394,
+            "exact": "-64783736430848137/4400000000000000"
+          },
+          "sentence_id": "74"
+        },
+        {
+          "full_all_skip_gap": {
+            "decimal": 51.249301786698844,
+            "exact": "2254969278614749057/44000000000000000"
+          },
+          "immediate_stop_gap": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "optimal_action_sequence": [
+            "STOP"
+          ],
+          "optimal_skip_prefix_lengths": [
+            0
+          ],
+          "optimal_value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          },
+          "sentence_id": "227"
+        },
+        {
+          "full_all_skip_gap": {
+            "decimal": 47.18830293917809,
+            "exact": "4152570658647671489/88000000000000000"
+          },
+          "immediate_stop_gap": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "optimal_action_sequence": [
+            "STOP"
+          ],
+          "optimal_skip_prefix_lengths": [
+            0
+          ],
+          "optimal_value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          },
+          "sentence_id": "297"
+        },
+        {
+          "full_all_skip_gap": {
+            "decimal": 25.142813768795214,
+            "exact": "885027044661591511/35200000000000000"
+          },
+          "immediate_stop_gap": {
+            "decimal": 0.1790219170058051,
+            "exact": "315078573930217/1760000000000000"
+          },
+          "optimal_action_sequence": [
+            "SKIP",
+            "SKIP",
+            "STOP"
+          ],
+          "optimal_skip_prefix_lengths": [
+            2
+          ],
+          "optimal_value": {
+            "decimal": -14.820978082994195,
+            "exact": "-26084921426069783/1760000000000000"
+          },
+          "sentence_id": "243"
+        },
+        {
+          "full_all_skip_gap": {
+            "decimal": 36.41927712349422,
+            "exact": "801224096716872827/22000000000000000"
+          },
+          "immediate_stop_gap": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "optimal_action_sequence": [
+            "STOP"
+          ],
+          "optimal_skip_prefix_lengths": [
+            0
+          ],
+          "optimal_value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          },
+          "sentence_id": "224"
+        },
+        {
+          "full_all_skip_gap": {
+            "decimal": 36.17772520836097,
+            "exact": "15918199091678825221/440000000000000000"
+          },
+          "immediate_stop_gap": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "optimal_action_sequence": [
+            "STOP"
+          ],
+          "optimal_skip_prefix_lengths": [
+            0
+          ],
+          "optimal_value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          },
+          "sentence_id": "163"
+        }
+      ],
+      "literal_full_sentence_all_skip_is_always_optimal": false,
+      "maximum_one_word_terminal_gain": {
+        "decimal": 5.2272727272727275,
+        "exact": "115/22"
+      },
+      "read_over_skip_cost": {
+        "decimal": 21.875065,
+        "exact": "4375013/200000"
+      },
+      "regress_cost": {
+        "decimal": 28.21675,
+        "exact": "112867/4000"
+      },
+      "strict_dominance_certificate_pass": true
+    }
+  },
+  "gate": {
+    "path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/exact_solver/gate.json",
+    "sha256": "fddf316665b3b492ff31f4ff52c49676af7b67dfa145415d1ec8bb35e7280c37",
+    "pass": true,
+    "b7_satisfied": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "B1": true,
+      "B10": true,
+      "B2": true,
+      "B3": true,
+      "B4": true,
+      "B5": true,
+      "B6": true,
+      "B7": true,
+      "B8": true,
+      "B9": true
+    },
+    "config_sha256": {
+      "ideal_accuracy_sanity.yaml": "aee9fb4e8330564ba33d6085c33b6b008f78997a0d8d46c94051bc012d651707",
+      "ideal_rational_reader.yaml": "1547a798cf481d36f9f244cf5069359750c5b4a4754d9ee915baa46585f5f495"
+    },
+    "reason": "All fourteen exact-policy propositions, including preview-driven B7, no-preview B8, mixed long-fixture B9, length-invariant B10, and all solver/environment per-step alignment checks passed.",
+    "solver_version": "t7a-exact-fraction-dp-v3-per-word",
+    "alignment": {
+      "path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/exact_solver/alignment.json",
+      "sha256": "6db2acf935221d827fc404b5f7bd9c931af14fa573b89d4bb501b13b3de6324e",
+      "pass": true,
+      "comparison_count": 80,
+      "max_step_absolute_error": 1.7763568394002505e-15,
+      "max_total_absolute_error": 1.7763568394002505e-15
+    }
+  },
+  "configs": {
+    "ideal_accuracy_sanity": {
+      "config_path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/configs/ideal_accuracy_sanity.yaml",
+      "config_sha256": "aee9fb4e8330564ba33d6085c33b6b008f78997a0d8d46c94051bc012d651707",
+      "maximum_allowed_timesteps_per_seed": 100000,
+      "agreement_method_artifact": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/ideal_accuracy/agreement_with_exact.json",
+      "seeds": {
+        "42": {
+          "seed": 42,
+          "algorithm": "MaskablePPO",
+          "environment_semantics_version": "v2_ideal",
+          "metric_scope": "deterministic 5-episode train-split rollout performed by the training CLI after checkpoint reload",
+          "evaluation_episode_count": 5,
+          "action_counts": {
+            "read": 86,
+            "skip": 0,
+            "regress": 0,
+            "invalid": 0
+          },
+          "invalid_action_rate": 0.0,
+          "training_invalid_action_rate": 0.0,
+          "skip_rate": 0.0,
+          "read_rate": 1.0,
+          "regression_rate": 0.0,
+          "information_coverage": 1.0,
+          "frontier_coverage": 1.0,
+          "comprehension_score": 1.0,
+          "agreement_with_exact": {
+            "matching_states": 20,
+            "compared_states": 20,
+            "value": 1.0,
+            "threshold": 0.9,
+            "meets_threshold": true
+          },
+          "training_curve": {
+            "point_count": 24,
+            "first": {
+              "timesteps": 4096,
+              "ep_rew_mean": -8.257439470000001
+            },
+            "middle": {
+              "timesteps": 53248,
+              "ep_rew_mean": 66.12139567999999
+            },
+            "last": {
+              "timesteps": 98304,
+              "ep_rew_mean": 94.03029155
+            },
+            "monotonic_nonincreasing": false,
+            "has_nan": false,
+            "has_non_finite": false
+          },
+          "training_timesteps": {
+            "requested": 100000,
+            "actual": 100000,
+            "maximum_allowed": 100000,
+            "within_limit": true
+          },
+          "checkpoint_reload": {
+            "passed": true,
+            "episodes_completed": 5,
+            "at_least_five_episodes": true
+          },
+          "all_skip_among_movement_actions": false,
+          "all_read_among_movement_actions": true,
+          "checkpoint_sha256": "23ecff8783fbb8b159179ec589c9bc7629e4b2a978fc831f33943ddd952f8b49",
+          "metrics_sha256": "db52863522867c9766004ec3ff836b8438f78778dfce1e619f88a69f0f4a4f5b",
+          "resolved_config_sha256": "4c9c56a95a651fe1fa8801c0a550b0e03c3296021f31f3f9999655a7efc24839",
+          "run_manifest_gate_sha256": "63f27b252f20c11d3805ce5376be4fc1b2e8dfedcea6ce9681b59a19fa6d21de"
+        },
+        "43": {
+          "seed": 43,
+          "algorithm": "MaskablePPO",
+          "environment_semantics_version": "v2_ideal",
+          "metric_scope": "deterministic 5-episode train-split rollout performed by the training CLI after checkpoint reload",
+          "evaluation_episode_count": 5,
+          "action_counts": {
+            "read": 99,
+            "skip": 0,
+            "regress": 0,
+            "invalid": 0
+          },
+          "invalid_action_rate": 0.0,
+          "training_invalid_action_rate": 0.0,
+          "skip_rate": 0.0,
+          "read_rate": 1.0,
+          "regression_rate": 0.0,
+          "information_coverage": 1.0,
+          "frontier_coverage": 1.0,
+          "comprehension_score": 1.0,
+          "agreement_with_exact": {
+            "matching_states": 20,
+            "compared_states": 20,
+            "value": 1.0,
+            "threshold": 0.9,
+            "meets_threshold": true
+          },
+          "training_curve": {
+            "point_count": 24,
+            "first": {
+              "timesteps": 4096,
+              "ep_rew_mean": -8.43548773
+            },
+            "middle": {
+              "timesteps": 53248,
+              "ep_rew_mean": 80.36302257
+            },
+            "last": {
+              "timesteps": 98304,
+              "ep_rew_mean": 96.42154984999999
+            },
+            "monotonic_nonincreasing": false,
+            "has_nan": false,
+            "has_non_finite": false
+          },
+          "training_timesteps": {
+            "requested": 100000,
+            "actual": 100000,
+            "maximum_allowed": 100000,
+            "within_limit": true
+          },
+          "checkpoint_reload": {
+            "passed": true,
+            "episodes_completed": 5,
+            "at_least_five_episodes": true
+          },
+          "all_skip_among_movement_actions": false,
+          "all_read_among_movement_actions": true,
+          "checkpoint_sha256": "ca48e541af3e2d8115a511531bbee0a90196c1567d78b240b1d7ad526651bedb",
+          "metrics_sha256": "14add93aceaffc4a27d9c18b0f0441ae1fb3e153ba5c29059bb60dec9ccd5069",
+          "resolved_config_sha256": "d7e67893ca96a2ae5b6d4fffb5e6dff63d180d53bc6eaa45ffa1dd2af6c0e642",
+          "run_manifest_gate_sha256": "63f27b252f20c11d3805ce5376be4fc1b2e8dfedcea6ce9681b59a19fa6d21de"
+        },
+        "44": {
+          "seed": 44,
+          "algorithm": "MaskablePPO",
+          "environment_semantics_version": "v2_ideal",
+          "metric_scope": "deterministic 5-episode train-split rollout performed by the training CLI after checkpoint reload",
+          "evaluation_episode_count": 5,
+          "action_counts": {
+            "read": 102,
+            "skip": 0,
+            "regress": 0,
+            "invalid": 0
+          },
+          "invalid_action_rate": 0.0,
+          "training_invalid_action_rate": 0.0,
+          "skip_rate": 0.0,
+          "read_rate": 1.0,
+          "regression_rate": 0.0,
+          "information_coverage": 1.0,
+          "frontier_coverage": 1.0,
+          "comprehension_score": 1.0,
+          "agreement_with_exact": {
+            "matching_states": 20,
+            "compared_states": 20,
+            "value": 1.0,
+            "threshold": 0.9,
+            "meets_threshold": true
+          },
+          "training_curve": {
+            "point_count": 24,
+            "first": {
+              "timesteps": 4096,
+              "ep_rew_mean": -6.104169529999999
+            },
+            "middle": {
+              "timesteps": 53248,
+              "ep_rew_mean": 75.74693902
+            },
+            "last": {
+              "timesteps": 98304,
+              "ep_rew_mean": 94.50347832
+            },
+            "monotonic_nonincreasing": false,
+            "has_nan": false,
+            "has_non_finite": false
+          },
+          "training_timesteps": {
+            "requested": 100000,
+            "actual": 100000,
+            "maximum_allowed": 100000,
+            "within_limit": true
+          },
+          "checkpoint_reload": {
+            "passed": true,
+            "episodes_completed": 5,
+            "at_least_five_episodes": true
+          },
+          "all_skip_among_movement_actions": false,
+          "all_read_among_movement_actions": true,
+          "checkpoint_sha256": "c3b334234710144c32efaba748b8e65c60499de0bf9150bd06eda7b9ed247dca",
+          "metrics_sha256": "4f41690e6a279dd7cd58a28093875b9c6a86e784a13337ab385f7a0050ea8162",
+          "resolved_config_sha256": "e232647e5ba23541e0496dad8a8ef34d194f00f4981e97cf2ae09ca90b444540",
+          "run_manifest_gate_sha256": "63f27b252f20c11d3805ce5376be4fc1b2e8dfedcea6ce9681b59a19fa6d21de"
+        }
+      }
+    },
+    "ideal_rational_reader": {
+      "config_path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/configs/ideal_rational_reader.yaml",
+      "config_sha256": "1547a798cf481d36f9f244cf5069359750c5b4a4754d9ee915baa46585f5f495",
+      "maximum_allowed_timesteps_per_seed": 300000,
+      "formal_training": {
+        "learning_rate": 0.005,
+        "n_steps": 256,
+        "n_epochs": 10,
+        "ent_coef": 0.01,
+        "total_timesteps": 20480,
+        "device": "cpu",
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "observability_diagnosis_artifact": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/ideal_rational/observability_diagnosis.json",
+      "agreement_method_artifact": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/ideal_rational/agreement_with_exact.json",
+      "long_agreement_method_artifact": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/ideal_rational/agreement_with_exact_long.json",
+      "selectivity_artifact": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/ideal_rational/selectivity_analysis.json",
+      "decision_threshold_plot": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/ideal_rational/decision_thresholds.png",
+      "training_diagnosis_artifact": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/ideal_rational/training_diagnosis.json",
+      "seeds": {
+        "42": {
+          "run_dir": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_42/ideal_rational",
+          "seed": 42,
+          "algorithm": "MaskablePPO",
+          "environment_semantics_version": "v2_ideal",
+          "observation_schema_version": "srr-obs-v2",
+          "preview_quality_source": "length_frequency_causal_placeholder",
+          "checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_42/ideal_rational/model.zip",
+          "checkpoint_sha256": "11ce8c91d245bf856cd79b2fcc1f618ca6dd41a01279815d3494e3507307146a",
+          "checkpoint_reload": {
+            "passed": true,
+            "algorithm": "MaskablePPO",
+            "episodes_completed": 5
+          },
+          "requested_total_timesteps": 20480,
+          "actual_total_timesteps": 20480,
+          "training_invalid_action_rate": 0.0,
+          "test_protocol": "all 60 held-out sentences exactly once, deterministic masked policy",
+          "test_action_counts": {
+            "read": 698,
+            "skip": 644,
+            "regress": 10,
+            "stop": 60,
+            "invalid": 0
+          },
+          "test_read_rate": {
+            "value": 0.5201192250372578,
+            "numerator": 698,
+            "denominator": 1342,
+            "definition": "valid READ / (valid READ + valid SKIP) forward decisions"
+          },
+          "test_skip_rate_forward_only": {
+            "value": 0.4798807749627422,
+            "numerator": 644,
+            "denominator": 1342,
+            "definition": "valid SKIP / (valid READ + valid SKIP) forward decisions"
+          },
+          "test_behavior": {
+            "skip_rate": {
+              "value": 0.47633136094674555,
+              "numerator": 644.0,
+              "denominator": 1352.0,
+              "definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+            },
+            "regression_rate": {
+              "value": 0.0073964497041420114,
+              "numerator": 10.0,
+              "denominator": 1352.0,
+              "definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+            },
+            "frontier_coverage": {
+              "value": 1.0,
+              "numerator": 1332.0,
+              "denominator": 1332.0,
+              "definition": "Total true entries in the terminal ever_reached bitmaps divided by total sentence word positions; this monotone reach metric is never used as v2 comprehension."
+            },
+            "information_coverage": {
+              "value": 0.802240007668868,
+              "numerator": 1068.5836902149322,
+              "denominator": 1332.0,
+              "definition": "Sum of terminal task-relevance-weighted acquired information divided by the sum of task relevance weights."
+            },
+            "episode_return": {
+              "value": 16.78506062953107,
+              "numerator": 1007.1036377718642,
+              "denominator": 60.0,
+              "definition": "Sum of undiscounted episode returns divided by the number of completed episodes."
+            },
+            "invalid_action_rate": {
+              "value": 0.0,
+              "numerator": 0.0,
+              "denominator": 1412.0,
+              "definition": "Total invalid actions divided by total environment steps across episodes."
+            },
+            "truncation_rate": {
+              "value": 0.0,
+              "numerator": 0.0,
+              "denominator": 60.0,
+              "definition": "Number of truncated episodes divided by the number of completed episodes."
+            }
+          },
+          "preview_quality_by_forward_action": {
+            "skipped_words": {
+              "n": 644,
+              "mean": 0.7740536459987146,
+              "median": 0.8567478403900504,
+              "sample_std": 0.14827724475781184,
+              "min": 0.3778247202786272,
+              "q1": 0.7145685862839647,
+              "q3": 0.8784205046101242,
+              "max": 0.9078607371039285
+            },
+            "read_words": {
+              "n": 698,
+              "mean": 0.21521242813039,
+              "median": 0.18901873857518126,
+              "sample_std": 0.1320985883836492,
+              "min": 0.05123670213447444,
+              "q1": 0.11910257903154292,
+              "q3": 0.2920472792329956,
+              "max": 0.9167752533092909
+            }
+          },
+          "preview_quality_effect_size": {
+            "mean_difference_skip_minus_read": 0.5588412178683246,
+            "cohens_d_skip_minus_read": 3.989007916679302,
+            "status": "defined with sample-standard-deviation pooled effect size"
+          },
+          "no_preview_words_read_rate": {
+            "conditional_on_reached_forward_decision": {
+              "numerator": 144,
+              "denominator": 144,
+              "value": 1.0
+            },
+            "across_all_test_tokens": {
+              "numerator": 144,
+              "denominator": 144,
+              "value": 1.0
+            }
+          },
+          "empirical_decision_threshold": {
+            "estimated_q_threshold": 0.40594736531871756,
+            "best_threshold_interval": [
+              0.40538239861764214,
+              0.40651233201979303
+            ],
+            "fit_accuracy": 0.9807852965747702,
+            "states": 1197,
+            "read_below_threshold": 538,
+            "read_at_or_above_threshold": 15,
+            "skip_below_threshold": 8,
+            "skip_at_or_above_threshold": 636,
+            "status": "estimated by maximum-accuracy monotone threshold on preview-available forward decisions",
+            "theoretical_q_threshold": 0.5997666666666667,
+            "difference_empirical_minus_theoretical": -0.1938193013479491
+          },
+          "micro_agreement": {
+            "matching_states": 16,
+            "compared_states": 20,
+            "value": 0.8,
+            "meets_threshold": false
+          },
+          "long_agreement": {
+            "matching_states": 39,
+            "compared_states": 42,
+            "value": 0.9285714285714286,
+            "meets_threshold": true
+          },
+          "selectivity_supported": true,
+          "meets_required_agreement_both_scopes": false
+        },
+        "43": {
+          "run_dir": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_43/ideal_rational",
+          "seed": 43,
+          "algorithm": "MaskablePPO",
+          "environment_semantics_version": "v2_ideal",
+          "observation_schema_version": "srr-obs-v2",
+          "preview_quality_source": "length_frequency_causal_placeholder",
+          "checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_43/ideal_rational/model.zip",
+          "checkpoint_sha256": "3a9120f50abcb04eacb751682f7dd84fb41d0d92213099d53e3d47e79ecde337",
+          "checkpoint_reload": {
+            "passed": true,
+            "algorithm": "MaskablePPO",
+            "episodes_completed": 5
+          },
+          "requested_total_timesteps": 20480,
+          "actual_total_timesteps": 20480,
+          "training_invalid_action_rate": 0.0,
+          "test_protocol": "all 60 held-out sentences exactly once, deterministic masked policy",
+          "test_action_counts": {
+            "read": 740,
+            "skip": 592,
+            "regress": 0,
+            "stop": 60,
+            "invalid": 0
+          },
+          "test_read_rate": {
+            "value": 0.5555555555555556,
+            "numerator": 740,
+            "denominator": 1332,
+            "definition": "valid READ / (valid READ + valid SKIP) forward decisions"
+          },
+          "test_skip_rate_forward_only": {
+            "value": 0.4444444444444444,
+            "numerator": 592,
+            "denominator": 1332,
+            "definition": "valid SKIP / (valid READ + valid SKIP) forward decisions"
+          },
+          "test_behavior": {
+            "skip_rate": {
+              "value": 0.4444444444444444,
+              "numerator": 592.0,
+              "denominator": 1332.0,
+              "definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+            },
+            "regression_rate": {
+              "value": 0.0,
+              "numerator": 0.0,
+              "denominator": 1332.0,
+              "definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+            },
+            "frontier_coverage": {
+              "value": 1.0,
+              "numerator": 1332.0,
+              "denominator": 1332.0,
+              "definition": "Total true entries in the terminal ever_reached bitmaps divided by total sentence word positions; this monotone reach metric is never used as v2 comprehension."
+            },
+            "information_coverage": {
+              "value": 0.8229047547532549,
+              "numerator": 1096.1091333313354,
+              "denominator": 1332.0,
+              "definition": "Sum of terminal task-relevance-weighted acquired information divided by the sum of task relevance weights."
+            },
+            "episode_return": {
+              "value": 17.755889374745017,
+              "numerator": 1065.353362484701,
+              "denominator": 60.0,
+              "definition": "Sum of undiscounted episode returns divided by the number of completed episodes."
+            },
+            "invalid_action_rate": {
+              "value": 0.0,
+              "numerator": 0.0,
+              "denominator": 1392.0,
+              "definition": "Total invalid actions divided by total environment steps across episodes."
+            },
+            "truncation_rate": {
+              "value": 0.0,
+              "numerator": 0.0,
+              "denominator": 60.0,
+              "definition": "Number of truncated episodes divided by the number of completed episodes."
+            }
+          },
+          "preview_quality_by_forward_action": {
+            "skipped_words": {
+              "n": 592,
+              "mean": 0.8020475975930973,
+              "median": 0.8567478403900504,
+              "sample_std": 0.11825953780390655,
+              "min": 0.4096106569715153,
+              "q1": 0.7820866706839367,
+              "q3": 0.8784205046101242,
+              "max": 0.9078607371039285
+            },
+            "read_words": {
+              "n": 740,
+              "mean": 0.23057564277380546,
+              "median": 0.18901873857518126,
+              "sample_std": 0.1400372229706668,
+              "min": 0.05123670213447444,
+              "q1": 0.12357767960095112,
+              "q3": 0.3078296981376523,
+              "max": 0.9167752533092909
+            }
+          },
+          "preview_quality_effect_size": {
+            "mean_difference_skip_minus_read": 0.5714719548192918,
+            "cohens_d_skip_minus_read": 4.36876988727418,
+            "status": "defined with sample-standard-deviation pooled effect size"
+          },
+          "no_preview_words_read_rate": {
+            "conditional_on_reached_forward_decision": {
+              "numerator": 144,
+              "denominator": 144,
+              "value": 1.0
+            },
+            "across_all_test_tokens": {
+              "numerator": 144,
+              "denominator": 144,
+              "value": 1.0
+            }
+          },
+          "empirical_decision_threshold": {
+            "estimated_q_threshold": 0.4726268421496672,
+            "best_threshold_interval": [
+              0.461433854770655,
+              0.4838198295286794
+            ],
+            "fit_accuracy": 0.9789562289562289,
+            "states": 1188,
+            "read_below_threshold": 580,
+            "read_at_or_above_threshold": 16,
+            "skip_below_threshold": 9,
+            "skip_at_or_above_threshold": 583,
+            "status": "estimated by maximum-accuracy monotone threshold on preview-available forward decisions",
+            "theoretical_q_threshold": 0.5997666666666667,
+            "difference_empirical_minus_theoretical": -0.12713982451699946
+          },
+          "micro_agreement": {
+            "matching_states": 19,
+            "compared_states": 20,
+            "value": 0.95,
+            "meets_threshold": true
+          },
+          "long_agreement": {
+            "matching_states": 42,
+            "compared_states": 42,
+            "value": 1.0,
+            "meets_threshold": true
+          },
+          "selectivity_supported": true,
+          "meets_required_agreement_both_scopes": true
+        },
+        "44": {
+          "run_dir": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_44/ideal_rational",
+          "seed": 44,
+          "algorithm": "MaskablePPO",
+          "environment_semantics_version": "v2_ideal",
+          "observation_schema_version": "srr-obs-v2",
+          "preview_quality_source": "length_frequency_causal_placeholder",
+          "checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_44/ideal_rational/model.zip",
+          "checkpoint_sha256": "a03cf2529999daf98b6215193a1f0ac0f576cf34038fd1924dfa8b6442eefbdb",
+          "checkpoint_reload": {
+            "passed": true,
+            "algorithm": "MaskablePPO",
+            "episodes_completed": 5
+          },
+          "requested_total_timesteps": 20480,
+          "actual_total_timesteps": 20480,
+          "training_invalid_action_rate": 0.0,
+          "test_protocol": "all 60 held-out sentences exactly once, deterministic masked policy",
+          "test_action_counts": {
+            "read": 849,
+            "skip": 483,
+            "regress": 0,
+            "stop": 60,
+            "invalid": 0
+          },
+          "test_read_rate": {
+            "value": 0.6373873873873874,
+            "numerator": 849,
+            "denominator": 1332,
+            "definition": "valid READ / (valid READ + valid SKIP) forward decisions"
+          },
+          "test_skip_rate_forward_only": {
+            "value": 0.36261261261261263,
+            "numerator": 483,
+            "denominator": 1332,
+            "definition": "valid SKIP / (valid READ + valid SKIP) forward decisions"
+          },
+          "test_behavior": {
+            "skip_rate": {
+              "value": 0.36261261261261263,
+              "numerator": 483.0,
+              "denominator": 1332.0,
+              "definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+            },
+            "regression_rate": {
+              "value": 0.0,
+              "numerator": 0.0,
+              "denominator": 1332.0,
+              "definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+            },
+            "frontier_coverage": {
+              "value": 1.0,
+              "numerator": 1332.0,
+              "denominator": 1332.0,
+              "definition": "Total true entries in the terminal ever_reached bitmaps divided by total sentence word positions; this monotone reach metric is never used as v2 comprehension."
+            },
+            "information_coverage": {
+              "value": 0.8689211961336414,
+              "numerator": 1157.4030332500104,
+              "denominator": 1332.0,
+              "definition": "Sum of terminal task-relevance-weighted acquired information divided by the sum of task relevance weights."
+            },
+            "episode_return": {
+              "value": 18.48356860833368,
+              "numerator": 1109.014116500021,
+              "denominator": 60.0,
+              "definition": "Sum of undiscounted episode returns divided by the number of completed episodes."
+            },
+            "invalid_action_rate": {
+              "value": 0.0,
+              "numerator": 0.0,
+              "denominator": 1392.0,
+              "definition": "Total invalid actions divided by total environment steps across episodes."
+            },
+            "truncation_rate": {
+              "value": 0.0,
+              "numerator": 0.0,
+              "denominator": 60.0,
+              "definition": "Number of truncated episodes divided by the number of completed episodes."
+            }
+          },
+          "preview_quality_by_forward_action": {
+            "skipped_words": {
+              "n": 483,
+              "mean": 0.8513541290545491,
+              "median": 0.8745618611426376,
+              "sample_std": 0.04829432580964975,
+              "min": 0.6097063319992253,
+              "q1": 0.8270688134223921,
+              "q3": 0.8784205046101242,
+              "max": 0.9078607371039285
+            },
+            "read_words": {
+              "n": 849,
+              "mean": 0.2758941214303679,
+              "median": 0.22467570139343035,
+              "sample_std": 0.1787447163909968,
+              "min": 0.05123670213447444,
+              "q1": 0.12997579737443193,
+              "q3": 0.3781832167257159,
+              "max": 0.9167752533092909
+            }
+          },
+          "preview_quality_effect_size": {
+            "mean_difference_skip_minus_read": 0.5754600076241811,
+            "cohens_d_skip_minus_read": 3.950768733365597,
+            "status": "defined with sample-standard-deviation pooled effect size"
+          },
+          "no_preview_words_read_rate": {
+            "conditional_on_reached_forward_decision": {
+              "numerator": 144,
+              "denominator": 144,
+              "value": 1.0
+            },
+            "across_all_test_tokens": {
+              "numerator": 144,
+              "denominator": 144,
+              "value": 1.0
+            }
+          },
+          "empirical_decision_threshold": {
+            "estimated_q_threshold": 0.6915811584112974,
+            "best_threshold_interval": [
+              0.6915811584112974,
+              0.6915811584112974
+            ],
+            "fit_accuracy": 0.9848484848484849,
+            "states": 1188,
+            "read_below_threshold": 693,
+            "read_at_or_above_threshold": 12,
+            "skip_below_threshold": 6,
+            "skip_at_or_above_threshold": 477,
+            "status": "estimated by maximum-accuracy monotone threshold on preview-available forward decisions",
+            "theoretical_q_threshold": 0.5997666666666667,
+            "difference_empirical_minus_theoretical": 0.09181449174463074
+          },
+          "micro_agreement": {
+            "matching_states": 17,
+            "compared_states": 20,
+            "value": 0.85,
+            "meets_threshold": false
+          },
+          "long_agreement": {
+            "matching_states": 38,
+            "compared_states": 42,
+            "value": 0.9047619047619048,
+            "meets_threshold": true
+          },
+          "selectivity_supported": true,
+          "meets_required_agreement_both_scopes": false
+        }
+      }
+    }
+  },
+  "selectivity_analysis": {
+    "path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/ideal_rational/selectivity_analysis.json",
+    "sha256": "7975fe678e703f2e6e705d4cd3aaafc100c0c2487548f7f6f694e69cf8a7df31",
+    "plot_path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/ideal_rational/decision_thresholds.png",
+    "plot_sha256": "cc5283ea3a7b8c47fb9270c11436919b65ad3b34acae2792e5b9eb3cda6ab550",
+    "all_three_seeds_selective": true,
+    "all_three_seeds_meet_micro_and_long_agreement": false,
+    "pooled": {
+      "action_counts": {
+        "read": 2287,
+        "skip": 1719,
+        "regress": 10,
+        "stop": 180,
+        "invalid": 0
+      },
+      "read_rate": {
+        "value": 0.5708936595107339,
+        "numerator": 2287,
+        "denominator": 4006,
+        "definition": "valid READ / (valid READ + valid SKIP) forward decisions"
+      },
+      "skip_rate_forward_only": {
+        "value": 0.4291063404892661,
+        "numerator": 1719,
+        "denominator": 4006,
+        "definition": "valid SKIP / (valid READ + valid SKIP) forward decisions"
+      },
+      "preview_quality_by_forward_action": {
+        "skipped_words": {
+          "n": 1719,
+          "mean": 0.8054140605768662,
+          "median": 0.8680261521577745,
+          "sample_std": 0.12107885915820966,
+          "min": 0.3778247202786272,
+          "q1": 0.7828727891217165,
+          "q3": 0.8784205046101242,
+          "max": 0.9078607371039285
+        },
+        "read_words": {
+          "n": 2287,
+          "mean": 0.24271025779711872,
+          "median": 0.19197019907727614,
+          "sample_std": 0.1555614361935708,
+          "min": 0.05123670213447444,
+          "q1": 0.12485542684453015,
+          "q3": 0.3158211456096737,
+          "max": 0.9167752533092909
+        }
+      },
+      "two_group_statistic": {
+        "mean_difference_skip_minus_read": 0.5627038027797474,
+        "cohens_d_skip_minus_read": 3.9683811031106906,
+        "status": "defined with sample-standard-deviation pooled effect size"
+      },
+      "no_preview_words_read_rate": {
+        "conditional_on_reached_forward_decision": {
+          "numerator": 432,
+          "denominator": 432,
+          "value": 1.0
+        },
+        "across_all_test_tokens": {
+          "numerator": 432,
+          "denominator": 432,
+          "value": 1.0
+        }
+      },
+      "empirical_decision_threshold": {
+        "estimated_q_threshold": 0.4726268421496672,
+        "best_threshold_interval": [
+          0.461433854770655,
+          0.4838198295286794
+        ],
+        "fit_accuracy": 0.9479429051217464,
+        "states": 3573,
+        "read_below_threshold": 1722,
+        "read_at_or_above_threshold": 132,
+        "skip_below_threshold": 54,
+        "skip_at_or_above_threshold": 1665,
+        "status": "estimated by maximum-accuracy monotone threshold on preview-available forward decisions",
+        "theoretical_q_threshold": 0.5997666666666667,
+        "difference_empirical_minus_theoretical": -0.12713982451699946
+      },
+      "q_action_histogram": [
+        {
+          "q_min_inclusive": 0.0,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.1,
+          "read": 355,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.1,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.2,
+          "read": 839,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.2,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.30000000000000004,
+          "read": 447,
+          "skip": 0,
+          "skip_fraction": 0.0
+        },
+        {
+          "q_min_inclusive": 0.30000000000000004,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.4,
+          "read": 307,
+          "skip": 3,
+          "skip_fraction": 0.00967741935483871
+        },
+        {
+          "q_min_inclusive": 0.4,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.5,
+          "read": 191,
+          "skip": 81,
+          "skip_fraction": 0.2977941176470588
+        },
+        {
+          "q_min_inclusive": 0.5,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.6000000000000001,
+          "read": 73,
+          "skip": 104,
+          "skip_fraction": 0.5875706214689266
+        },
+        {
+          "q_min_inclusive": 0.6000000000000001,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.7000000000000001,
+          "read": 34,
+          "skip": 89,
+          "skip_fraction": 0.7235772357723578
+        },
+        {
+          "q_min_inclusive": 0.7000000000000001,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.8,
+          "read": 16,
+          "skip": 185,
+          "skip_fraction": 0.9203980099502488
+        },
+        {
+          "q_min_inclusive": 0.8,
+          "q_max_inclusive": null,
+          "q_max_exclusive": 0.9,
+          "read": 18,
+          "skip": 1173,
+          "skip_fraction": 0.9848866498740554
+        },
+        {
+          "q_min_inclusive": 0.9,
+          "q_max_inclusive": 1.0,
+          "q_max_exclusive": null,
+          "read": 7,
+          "skip": 84,
+          "skip_fraction": 0.9230769230769231
+        }
+      ],
+      "selectivity_supported": true,
+      "seed_episode_pairs": 180
+    }
+  },
+  "training_diagnosis": {
+    "path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/ideal_rational/training_diagnosis.json",
+    "sha256": "52e575b808b25e5e0238be7448a352e8c97fcc8bff26a8fd2a0863c17add1ab6",
+    "summary": "All final seeds learn strong q-conditioned READ/SKIP selectivity, but empirical thresholds are seed-sensitive and seeds 42/44 remain below 0.90 on the micro exact scope."
+  },
+  "acceptance_criteria_section_16": [
+    {
+      "id": 1,
+      "criterion": "明确找到 all-SKIP 优势的定量来源",
+      "status": true,
+      "evidence": "length_scaling_diagnosis.json gives the mean-mode 1/L bound and exact L=2..8/L=22 gaps; frozen S2 ledger remains unchanged"
+    },
+    {
+      "id": 2,
+      "criterion": "progress、information、comprehension 已分离",
+      "status": true,
+      "evidence": "S4c regression includes existing frontier/information separation tests"
+    },
+    {
+      "id": 3,
+      "criterion": "ideal_accuracy 中 SKIP 无 preview 不获信息",
+      "status": true,
+      "evidence": "ideal_accuracy_sanity unchanged; A1-A4 pass and frozen ideal_accuracy results are preserved"
+    },
+    {
+      "id": 4,
+      "criterion": "ideal_accuracy 中 all-read 胜过 all-skip",
+      "status": true,
+      "evidence": "gate checks A2/A3 pass; sanity config SHA-256 unchanged"
+    },
+    {
+      "id": 5,
+      "criterion": "exact solver 不选择退化全 SKIP",
+      "status": true,
+      "evidence": "gate A3/B5/B9 pass; under per_word all L=6/7/8 optima mix READ and SKIP"
+    },
+    {
+      "id": 6,
+      "criterion": "ideal_rational 中允许选择性 SKIP",
+      "status": true,
+      "evidence": "All final checkpoints are selective on held-out test data: forward-only skip rates 0.4799/0.4444/0.3626; selectivity_analysis.json"
+    },
+    {
+      "id": 7,
+      "criterion": "无 preview 的关键词仍会被 READ",
+      "status": true,
+      "evidence": "Exact B8 passes; each checkpoint READs 144/144 unique no-preview test words"
+    },
+    {
+      "id": 8,
+      "criterion": "invalid_action_rate = 0",
+      "status": true,
+      "evidence": "All final runs record training and full-test invalid_action_rate=0; checkpoint reload passes"
+    },
+    {
+      "id": 9,
+      "criterion": "gamma 隐含时间偏好已消除或显式报告",
+      "status": true,
+      "evidence": "both ideal configs use gamma=1.0"
+    },
+    {
+      "id": 10,
+      "criterion": "PPO 在 micro task 上接近精确最优",
+      "status": false,
+      "evidence": "Micro agreement is 16/20, 19/20, 17/20 and long agreement is 39/42, 42/42, 38/42; seeds 42/44 miss the required 0.90 micro threshold"
+    },
+    {
+      "id": 11,
+      "criterion": "理想模型不依赖 q=1 的 legacy evidence",
+      "status": true,
+      "evidence": "sanity preview source is none; rational uses frozen length/frequency causal placeholder"
+    },
+    {
+      "id": 12,
+      "criterion": "原 legacy 实现和 checkpoint 未受破坏",
+      "status": true,
+      "evidence": "Full regression is 163 passed in 27.52s: all pre-existing 160 tests plus 3 S4d evaluation tests"
+    },
+    {
+      "id": 13,
+      "criterion": "没有通过手工 SKIP penalty 强迫结果",
+      "status": true,
+      "evidence": "reward is action resource cost plus terminal utility/costs; no READ bonus, SKIP penalty, word rule, or length rule"
+    },
+    {
+      "id": 14,
+      "criterion": "没有开始正式人类拟合",
+      "status": true,
+      "evidence": "runs are ideal-reference verification only; no human-fit objective or artifact was used"
+    },
+    {
+      "id": 15,
+      "criterion": "没有声称理想策略已经等同于人类策略",
+      "status": true,
+      "evidence": "IDEAL_POLICY_SANITY_CHECK.md labels the three-seed learned policy NOT_READY and makes no human-equivalence claim"
+    }
+  ],
+  "acceptance_summary": {
+    "true_count": 14,
+    "false_count": 1,
+    "pending_count": 0,
+    "false_ids": [
+      10
+    ],
+    "pending_ids": [],
+    "ready_for_adding_cognitive_bounds": false,
+    "status": "NOT_READY",
+    "reason": "Observability and selectivity pass, but only seed 43 reaches at least 0.90 agreement on both micro and long exact scopes; seeds 42 and 44 score 0.80 and 0.85 on micro."
+  },
+  "s5_evidence": {
+    "command": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python -m pytest sentence_rr/tests -v",
+    "reported_result": "163 passed in 27.52s",
+    "existing_test_count_preserved": 160,
+    "new_s4d_test_count": 3,
+    "full_output_path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/ideal_rational/pytest_full.txt",
+    "full_output_sha256": "811e4bb83df010eb8396e34ba092878c574a7c94f0edb3b7582ff9aac601f1c1"
+  },
+  "human_behavior_fit_claim": false
+}

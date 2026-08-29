@@ -27,14 +27,33 @@ from sentence_rr.mechanisms.perception import (
 )
 
 
-ENV_VERSION = "srr-env-v1"
-OBSERVATION_SCHEMA_VERSION = "srr-obs-v1"
+ENVIRONMENT_SEMANTICS_VERSIONS = ("v1", "v2_ideal")
+ENV_VERSION_BY_SEMANTICS = {
+    "v1": "srr-env-v1",
+    "v2_ideal": "srr-env-v2",
+}
+OBSERVATION_SCHEMA_VERSION_BY_SEMANTICS = {
+    "v1": "srr-obs-v1",
+    "v2_ideal": "srr-obs-v2",
+}
+# Backward-compatible names used by v1-only callers.
+ENV_VERSION = ENV_VERSION_BY_SEMANTICS["v1"]
+OBSERVATION_SCHEMA_VERSION = OBSERVATION_SCHEMA_VERSION_BY_SEMANTICS["v1"]
+PREVIEW_QUALITY_SOURCES = (
+    "none",
+    "length_frequency_causal_placeholder",
+    "legacy_bidirectional_q",
+)
 EVIDENCE_SOURCES = (
     "bidirectional_bert_ranked_integration",
     "causal_left_context",
+    "ideal_full_read",
 )
+TRAINING_ALGORITHMS = ("PPO", "MaskablePPO")
+DATASET_SOURCES = ("processed", "micro")
 
 DEFAULT_DATA: dict[str, Any] = {
+    "dataset_source": "processed",
     "dataset_path": (
         "step5/modules/rl_envs/sentence_read_v0319/assets/"
         "sentences_dataset_processed.json"
@@ -43,6 +62,7 @@ DEFAULT_DATA: dict[str, Any] = {
         "sentence_rr/data/splits/split_manifest_seed20260828.json"
     ),
     "split_seed": 20260828,
+    "micro_task_name": None,
 }
 
 
@@ -86,7 +106,7 @@ class CognitiveBoundsConfig:
     because that is the additive default.
     ``memory_capacity_k=4`` is inherited from ``short_term_memory.capacity`` in
     ``step5/config.yaml``.  ``skip_noise_multiplier``, ``read_gain``,
-    ``skip_gain``, ``memory_retention_lambda``, and
+    ``skip_gain``, ``preview_strength``, ``memory_retention_lambda``, and
     ``out_of_memory_decay_exponent`` remain provisional.
     """
 
@@ -99,6 +119,7 @@ class CognitiveBoundsConfig:
     perceptual_span_words: int = 1
     read_gain: float = 0.8
     skip_gain: float = 0.35
+    preview_strength: float = 0.35
 
     def __post_init__(self) -> None:
         sigma = _require_real("perception_noise_sigma", self.perception_noise_sigma)
@@ -134,6 +155,12 @@ class CognitiveBoundsConfig:
             gain = _require_real(name, getattr(self, name))
             if not 0.0 < gain <= 1.0:
                 raise ValueError(f"{name} must be in (0, 1]")
+
+        preview_strength = _require_real(
+            "preview_strength", self.preview_strength
+        )
+        if not 0.0 <= preview_strength < 1.0:
+            raise ValueError("preview_strength must be in [0, 1)")
 
 
 @dataclass(eq=True)
@@ -207,6 +234,12 @@ class ValuationConfig:
     the real time deadline.
 
     Other numeric defaults remain provisional unless separately sourced.
+
+    The v2 ideal rational configuration provisionally uses READ=225 ms,
+    SKIP=30 ms, REGRESS=275 ms, and STOP=0 ms.  A SKIP produces no fixation
+    dwell and pays only a saccade/scanning cost; typical saccades are 20--50 ms.
+    These timings are locked for T7a but remain provisional rather than fitted
+    cognitive estimates.
     """
 
     time_cost_per_ms: float = 0.008
@@ -216,6 +249,11 @@ class ValuationConfig:
     stop_effort_cost: float = 0.0
     missed_information_cost: float = 15.0
     comprehension_utility_weight: float = 100.0  # provisional T4b2 calibration
+    # ``mean`` preserves every configuration written before T7a S4c.
+    # ``per_word`` uses the separate coefficient below and is currently
+    # defined only for linear utility.
+    comprehension_utility_mode: str = "mean"
+    comprehension_utility_weight_per_word: float = 1.0
     # Source: step5/modules/rl_envs/sentence_read_v0319/RewardFunction.py:68-73.
     comprehension_utility_shape: str = "saturating"
     # Provisional T4b2 calibration; legacy source value 10 remains a grid control.
@@ -239,6 +277,7 @@ class ValuationConfig:
             "stop_effort_cost",
             "missed_information_cost",
             "comprehension_utility_weight",
+            "comprehension_utility_weight_per_word",
             "overtime_cost",
             "deadline_miss_cost",
             "read_duration_ms",
@@ -258,6 +297,23 @@ class ValuationConfig:
             raise ValueError(
                 "comprehension_utility_shape must be 'linear' or 'saturating'; "
                 f"got {self.comprehension_utility_shape!r}"
+            )
+
+        if (
+            not isinstance(self.comprehension_utility_mode, str)
+            or self.comprehension_utility_mode not in ("mean", "per_word")
+        ):
+            raise ValueError(
+                "comprehension_utility_mode must be 'mean' or 'per_word'; "
+                f"got {self.comprehension_utility_mode!r}"
+            )
+        if (
+            self.comprehension_utility_mode == "per_word"
+            and self.comprehension_utility_shape != "linear"
+        ):
+            raise ValueError(
+                "comprehension_utility_mode='per_word' requires "
+                "comprehension_utility_shape='linear'"
             )
 
         sigmoid_scale = _require_real(
@@ -301,8 +357,11 @@ class TrainingConfig:
     ent_coef: float = 0.01
 
     def __post_init__(self) -> None:
-        if self.algorithm != "PPO":
-            raise ValueError(f"algorithm must be 'PPO'; got {self.algorithm!r}")
+        if self.algorithm not in TRAINING_ALGORITHMS:
+            raise ValueError(
+                f"algorithm must be one of {TRAINING_ALGORITHMS}; "
+                f"got {self.algorithm!r}"
+            )
         if self.policy != "MlpPolicy":
             raise ValueError(f"policy must be 'MlpPolicy'; got {self.policy!r}")
         if not isinstance(self.net_arch, list) or not self.net_arch:
@@ -348,6 +407,7 @@ class TrainingConfig:
 class ExperimentConfig:
     """Resolved environment, task, valuation, data, and training configuration."""
 
+    environment_semantics_version: str = "v1"
     env_version: str = ENV_VERSION
     observation_schema_version: str = OBSERVATION_SCHEMA_VERSION
     cognitive_bounds: CognitiveBoundsConfig = field(
@@ -358,6 +418,7 @@ class ExperimentConfig:
     training: TrainingConfig = field(default_factory=TrainingConfig)
     data: dict[str, Any] = field(default_factory=lambda: dict(DEFAULT_DATA))
     evidence_source: str = "bidirectional_bert_ranked_integration"
+    preview_quality_source: str = "legacy_bidirectional_q"
     # Observation-composition compatibility only; independent of evidence provenance.
     legacy_feature_mode: bool = False
     auto_return_after_regression: bool = False
@@ -374,14 +435,28 @@ class ExperimentConfig:
                     f"{section} must be a {expected_type.__name__}; "
                     f"got {type(getattr(self, section)).__name__}"
                 )
-        if self.env_version != ENV_VERSION:
+        if self.environment_semantics_version not in ENVIRONMENT_SEMANTICS_VERSIONS:
             raise ValueError(
-                f"env_version must be {ENV_VERSION!r}; got {self.env_version!r}"
+                "environment_semantics_version must be one of "
+                f"{ENVIRONMENT_SEMANTICS_VERSIONS}; got "
+                f"{self.environment_semantics_version!r}"
             )
-        if self.observation_schema_version != OBSERVATION_SCHEMA_VERSION:
+        expected_env_version = ENV_VERSION_BY_SEMANTICS[
+            self.environment_semantics_version
+        ]
+        if self.env_version != expected_env_version:
             raise ValueError(
-                "observation_schema_version must be "
-                f"{OBSERVATION_SCHEMA_VERSION!r}; got "
+                "env_version must match environment_semantics_version: "
+                f"expected {expected_env_version!r}; got {self.env_version!r}"
+            )
+        expected_observation_version = OBSERVATION_SCHEMA_VERSION_BY_SEMANTICS[
+            self.environment_semantics_version
+        ]
+        if self.observation_schema_version != expected_observation_version:
+            raise ValueError(
+                "observation_schema_version must match "
+                "environment_semantics_version: expected "
+                f"{expected_observation_version!r}; got "
                 f"{self.observation_schema_version!r}"
             )
         _require_bool("legacy_feature_mode", self.legacy_feature_mode)
@@ -393,6 +468,45 @@ class ExperimentConfig:
                 f"evidence_source must be one of {EVIDENCE_SOURCES}; "
                 f"got {self.evidence_source!r}"
             )
+        if self.preview_quality_source not in PREVIEW_QUALITY_SOURCES:
+            raise ValueError(
+                "preview_quality_source must be one of "
+                f"{PREVIEW_QUALITY_SOURCES}; got {self.preview_quality_source!r}"
+            )
+        if (
+            self.environment_semantics_version == "v1"
+            and self.preview_quality_source != "legacy_bidirectional_q"
+        ):
+            raise ValueError(
+                "v1 requires preview_quality_source='legacy_bidirectional_q'"
+            )
+        if (
+            self.environment_semantics_version == "v2_ideal"
+            and self.preview_quality_source == "legacy_bidirectional_q"
+        ):
+            raise ValueError(
+                "preview_quality_source='legacy_bidirectional_q' is deprecated "
+                "and permitted only with environment_semantics_version='v1'"
+            )
+        if (
+            self.environment_semantics_version == "v2_ideal"
+            and self.evidence_source == "bidirectional_bert_ranked_integration"
+        ):
+            raise ValueError(
+                "v2_ideal forbids bidirectional q as read evidence; choose "
+                "evidence_source='ideal_full_read' or provide causal preprocessing"
+            )
+        expected_algorithm = (
+            "PPO"
+            if self.environment_semantics_version == "v1"
+            else "MaskablePPO"
+        )
+        if self.training.algorithm != expected_algorithm:
+            raise ValueError(
+                "training.algorithm must be selected by "
+                "environment_semantics_version: expected "
+                f"{expected_algorithm!r}; got {self.training.algorithm!r}"
+            )
 
         if not isinstance(self.data, dict):
             raise ValueError("data must be a mapping")
@@ -403,11 +517,28 @@ class ExperimentConfig:
         missing = sorted(allowed - set(self.data))
         if missing:
             raise ValueError(f"data is missing required key(s): {', '.join(missing)}")
+        if self.data["dataset_source"] not in DATASET_SOURCES:
+            raise ValueError(
+                f"data.dataset_source must be one of {DATASET_SOURCES}; "
+                f"got {self.data['dataset_source']!r}"
+            )
         for name in ("dataset_path", "split_manifest_path"):
             value = self.data[name]
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"data.{name} must be a non-empty string")
         _require_positive_int("data.split_seed", self.data["split_seed"], allow_zero=True)
+        micro_task_name = self.data["micro_task_name"]
+        if self.data["dataset_source"] == "micro":
+            if not isinstance(micro_task_name, str) or not micro_task_name.strip():
+                raise ValueError(
+                    "data.micro_task_name must be a non-empty string when "
+                    "data.dataset_source='micro'"
+                )
+        elif micro_task_name is not None:
+            raise ValueError(
+                "data.micro_task_name must be null when "
+                "data.dataset_source='processed'"
+            )
 
 
 _SECTION_TYPES = {
@@ -474,11 +605,20 @@ def load_config(path: str | Path) -> ExperimentConfig:
     for section in _SECTION_TYPES:
         values[section] = _construct_section(section, raw.get(section))
 
+    if "environment_semantics_version" not in raw:
+        raise ValueError(
+            "configuration is missing required environment_semantics_version; "
+            "需显式迁移，禁止静默默认 (explicit migration is required; silent "
+            "defaulting is forbidden)"
+        )
+
     for key in (
+        "environment_semantics_version",
         "env_version",
         "observation_schema_version",
         "data",
         "evidence_source",
+        "preview_quality_source",
         "legacy_feature_mode",
         "auto_return_after_regression",
     ):

@@ -1,0 +1,5260 @@
+{
+  "generated_at": "2026-08-29T15:42:33+08:00",
+  "solutions": {
+    "ideal_accuracy_sanity": {
+      "complete_state_policy": [
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": -15.0,
+              "exact": "-15"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP"
+          ],
+          "state": {
+            "cursor": -1,
+            "ever_reached_bitmap": 0,
+            "ever_reached_bits": "00",
+            "info_levels": [
+              0,
+              0
+            ],
+            "steps": 0,
+            "time_ms": 0,
+            "time_ticks": 0
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": -15.0,
+              "exact": "-15"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 1,
+            "ever_reached_bits": "01",
+            "info_levels": [
+              0,
+              0
+            ],
+            "steps": 1,
+            "time_ms": 30,
+            "time_ticks": 6
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 1,
+            "ever_reached_bits": "01",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 1,
+            "time_ms": 225,
+            "time_ticks": 45
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": -15.0,
+              "exact": "-15"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              0,
+              0
+            ],
+            "steps": 2,
+            "time_ms": 60,
+            "time_ticks": 12
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              0,
+              2
+            ],
+            "steps": 2,
+            "time_ms": 255,
+            "time_ticks": 51
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 2,
+            "time_ms": 255,
+            "time_ticks": 51
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 2,
+            "time_ms": 450,
+            "time_ticks": 90
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 3,
+            "time_ms": 335,
+            "time_ticks": 67
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 3,
+            "time_ms": 530,
+            "time_ticks": 106
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 3,
+            "time_ms": 530,
+            "time_ticks": 106
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 3,
+            "time_ms": 725,
+            "time_ticks": 145
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 4,
+            "time_ms": 365,
+            "time_ticks": 73
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 4,
+            "time_ms": 560,
+            "time_ticks": 112
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 4,
+            "time_ms": 560,
+            "time_ticks": 112
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 4,
+            "time_ms": 755,
+            "time_ticks": 151
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 4,
+            "time_ms": 950,
+            "time_ticks": 190
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 5,
+            "time_ms": 640,
+            "time_ticks": 128
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 5,
+            "time_ms": 835,
+            "time_ticks": 167
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 5,
+            "time_ms": 835,
+            "time_ticks": 167
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 5,
+            "time_ms": 1030,
+            "time_ticks": 206
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 5,
+            "time_ms": 1225,
+            "time_ticks": 245
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 6,
+            "time_ms": 670,
+            "time_ticks": 134
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 6,
+            "time_ms": 865,
+            "time_ticks": 173
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 6,
+            "time_ms": 865,
+            "time_ticks": 173
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 6,
+            "time_ms": 1060,
+            "time_ticks": 212
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 6,
+            "time_ms": 1255,
+            "time_ticks": 251
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 6,
+            "time_ms": 1450,
+            "time_ticks": 290
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 7,
+            "time_ms": 945,
+            "time_ticks": 189
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 7,
+            "time_ms": 1140,
+            "time_ticks": 228
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 7,
+            "time_ms": 1140,
+            "time_ticks": 228
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 7,
+            "time_ms": 1335,
+            "time_ticks": 267
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 7,
+            "time_ms": 1530,
+            "time_ticks": 306
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 7,
+            "time_ms": 1725,
+            "time_ticks": 345
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 8,
+            "time_ms": 975,
+            "time_ticks": 195
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 8,
+            "time_ms": 1170,
+            "time_ticks": 234
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 8,
+            "time_ms": 1170,
+            "time_ticks": 234
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 8,
+            "time_ms": 1365,
+            "time_ticks": 273
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 8,
+            "time_ms": 1560,
+            "time_ticks": 312
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 8,
+            "time_ms": 1755,
+            "time_ticks": 351
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 8,
+            "time_ms": 1950,
+            "time_ticks": 390
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 9,
+            "time_ms": 1250,
+            "time_ticks": 250
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            },
+            "STOP": {
+              "decimal": 42.5,
+              "exact": "85/2"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 9,
+            "time_ms": 1445,
+            "time_ticks": 289
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 9,
+            "time_ms": 1445,
+            "time_ticks": 289
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 9,
+            "time_ms": 1640,
+            "time_ticks": 328
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 9,
+            "time_ms": 1835,
+            "time_ticks": 367
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 9,
+            "time_ms": 2030,
+            "time_ticks": 406
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "SKIP": {
+              "decimal": 100.0,
+              "exact": "100"
+            },
+            "STOP": {
+              "decimal": 100.0,
+              "exact": "100"
+            }
+          },
+          "optimal_actions": [
+            "READ",
+            "SKIP",
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 9,
+            "time_ms": 2225,
+            "time_ticks": 445
+          },
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        }
+      ],
+      "comprehension_utility_mode": "mean",
+      "comprehension_utility_weight": {
+        "decimal": 100.0,
+        "exact": "100"
+      },
+      "comprehension_utility_weight_per_word": {
+        "decimal": 1.0,
+        "exact": "1"
+      },
+      "config": "ideal_accuracy_sanity",
+      "enumeration_complete": true,
+      "initial_optimal_actions": [
+        "READ",
+        "SKIP"
+      ],
+      "max_steps": 10,
+      "named_policies": {
+        "all_read": {
+          "actions": [
+            "READ",
+            "READ",
+            "STOP"
+          ],
+          "gap_to_optimal": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "in_optimal_set": true,
+          "value": {
+            "decimal": 100.0,
+            "exact": "100"
+          }
+        },
+        "all_skip": {
+          "actions": [
+            "SKIP",
+            "SKIP",
+            "STOP"
+          ],
+          "gap_to_optimal": {
+            "decimal": 115.0,
+            "exact": "115"
+          },
+          "in_optimal_set": false,
+          "value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          }
+        },
+        "immediate_stop": {
+          "actions": [
+            "STOP"
+          ],
+          "gap_to_optimal": {
+            "decimal": 115.0,
+            "exact": "115"
+          },
+          "in_optimal_set": false,
+          "value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          }
+        }
+      },
+      "optimal_action_sequences": [
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "READ",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "READ"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "SKIP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "REGRESS",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ",
+          "STOP"
+        ],
+        [
+          "SKIP",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "SKIP",
+          "REGRESS",
+          "READ"
+        ]
+      ],
+      "optimal_sequence_count": 165,
+      "optimal_terminal_information_levels": [
+        [
+          2,
+          2
+        ]
+      ],
+      "optimal_value": {
+        "decimal": 100.0,
+        "exact": "100"
+      },
+      "reachability_with_dominance": {
+        "equal_prefix_merges": 12,
+        "exact_state_dominated_arrivals": 0,
+        "generated_nonterminal_arrivals": 58,
+        "removed_structural_states": 0,
+        "retained_states": 47,
+        "structural_dominated_arrivals": 0
+      },
+      "sequence_serialization_note": "all tied optimal sequences are listed",
+      "state_space": {
+        "compact_cursor_readmask_steps_states": 21,
+        "compact_sanity_theoretical_bound": 132,
+        "memo_cache_hits": 234,
+        "memoized_nonterminal_states": 47,
+        "terminal_transitions": 61,
+        "transitions_evaluated": 119
+      },
+      "task": "one_valid_preview",
+      "word_inputs": [
+        {
+          "has_preview": false,
+          "index": 0,
+          "preview_acquired_information": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "preview_quality": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "task_relevance_weight": {
+            "decimal": 1.0,
+            "exact": "1"
+          },
+          "word": "seen"
+        },
+        {
+          "has_preview": false,
+          "index": 1,
+          "preview_acquired_information": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "preview_quality": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "task_relevance_weight": {
+            "decimal": 1.0,
+            "exact": "1"
+          },
+          "word": "opaque"
+        }
+      ],
+      "words": [
+        "seen",
+        "opaque"
+      ]
+    },
+    "ideal_rational_reader": {
+      "complete_state_policy": [
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 1.3915,
+              "exact": "2783/2000"
+            },
+            "SKIP": {
+              "decimal": 1.61685,
+              "exact": "32337/20000"
+            },
+            "STOP": {
+              "decimal": -15.0,
+              "exact": "-15"
+            }
+          },
+          "optimal_actions": [
+            "SKIP"
+          ],
+          "state": {
+            "cursor": -1,
+            "ever_reached_bitmap": 0,
+            "ever_reached_bits": "00",
+            "info_levels": [
+              0,
+              0
+            ],
+            "steps": 0,
+            "time_ms": 0,
+            "time_ticks": 0
+          },
+          "value": {
+            "decimal": 1.61685,
+            "exact": "32337/20000"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 1.82075,
+              "exact": "7283/4000"
+            },
+            "SKIP": {
+              "decimal": 0.90935,
+              "exact": "18187/20000"
+            },
+            "STOP": {
+              "decimal": -6.375,
+              "exact": "-51/8"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 1,
+            "ever_reached_bits": "01",
+            "info_levels": [
+              1,
+              0
+            ],
+            "steps": 1,
+            "time_ms": 30,
+            "time_ticks": 6
+          },
+          "value": {
+            "decimal": 1.82075,
+            "exact": "7283/4000"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 0.90935,
+              "exact": "18187/20000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 1,
+            "ever_reached_bits": "01",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 1,
+            "time_ms": 225,
+            "time_ticks": 45
+          },
+          "value": {
+            "decimal": 2.69575,
+            "exact": "10783/4000"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 1.11325,
+              "exact": "4453/4000"
+            },
+            "STOP": {
+              "decimal": -6.375,
+              "exact": "-51/8"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              1,
+              0
+            ],
+            "steps": 2,
+            "time_ms": 60,
+            "time_ticks": 12
+          },
+          "value": {
+            "decimal": 1.11325,
+            "exact": "4453/4000"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 3.125,
+              "exact": "25/8"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              1,
+              2
+            ],
+            "steps": 2,
+            "time_ms": 255,
+            "time_ticks": 51
+          },
+          "value": {
+            "decimal": 3.125,
+            "exact": "25/8"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 1.11325,
+              "exact": "4453/4000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 2,
+            "time_ms": 255,
+            "time_ticks": 51
+          },
+          "value": {
+            "decimal": 1.11325,
+            "exact": "4453/4000"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 2,
+            "time_ms": 450,
+            "time_ticks": 90
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 0.90935,
+              "exact": "18187/20000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 3,
+            "time_ms": 310,
+            "time_ticks": 62
+          },
+          "value": {
+            "decimal": 2.69575,
+            "exact": "10783/4000"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 0.90935,
+              "exact": "18187/20000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 3,
+            "time_ms": 505,
+            "time_ticks": 101
+          },
+          "value": {
+            "decimal": 2.69575,
+            "exact": "10783/4000"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 3,
+            "time_ms": 505,
+            "time_ticks": 101
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 3,
+            "time_ms": 700,
+            "time_ticks": 140
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 1.11325,
+              "exact": "4453/4000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 4,
+            "time_ms": 340,
+            "time_ticks": 68
+          },
+          "value": {
+            "decimal": 1.11325,
+            "exact": "4453/4000"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 1.11325,
+              "exact": "4453/4000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 4,
+            "time_ms": 535,
+            "time_ticks": 107
+          },
+          "value": {
+            "decimal": 1.11325,
+            "exact": "4453/4000"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 4,
+            "time_ms": 535,
+            "time_ticks": 107
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 4,
+            "time_ms": 730,
+            "time_ticks": 146
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 4,
+            "time_ms": 925,
+            "time_ticks": 185
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 0.90935,
+              "exact": "18187/20000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 5,
+            "time_ms": 590,
+            "time_ticks": 118
+          },
+          "value": {
+            "decimal": 2.69575,
+            "exact": "10783/4000"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 0.90935,
+              "exact": "18187/20000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 5,
+            "time_ms": 785,
+            "time_ticks": 157
+          },
+          "value": {
+            "decimal": 2.69575,
+            "exact": "10783/4000"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 5,
+            "time_ms": 785,
+            "time_ticks": 157
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 5,
+            "time_ms": 980,
+            "time_ticks": 196
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 5,
+            "time_ms": 1175,
+            "time_ticks": 235
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 1.11325,
+              "exact": "4453/4000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 6,
+            "time_ms": 620,
+            "time_ticks": 124
+          },
+          "value": {
+            "decimal": 1.11325,
+            "exact": "4453/4000"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 1.11325,
+              "exact": "4453/4000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 6,
+            "time_ms": 815,
+            "time_ticks": 163
+          },
+          "value": {
+            "decimal": 1.11325,
+            "exact": "4453/4000"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 6,
+            "time_ms": 815,
+            "time_ticks": 163
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 6,
+            "time_ms": 1010,
+            "time_ticks": 202
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 6,
+            "time_ms": 1205,
+            "time_ticks": 241
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 6,
+            "time_ms": 1400,
+            "time_ticks": 280
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 0.90935,
+              "exact": "18187/20000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 7,
+            "time_ms": 870,
+            "time_ticks": 174
+          },
+          "value": {
+            "decimal": 2.69575,
+            "exact": "10783/4000"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 0.90935,
+              "exact": "18187/20000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 7,
+            "time_ms": 1065,
+            "time_ticks": 213
+          },
+          "value": {
+            "decimal": 2.69575,
+            "exact": "10783/4000"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 7,
+            "time_ms": 1065,
+            "time_ticks": 213
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 7,
+            "time_ms": 1260,
+            "time_ticks": 252
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 7,
+            "time_ms": 1455,
+            "time_ticks": 291
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 7,
+            "time_ms": 1650,
+            "time_ticks": 330
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 1.11325,
+              "exact": "4453/4000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 8,
+            "time_ms": 900,
+            "time_ticks": 180
+          },
+          "value": {
+            "decimal": 1.11325,
+            "exact": "4453/4000"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 1.11325,
+              "exact": "4453/4000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "REGRESS"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 8,
+            "time_ms": 1095,
+            "time_ticks": 219
+          },
+          "value": {
+            "decimal": 1.11325,
+            "exact": "4453/4000"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 8,
+            "time_ms": 1095,
+            "time_ticks": 219
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 8,
+            "time_ms": 1290,
+            "time_ticks": 258
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 8,
+            "time_ms": 1485,
+            "time_ticks": 297
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 8,
+            "time_ms": 1680,
+            "time_ticks": 336
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "REGRESS": {
+              "decimal": 2.4175,
+              "exact": "967/400"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 1,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 8,
+            "time_ms": 1875,
+            "time_ticks": 375
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": -5.7039,
+              "exact": "-57039/10000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 9,
+            "time_ms": 1150,
+            "time_ticks": 230
+          },
+          "value": {
+            "decimal": 2.69575,
+            "exact": "10783/4000"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": -5.7039,
+              "exact": "-57039/10000"
+            },
+            "STOP": {
+              "decimal": -5.5,
+              "exact": "-11/2"
+            }
+          },
+          "optimal_actions": [
+            "READ"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              0
+            ],
+            "steps": 9,
+            "time_ms": 1345,
+            "time_ticks": 269
+          },
+          "value": {
+            "decimal": 2.69575,
+            "exact": "10783/4000"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 9,
+            "time_ms": 1345,
+            "time_ticks": 269
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 9,
+            "time_ms": 1540,
+            "time_ticks": 308
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 9,
+            "time_ms": 1735,
+            "time_ticks": 347
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 9,
+            "time_ms": 1930,
+            "time_ticks": 386
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        },
+        {
+          "action_values": {
+            "READ": {
+              "decimal": 2.69575,
+              "exact": "10783/4000"
+            },
+            "SKIP": {
+              "decimal": 3.7961,
+              "exact": "37961/10000"
+            },
+            "STOP": {
+              "decimal": 4.0,
+              "exact": "4"
+            }
+          },
+          "optimal_actions": [
+            "STOP"
+          ],
+          "state": {
+            "cursor": 0,
+            "ever_reached_bitmap": 3,
+            "ever_reached_bits": "11",
+            "info_levels": [
+              2,
+              2
+            ],
+            "steps": 9,
+            "time_ms": 2125,
+            "time_ticks": 425
+          },
+          "value": {
+            "decimal": 4.0,
+            "exact": "4"
+          }
+        }
+      ],
+      "comprehension_utility_mode": "per_word",
+      "comprehension_utility_weight": {
+        "decimal": 100.0,
+        "exact": "100"
+      },
+      "comprehension_utility_weight_per_word": {
+        "decimal": 2.0,
+        "exact": "2"
+      },
+      "config": "ideal_rational_reader",
+      "enumeration_complete": true,
+      "initial_optimal_actions": [
+        "SKIP"
+      ],
+      "max_steps": 10,
+      "named_policies": {
+        "all_read": {
+          "actions": [
+            "READ",
+            "READ",
+            "STOP"
+          ],
+          "gap_to_optimal": {
+            "decimal": 0.22535,
+            "exact": "4507/20000"
+          },
+          "in_optimal_set": false,
+          "value": {
+            "decimal": 1.3915,
+            "exact": "2783/2000"
+          }
+        },
+        "all_skip": {
+          "actions": [
+            "SKIP",
+            "SKIP",
+            "STOP"
+          ],
+          "gap_to_optimal": {
+            "decimal": 8.39965,
+            "exact": "167993/20000"
+          },
+          "in_optimal_set": false,
+          "value": {
+            "decimal": -6.7828,
+            "exact": "-16957/2500"
+          }
+        },
+        "immediate_stop": {
+          "actions": [
+            "STOP"
+          ],
+          "gap_to_optimal": {
+            "decimal": 16.61685,
+            "exact": "332337/20000"
+          },
+          "in_optimal_set": false,
+          "value": {
+            "decimal": -15.0,
+            "exact": "-15"
+          }
+        }
+      },
+      "optimal_action_sequences": [
+        [
+          "SKIP",
+          "READ",
+          "STOP"
+        ]
+      ],
+      "optimal_sequence_count": 1,
+      "optimal_terminal_information_levels": [
+        [
+          1,
+          2
+        ]
+      ],
+      "optimal_value": {
+        "decimal": 1.61685,
+        "exact": "32337/20000"
+      },
+      "reachability_with_dominance": {
+        "equal_prefix_merges": 3,
+        "exact_state_dominated_arrivals": 0,
+        "generated_nonterminal_arrivals": 28,
+        "removed_structural_states": 0,
+        "retained_states": 21,
+        "structural_dominated_arrivals": 5
+      },
+      "sequence_serialization_note": "all tied optimal sequences are listed",
+      "state_space": {
+        "compact_cursor_readmask_steps_states": 21,
+        "compact_sanity_theoretical_bound": 132,
+        "memo_cache_hits": 43,
+        "memoized_nonterminal_states": 47,
+        "terminal_transitions": 61,
+        "transitions_evaluated": 119
+      },
+      "task": "one_valid_preview",
+      "word_inputs": [
+        {
+          "has_preview": true,
+          "index": 0,
+          "preview_acquired_information": {
+            "decimal": 0.5625,
+            "exact": "9/16"
+          },
+          "preview_quality": {
+            "decimal": 0.75,
+            "exact": "3/4"
+          },
+          "task_relevance_weight": {
+            "decimal": 1.0,
+            "exact": "1"
+          },
+          "word": "seen"
+        },
+        {
+          "has_preview": false,
+          "index": 1,
+          "preview_acquired_information": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "preview_quality": {
+            "decimal": 0.0,
+            "exact": "0"
+          },
+          "task_relevance_weight": {
+            "decimal": 1.0,
+            "exact": "1"
+          },
+          "word": "opaque"
+        }
+      ],
+      "words": [
+        "seen",
+        "opaque"
+      ]
+    }
+  },
+  "solver_version": "t7a-exact-fraction-dp-v3-per-word",
+  "task": "one_valid_preview"
+}

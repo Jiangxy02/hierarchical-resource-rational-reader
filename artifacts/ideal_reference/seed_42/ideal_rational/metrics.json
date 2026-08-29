@@ -1,0 +1,216 @@
+{
+  "num_episodes": 5,
+  "skip_rate": {
+    "value": 0.4431818181818182,
+    "numerator": 39.0,
+    "denominator": 88.0,
+    "definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+  },
+  "regression_rate": {
+    "value": 0.011363636363636364,
+    "numerator": 1.0,
+    "denominator": 88.0,
+    "definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+  },
+  "mean_episode_steps": {
+    "value": 18.6,
+    "numerator": 93.0,
+    "denominator": 5.0,
+    "definition": "Sum of environment steps, including STOP and invalid actions, divided by the number of completed episodes."
+  },
+  "stop_position": {
+    "value": 1.0,
+    "numerator": 5.0,
+    "denominator": 5.0,
+    "definition": "Sum across episodes of the normalized final cursor position (cursor_index + 1) / sentence_len divided by episode count. This is the end position for truncated episodes and is 0 for STOP before word 0."
+  },
+  "frontier_coverage": {
+    "value": 1.0,
+    "numerator": 86.0,
+    "denominator": 86.0,
+    "definition": "Total true entries in the terminal ever_reached bitmaps divided by total sentence word positions; this monotone reach metric is never used as v2 comprehension."
+  },
+  "cursor_position": {
+    "value": 1.0,
+    "numerator": 5.0,
+    "denominator": 5.0,
+    "definition": "Mean across episodes of the terminal normalized cursor position (cursor_index + 1) / sentence_len; unlike frontier coverage this can decrease after REGRESS."
+  },
+  "information_coverage": {
+    "value": 0.8057874802308344,
+    "numerator": 69.29772329985175,
+    "denominator": 86.0,
+    "definition": "Sum of terminal task-relevance-weighted acquired information divided by the sum of task relevance weights."
+  },
+  "comprehension_score": {
+    "value": 0.8057874802308344,
+    "numerator": 69.29772329985175,
+    "denominator": 86.0,
+    "definition": "Versioned terminal comprehension: v1 posterior-belief mean; v2 task-weighted information coverage."
+  },
+  "coverage": {
+    "value": 0.8057874802308344,
+    "numerator": 69.29772329985175,
+    "denominator": 86.0,
+    "definition": "Compatibility alias: v1 terminal belief>0 position coverage; v2 information coverage."
+  },
+  "terminal_comprehension": {
+    "value": 0.8057874802308344,
+    "numerator": 69.29772329985175,
+    "denominator": 86.0,
+    "definition": "Compatibility alias for comprehension_score: v1 is the word-weighted posterior-belief mean; v2 is task-weighted information coverage."
+  },
+  "episode_return": {
+    "value": 11.98092975950114,
+    "numerator": 59.9046487975057,
+    "denominator": 5.0,
+    "definition": "Sum of undiscounted episode returns divided by the number of completed episodes."
+  },
+  "skip_on_no_preview_rate": {
+    "value": 0.0,
+    "numerator": 0.0,
+    "denominator": 39.0,
+    "definition": "Total valid SKIP actions crossing a word with no preview candidates divided by total valid SKIP actions; defined as 0 when there are no skips."
+  },
+  "invalid_action_rate": {
+    "value": 0.0,
+    "numerator": 0.0,
+    "denominator": 93.0,
+    "definition": "Total invalid actions divided by total environment steps across episodes."
+  },
+  "truncation_rate": {
+    "value": 0.0,
+    "numerator": 0.0,
+    "denominator": 5.0,
+    "definition": "Number of truncated episodes divided by the number of completed episodes."
+  },
+  "run_type": "ppo_training",
+  "algorithm": "MaskablePPO",
+  "environment_semantics_version": "v2_ideal",
+  "all_skip": false,
+  "training_curve": [
+    {
+      "timesteps": 2048,
+      "ep_rew_mean": -13.02697634,
+      "ep_len_mean": 3.32,
+      "episodes_in_rolling_buffer": 100,
+      "invalid_action_count": 0,
+      "environment_step_count": 2048,
+      "invalid_action_rate": 0.0
+    },
+    {
+      "timesteps": 4096,
+      "ep_rew_mean": -12.431058559999999,
+      "ep_len_mean": 3.76,
+      "episodes_in_rolling_buffer": 100,
+      "invalid_action_count": 0,
+      "environment_step_count": 4096,
+      "invalid_action_rate": 0.0
+    },
+    {
+      "timesteps": 6144,
+      "ep_rew_mean": -9.736760529999998,
+      "ep_len_mean": 6.31,
+      "episodes_in_rolling_buffer": 100,
+      "invalid_action_count": 0,
+      "environment_step_count": 6144,
+      "invalid_action_rate": 0.0
+    },
+    {
+      "timesteps": 8192,
+      "ep_rew_mean": -6.18852302,
+      "ep_len_mean": 9.18,
+      "episodes_in_rolling_buffer": 100,
+      "invalid_action_count": 0,
+      "environment_step_count": 8192,
+      "invalid_action_rate": 0.0
+    },
+    {
+      "timesteps": 10240,
+      "ep_rew_mean": -3.994400060000001,
+      "ep_len_mean": 11.12,
+      "episodes_in_rolling_buffer": 100,
+      "invalid_action_count": 0,
+      "environment_step_count": 10240,
+      "invalid_action_rate": 0.0
+    },
+    {
+      "timesteps": 12288,
+      "ep_rew_mean": -0.7008349000000001,
+      "ep_len_mean": 13.57,
+      "episodes_in_rolling_buffer": 100,
+      "invalid_action_count": 0,
+      "environment_step_count": 12288,
+      "invalid_action_rate": 0.0
+    },
+    {
+      "timesteps": 14336,
+      "ep_rew_mean": 2.35229635,
+      "ep_len_mean": 18.11,
+      "episodes_in_rolling_buffer": 100,
+      "invalid_action_count": 0,
+      "environment_step_count": 14336,
+      "invalid_action_rate": 0.0
+    },
+    {
+      "timesteps": 16384,
+      "ep_rew_mean": 2.2746480599999996,
+      "ep_len_mean": 17.62,
+      "episodes_in_rolling_buffer": 100,
+      "invalid_action_count": 0,
+      "environment_step_count": 16384,
+      "invalid_action_rate": 0.0
+    },
+    {
+      "timesteps": 18432,
+      "ep_rew_mean": 6.53415893,
+      "ep_len_mean": 22.15,
+      "episodes_in_rolling_buffer": 100,
+      "invalid_action_count": 0,
+      "environment_step_count": 18432,
+      "invalid_action_rate": 0.0
+    },
+    {
+      "timesteps": 20480,
+      "ep_rew_mean": 8.597783790000001,
+      "ep_len_mean": 22.48,
+      "episodes_in_rolling_buffer": 100,
+      "invalid_action_count": 0,
+      "environment_step_count": 20480,
+      "invalid_action_rate": 0.0
+    }
+  ],
+  "training_curve_summary": {
+    "point_count": 10,
+    "first": {
+      "timesteps": 2048,
+      "ep_rew_mean": -13.02697634
+    },
+    "middle": {
+      "timesteps": 12288,
+      "ep_rew_mean": -0.7008349000000001
+    },
+    "last": {
+      "timesteps": 20480,
+      "ep_rew_mean": 8.597783790000001
+    },
+    "monotonic_nonincreasing": false,
+    "has_nan": false,
+    "has_non_finite": false
+  },
+  "checkpoint_reload": {
+    "passed": true,
+    "algorithm": "MaskablePPO",
+    "episodes_completed": 5
+  },
+  "training": {
+    "requested_total_timesteps": 20480,
+    "actual_total_timesteps": 20480,
+    "rollout_size": 2048,
+    "partial_rollout_discarded": false,
+    "environment_step_count": 20480,
+    "invalid_action_count": 0,
+    "invalid_action_rate": 0.0,
+    "curve_definition": "One entry per completed PPO rollout; ep_rew_mean is the mean Monitor episode return in SB3's rolling episode buffer."
+  }
+}

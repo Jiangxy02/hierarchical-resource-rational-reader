@@ -1,0 +1,160 @@
+{
+  "schema_version": "s4d-training-diagnosis-v1",
+  "generated_at": "2026-08-29T15:44:19+08:00",
+  "trigger": "S4c's three 300000-step rational checkpoints were all-READ and below 0.90 exact agreement despite a mixed exact optimum.",
+  "observability_gate": {
+    "artifact": "artifacts/ideal_reference/ideal_rational/observability_diagnosis.json",
+    "observation_sufficient": true,
+    "observation_index": 5,
+    "correlation_with_raw_source_q_all_states": 0.9514189085623466,
+    "correlation_with_effective_q_all_states": 0.9999999999999997,
+    "roc_auc_for_exact_skip": 1.0,
+    "decision": "The technical lead's missing/legacy-q hypothesis was refuted; this is a training/generalization problem, so the observation schema was not changed."
+  },
+  "locked_constraints": {
+    "maximum_timesteps_per_run": 300000,
+    "net_arch": [
+      64,
+      64
+    ],
+    "task_truth_changed": false,
+    "understanding_requirement_lowered": false,
+    "gate_changed": false,
+    "read_bonus_or_skip_penalty_added": false,
+    "seed_specific_hyperparameters_used": false
+  },
+  "diagnostic_probes": [
+    {
+      "seed": 42,
+      "learning_rate": 0.001,
+      "n_steps": 256,
+      "n_epochs": 10,
+      "ent_coef": 0.0,
+      "timesteps": 120000,
+      "result": "all READ on 1332 test frontier states; analytic frontier agreement 0.6066066066"
+    },
+    {
+      "seed": 42,
+      "learning_rate": 0.003,
+      "n_steps": 128,
+      "n_epochs": 20,
+      "ent_coef": 0.01,
+      "timesteps": 80000,
+      "result": "test skip_rate 0.017267; analytic frontier agreement 0.6276276276"
+    },
+    {
+      "seed": 42,
+      "learning_rate": 0.01,
+      "n_steps": 256,
+      "n_epochs": 10,
+      "ent_coef": 0.01,
+      "timesteps": 50000,
+      "result": "q-conditioned SKIP emerged, but 130/1332 frontier predictions were premature STOP and agreement was only 0.7244744745"
+    },
+    {
+      "seed": 42,
+      "learning_rate": 0.01,
+      "n_steps": 256,
+      "n_epochs": 10,
+      "ent_coef": 0.01,
+      "timesteps": 150000,
+      "result": "unstable overrun: q/action direction reversed and analytic frontier agreement fell to 0.2012012012"
+    },
+    {
+      "seed": 42,
+      "learning_rate": 0.005,
+      "n_steps": 256,
+      "n_epochs": 10,
+      "ent_coef": 0.01,
+      "timesteps": 120000,
+      "result": "q/action direction also reversed late; analytic frontier agreement 0.1343843844"
+    },
+    {
+      "seed": 42,
+      "learning_rate": "linear 0.01 -> 0.0001",
+      "n_steps": 256,
+      "n_epochs": 10,
+      "ent_coef": 0.01,
+      "timesteps": 150000,
+      "result": "cooling did not prevent reversal; analytic frontier agreement 0.4316816817"
+    },
+    {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "learning_rate": 0.01,
+      "timesteps_scanned": [
+        20480,
+        30720,
+        40960
+      ],
+      "result": "No common switch window: seed 42 learned early, seed 43 only began learning near 40960, and seed 44 degraded after 20480."
+    },
+    {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "learning_rate": 0.005,
+      "timesteps_scanned": [
+        20480,
+        40960,
+        61440
+      ],
+      "result": "At 20480 all seeds were selective and long agreement was 0.9286/1.0/0.9048, but micro agreement was 0.80/0.95/0.85; later checkpoints had no common improvement window."
+    },
+    {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "schedule": "0.005 for 20480, then 0.0003",
+      "timesteps_scanned": [
+        30720,
+        40960
+      ],
+      "result": "Low-rate refinement produced seed-specific peaks (seed 42 at 40960, seed 43 at 30720) and never brought seed 44 to 0.90; return-based early stopping was not a valid proxy for micro exact agreement."
+    }
+  ],
+  "final_common_configuration": {
+    "algorithm": "MaskablePPO",
+    "net_arch": [
+      64,
+      64
+    ],
+    "learning_rate": 0.005,
+    "n_steps": 256,
+    "n_epochs": 10,
+    "ent_coef": 0.01,
+    "total_timesteps": 20480,
+    "device": "cpu",
+    "selection_reason": "This was the only tested common, seed-independent checkpoint that retained non-degenerate READ/SKIP behavior in all three seeds and kept long-fixture agreement at or above 0.90."
+  },
+  "final_results": {
+    "42": {
+      "micro_agreement": "16/20 = 0.80",
+      "long_agreement": "39/42 = 0.9285714285714286",
+      "test_skip_rate_forward_only": 0.4798807749627422,
+      "status": "below micro threshold"
+    },
+    "43": {
+      "micro_agreement": "19/20 = 0.95",
+      "long_agreement": "42/42 = 1.0",
+      "test_skip_rate_forward_only": 0.4444444444444444,
+      "status": "passes both agreement scopes"
+    },
+    "44": {
+      "micro_agreement": "17/20 = 0.85",
+      "long_agreement": "38/42 = 0.9047619047619048",
+      "test_skip_rate_forward_only": 0.36261261261261263,
+      "status": "below micro threshold"
+    }
+  },
+  "best_judgment": "The policy can see q and all final seeds learn strong q-conditioned selectivity, but short-state generalization and training dynamics remain seed-sensitive. The empirical q cut points span roughly 0.406 to 0.692 around the theoretical 0.59977, and two of three seeds miss the micro threshold even though every seed passes the long-fixture threshold. More timesteps do not monotonically help.",
+  "next_recommendation": "Before changing the environment, inspect PPO advantage estimates by q and sentence length and test seed-independent optimizer controls such as target_kl/clip_range, gae_lambda, and value-loss balance with a length-stratified validation set. Do not select per-seed checkpoints using the six exact gate fixtures.",
+  "status": "NOT_READY"
+}

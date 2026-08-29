@@ -1,0 +1,191 @@
+{
+  "generated_at": "2026-08-29T13:16:48+08:00",
+  "config": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/configs/ideal_accuracy_sanity.yaml",
+  "config_sha256": "aee9fb4e8330564ba33d6085c33b6b008f78997a0d8d46c94051bc012d651707",
+  "locked_net_arch": [
+    64,
+    64
+  ],
+  "maximum_allowed_timesteps_per_seed": 100000,
+  "agreement_threshold": 0.9,
+  "seeds": {
+    "42": {
+      "run_dir": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_42/ideal_accuracy",
+      "seed": 42,
+      "algorithm": "MaskablePPO",
+      "environment_semantics_version": "v2_ideal",
+      "requested_total_timesteps": 100000,
+      "actual_total_timesteps": 100000,
+      "training_invalid_action_rate": 0.0,
+      "invalid_action_rate": 0.0,
+      "skip_rate": 0.0,
+      "frontier_coverage": 1.0,
+      "information_coverage": 1.0,
+      "comprehension_score": 1.0,
+      "all_skip": false,
+      "training_curve": {
+        "point_count": 24,
+        "first": {
+          "timesteps": 4096,
+          "ep_rew_mean": -8.257439470000001
+        },
+        "middle": {
+          "timesteps": 53248,
+          "ep_rew_mean": 66.12139567999999
+        },
+        "last": {
+          "timesteps": 98304,
+          "ep_rew_mean": 94.03029155
+        },
+        "monotonic_nonincreasing": false,
+        "has_nan": false,
+        "has_non_finite": false
+      },
+      "checkpoint_reload": {
+        "passed": true,
+        "algorithm": "MaskablePPO",
+        "episodes_completed": 5
+      },
+      "agreement_with_exact": {
+        "matching_states": 20,
+        "compared_states": 20,
+        "value": 1.0,
+        "threshold": 0.9,
+        "meets_threshold": true
+      },
+      "checks": {
+        "timesteps_at_most_100000": true,
+        "training_invalid_action_rate_zero": true,
+        "evaluation_invalid_action_rate_zero": true,
+        "not_all_skip": true,
+        "checkpoint_reload_at_least_five_episodes": true,
+        "agreement_at_least_90_percent": true,
+        "training_curve_has_no_nan": true,
+        "training_curve_has_no_non_finite": true,
+        "algorithm_is_maskable_ppo": true,
+        "semantics_is_v2_ideal": true,
+        "net_arch_is_64_64": true
+      },
+      "meets_all_thresholds": true
+    },
+    "43": {
+      "run_dir": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_43/ideal_accuracy",
+      "seed": 43,
+      "algorithm": "MaskablePPO",
+      "environment_semantics_version": "v2_ideal",
+      "requested_total_timesteps": 100000,
+      "actual_total_timesteps": 100000,
+      "training_invalid_action_rate": 0.0,
+      "invalid_action_rate": 0.0,
+      "skip_rate": 0.0,
+      "frontier_coverage": 1.0,
+      "information_coverage": 1.0,
+      "comprehension_score": 1.0,
+      "all_skip": false,
+      "training_curve": {
+        "point_count": 24,
+        "first": {
+          "timesteps": 4096,
+          "ep_rew_mean": -8.43548773
+        },
+        "middle": {
+          "timesteps": 53248,
+          "ep_rew_mean": 80.36302257
+        },
+        "last": {
+          "timesteps": 98304,
+          "ep_rew_mean": 96.42154984999999
+        },
+        "monotonic_nonincreasing": false,
+        "has_nan": false,
+        "has_non_finite": false
+      },
+      "checkpoint_reload": {
+        "passed": true,
+        "algorithm": "MaskablePPO",
+        "episodes_completed": 5
+      },
+      "agreement_with_exact": {
+        "matching_states": 20,
+        "compared_states": 20,
+        "value": 1.0,
+        "threshold": 0.9,
+        "meets_threshold": true
+      },
+      "checks": {
+        "timesteps_at_most_100000": true,
+        "training_invalid_action_rate_zero": true,
+        "evaluation_invalid_action_rate_zero": true,
+        "not_all_skip": true,
+        "checkpoint_reload_at_least_five_episodes": true,
+        "agreement_at_least_90_percent": true,
+        "training_curve_has_no_nan": true,
+        "training_curve_has_no_non_finite": true,
+        "algorithm_is_maskable_ppo": true,
+        "semantics_is_v2_ideal": true,
+        "net_arch_is_64_64": true
+      },
+      "meets_all_thresholds": true
+    },
+    "44": {
+      "run_dir": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/ideal_reference/seed_44/ideal_accuracy",
+      "seed": 44,
+      "algorithm": "MaskablePPO",
+      "environment_semantics_version": "v2_ideal",
+      "requested_total_timesteps": 100000,
+      "actual_total_timesteps": 100000,
+      "training_invalid_action_rate": 0.0,
+      "invalid_action_rate": 0.0,
+      "skip_rate": 0.0,
+      "frontier_coverage": 1.0,
+      "information_coverage": 1.0,
+      "comprehension_score": 1.0,
+      "all_skip": false,
+      "training_curve": {
+        "point_count": 24,
+        "first": {
+          "timesteps": 4096,
+          "ep_rew_mean": -6.104169529999999
+        },
+        "middle": {
+          "timesteps": 53248,
+          "ep_rew_mean": 75.74693902
+        },
+        "last": {
+          "timesteps": 98304,
+          "ep_rew_mean": 94.50347832
+        },
+        "monotonic_nonincreasing": false,
+        "has_nan": false,
+        "has_non_finite": false
+      },
+      "checkpoint_reload": {
+        "passed": true,
+        "algorithm": "MaskablePPO",
+        "episodes_completed": 5
+      },
+      "agreement_with_exact": {
+        "matching_states": 20,
+        "compared_states": 20,
+        "value": 1.0,
+        "threshold": 0.9,
+        "meets_threshold": true
+      },
+      "checks": {
+        "timesteps_at_most_100000": true,
+        "training_invalid_action_rate_zero": true,
+        "evaluation_invalid_action_rate_zero": true,
+        "not_all_skip": true,
+        "checkpoint_reload_at_least_five_episodes": true,
+        "agreement_at_least_90_percent": true,
+        "training_curve_has_no_nan": true,
+        "training_curve_has_no_non_finite": true,
+        "algorithm_is_maskable_ppo": true,
+        "semantics_is_v2_ideal": true,
+        "net_arch_is_64_64": true
+      },
+      "meets_all_thresholds": true
+    }
+  },
+  "all_seeds_meet_all_thresholds": true
+}
