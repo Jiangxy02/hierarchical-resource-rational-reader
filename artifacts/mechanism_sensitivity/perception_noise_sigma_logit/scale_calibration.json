@@ -1,0 +1,28 @@
+{
+  "selection_rule": "Match pooled RMS evidence error across one READ truth q and one preview truth p per SKIP, with missing previews contributing zero error because the environment disables their noise.",
+  "integration": {
+    "method": "Gauss-Hermite quadrature",
+    "points": 160,
+    "dataset_read_count": 6589,
+    "dataset_preview_count": 6589,
+    "active_preview_count": 5805
+  },
+  "additive_reference": {
+    "read_sigma": 0.1,
+    "preview_sigma_after_multiplier": 0.2,
+    "read_mse": 0.005818179300359073,
+    "preview_mse_including_inactive_missing_previews": 0.022008235590614992,
+    "pooled_rms": 0.11795425997176631
+  },
+  "logit_selected": {
+    "theta": 0.936,
+    "preview_sigma_after_multiplier": 1.872,
+    "delta": 0.1872,
+    "relative_delta": 0.19999999999999998,
+    "read_mse": 0.004592205430433986,
+    "preview_mse_including_inactive_missing_previews": 0.023235188536804504,
+    "pooled_rms": 0.11795633507200554,
+    "pooled_rms_ratio_to_additive": 1.000017592414549
+  },
+  "scale_warning": "logit sigma is dimensionless and not interchangeable with additive probability-scale sigma; 0.936 was calibrated rather than copied from 0.1"
+}

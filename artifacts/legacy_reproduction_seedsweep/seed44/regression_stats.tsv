@@ -1,0 +1,5 @@
+panel_index	panel_name	series	intercept	slope	r2	n
+1	skip_vs_length	simulation	0.442209	-0.007799	0.039515	18
+2	skip_vs_logit_predictability	simulation	0.413855	-0.025610	0.227256	12
+3	skip_vs_log_frequency	simulation	0.400453	0.017081	0.164049	12
+4	regression_vs_difficulty	simulation	-0.105899	0.354178	0.615849	12

@@ -1,0 +1,310 @@
+{
+  "analysis_type": "fixed-policy sensitivity",
+  "fixed_policy_definition": "One loaded checkpoint is frozen for theta-delta, theta, and theta+delta; only the environment mechanism changes.",
+  "adapted_policy_definition": "Adapted-policy sensitivity retrains a distinct policy at every theta value; those jobs are listed separately and were not executed here.",
+  "checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/_pipeline_probe/train/model.zip",
+  "mechanism": "perception_noise_sigma",
+  "theta": 0.1,
+  "delta": 0.02,
+  "theta_minus_delta": 0.08,
+  "theta_plus_delta": 0.12000000000000001,
+  "integer_finite_difference": false,
+  "integer_finite_difference_note": null,
+  "split": "validation",
+  "episodes_per_condition": 5,
+  "common_random_numbers": {
+    "paired": true,
+    "proof": "All three conditions received these exact split-local sentence_idx values and episode seeds in the same order.",
+    "sentence_indices": [
+      5,
+      46,
+      39,
+      26,
+      25
+    ],
+    "sentence_ids": [
+      "84",
+      "219",
+      "175",
+      "89",
+      "181"
+    ],
+    "episode_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  },
+  "condition_metrics": {
+    "theta_minus_delta": {
+      "num_episodes": 5,
+      "skip_rate": {
+        "value": 0.0,
+        "numerator": 0.0,
+        "denominator": 138.0,
+        "definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+      },
+      "regression_rate": {
+        "value": 0.43478260869565216,
+        "numerator": 60.0,
+        "denominator": 138.0,
+        "definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+      },
+      "mean_episode_steps": {
+        "value": 45.0,
+        "numerator": 225.0,
+        "denominator": 5.0,
+        "definition": "Sum of environment steps, including STOP and invalid actions, divided by the number of completed episodes."
+      },
+      "stop_position": {
+        "value": 0.3059722222222222,
+        "numerator": 1.5298611111111111,
+        "denominator": 5.0,
+        "definition": "Sum across episodes of the normalized final cursor position (cursor_index + 1) / sentence_len divided by episode count. This is the end position for truncated episodes and is 0 for STOP before word 0."
+      },
+      "coverage": {
+        "value": 0.26666666666666666,
+        "numerator": 20.0,
+        "denominator": 75.0,
+        "definition": "Total terminal word positions with belief > 0 divided by total sentence word positions across episodes."
+      },
+      "terminal_comprehension": {
+        "value": 0.21479140813634226,
+        "numerator": 16.10935561022567,
+        "denominator": 75.0,
+        "definition": "Sum of all terminal word beliefs divided by total sentence word positions across episodes (a word-weighted mean belief)."
+      },
+      "episode_return": {
+        "value": -75.23699160487084,
+        "numerator": -376.1849580243542,
+        "denominator": 5.0,
+        "definition": "Sum of undiscounted episode returns divided by the number of completed episodes."
+      },
+      "skip_on_no_preview_rate": {
+        "value": 0.0,
+        "numerator": 0.0,
+        "denominator": 0.0,
+        "definition": "Total valid SKIP actions crossing a word with no preview candidates divided by total valid SKIP actions; defined as 0 when there are no skips."
+      },
+      "invalid_action_rate": {
+        "value": 0.38666666666666666,
+        "numerator": 87.0,
+        "denominator": 225.0,
+        "definition": "Total invalid actions divided by total environment steps across episodes."
+      },
+      "truncation_rate": {
+        "value": 1.0,
+        "numerator": 5.0,
+        "denominator": 5.0,
+        "definition": "Number of truncated episodes divided by the number of completed episodes."
+      }
+    },
+    "theta": {
+      "num_episodes": 5,
+      "skip_rate": {
+        "value": 0.0,
+        "numerator": 0.0,
+        "denominator": 137.0,
+        "definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+      },
+      "regression_rate": {
+        "value": 0.45255474452554745,
+        "numerator": 62.0,
+        "denominator": 137.0,
+        "definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+      },
+      "mean_episode_steps": {
+        "value": 45.0,
+        "numerator": 225.0,
+        "denominator": 5.0,
+        "definition": "Sum of environment steps, including STOP and invalid actions, divided by the number of completed episodes."
+      },
+      "stop_position": {
+        "value": 0.1859722222222222,
+        "numerator": 0.929861111111111,
+        "denominator": 5.0,
+        "definition": "Sum across episodes of the normalized final cursor position (cursor_index + 1) / sentence_len divided by episode count. This is the end position for truncated episodes and is 0 for STOP before word 0."
+      },
+      "coverage": {
+        "value": 0.25333333333333335,
+        "numerator": 19.0,
+        "denominator": 75.0,
+        "definition": "Total terminal word positions with belief > 0 divided by total sentence word positions across episodes."
+      },
+      "terminal_comprehension": {
+        "value": 0.18007822798177509,
+        "numerator": 13.505867098633132,
+        "denominator": 75.0,
+        "definition": "Sum of all terminal word beliefs divided by total sentence word positions across episodes (a word-weighted mean belief)."
+      },
+      "episode_return": {
+        "value": -83.84363603748908,
+        "numerator": -419.2181801874454,
+        "denominator": 5.0,
+        "definition": "Sum of undiscounted episode returns divided by the number of completed episodes."
+      },
+      "skip_on_no_preview_rate": {
+        "value": 0.0,
+        "numerator": 0.0,
+        "denominator": 0.0,
+        "definition": "Total valid SKIP actions crossing a word with no preview candidates divided by total valid SKIP actions; defined as 0 when there are no skips."
+      },
+      "invalid_action_rate": {
+        "value": 0.39111111111111113,
+        "numerator": 88.0,
+        "denominator": 225.0,
+        "definition": "Total invalid actions divided by total environment steps across episodes."
+      },
+      "truncation_rate": {
+        "value": 1.0,
+        "numerator": 5.0,
+        "denominator": 5.0,
+        "definition": "Number of truncated episodes divided by the number of completed episodes."
+      }
+    },
+    "theta_plus_delta": {
+      "num_episodes": 5,
+      "skip_rate": {
+        "value": 0.0,
+        "numerator": 0.0,
+        "denominator": 131.0,
+        "definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+      },
+      "regression_rate": {
+        "value": 0.42748091603053434,
+        "numerator": 56.0,
+        "denominator": 131.0,
+        "definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+      },
+      "mean_episode_steps": {
+        "value": 45.0,
+        "numerator": 225.0,
+        "denominator": 5.0,
+        "definition": "Sum of environment steps, including STOP and invalid actions, divided by the number of completed episodes."
+      },
+      "stop_position": {
+        "value": 0.2234722222222222,
+        "numerator": 1.117361111111111,
+        "denominator": 5.0,
+        "definition": "Sum across episodes of the normalized final cursor position (cursor_index + 1) / sentence_len divided by episode count. This is the end position for truncated episodes and is 0 for STOP before word 0."
+      },
+      "coverage": {
+        "value": 0.32,
+        "numerator": 24.0,
+        "denominator": 75.0,
+        "definition": "Total terminal word positions with belief > 0 divided by total sentence word positions across episodes."
+      },
+      "terminal_comprehension": {
+        "value": 0.22340100571775692,
+        "numerator": 16.75507542883177,
+        "denominator": 75.0,
+        "definition": "Sum of all terminal word beliefs divided by total sentence word positions across episodes (a word-weighted mean belief)."
+      },
+      "episode_return": {
+        "value": -81.20524772799556,
+        "numerator": -406.02623863997775,
+        "denominator": 5.0,
+        "definition": "Sum of undiscounted episode returns divided by the number of completed episodes."
+      },
+      "skip_on_no_preview_rate": {
+        "value": 0.0,
+        "numerator": 0.0,
+        "denominator": 0.0,
+        "definition": "Total valid SKIP actions crossing a word with no preview candidates divided by total valid SKIP actions; defined as 0 when there are no skips."
+      },
+      "invalid_action_rate": {
+        "value": 0.4177777777777778,
+        "numerator": 94.0,
+        "denominator": 225.0,
+        "definition": "Total invalid actions divided by total environment steps across episodes."
+      },
+      "truncation_rate": {
+        "value": 1.0,
+        "numerator": 5.0,
+        "denominator": 5.0,
+        "definition": "Number of truncated episodes divided by the number of completed episodes."
+      }
+    }
+  },
+  "responses": {
+    "skip_rate": {
+      "Y_theta_minus_delta": 0.0,
+      "Y_theta": 0.0,
+      "Y_theta_plus_delta": 0.0,
+      "central_response": 0.0,
+      "standardized_response": null,
+      "standardized_response_null_reason": "Y(theta) is exactly 0, so r * theta / Y(theta) is undefined.",
+      "metric_definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions.",
+      "response_definition": "[Y(theta + delta) - Y(theta - delta)] / (2 * delta)",
+      "interpretation": "centered numerical derivative estimate"
+    },
+    "regression_rate": {
+      "Y_theta_minus_delta": 0.43478260869565216,
+      "Y_theta": 0.45255474452554745,
+      "Y_theta_plus_delta": 0.42748091603053434,
+      "central_response": -0.1825423166279455,
+      "standardized_response": -0.04033596351294925,
+      "standardized_response_null_reason": null,
+      "metric_definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions.",
+      "response_definition": "[Y(theta + delta) - Y(theta - delta)] / (2 * delta)",
+      "interpretation": "centered numerical derivative estimate"
+    },
+    "mean_episode_steps": {
+      "Y_theta_minus_delta": 45.0,
+      "Y_theta": 45.0,
+      "Y_theta_plus_delta": 45.0,
+      "central_response": 0.0,
+      "standardized_response": 0.0,
+      "standardized_response_null_reason": null,
+      "metric_definition": "Sum of environment steps, including STOP and invalid actions, divided by the number of completed episodes.",
+      "response_definition": "[Y(theta + delta) - Y(theta - delta)] / (2 * delta)",
+      "interpretation": "centered numerical derivative estimate"
+    },
+    "stop_position": {
+      "Y_theta_minus_delta": 0.3059722222222222,
+      "Y_theta": 0.1859722222222222,
+      "Y_theta_plus_delta": 0.2234722222222222,
+      "central_response": -2.0624999999999996,
+      "standardized_response": -1.1090365944734875,
+      "standardized_response_null_reason": null,
+      "metric_definition": "Sum across episodes of the normalized final cursor position (cursor_index + 1) / sentence_len divided by episode count. This is the end position for truncated episodes and is 0 for STOP before word 0.",
+      "response_definition": "[Y(theta + delta) - Y(theta - delta)] / (2 * delta)",
+      "interpretation": "centered numerical derivative estimate"
+    },
+    "coverage": {
+      "Y_theta_minus_delta": 0.26666666666666666,
+      "Y_theta": 0.25333333333333335,
+      "Y_theta_plus_delta": 0.32,
+      "central_response": 1.3333333333333335,
+      "standardized_response": 0.5263157894736843,
+      "standardized_response_null_reason": null,
+      "metric_definition": "Total terminal word positions with belief > 0 divided by total sentence word positions across episodes.",
+      "response_definition": "[Y(theta + delta) - Y(theta - delta)] / (2 * delta)",
+      "interpretation": "centered numerical derivative estimate"
+    },
+    "terminal_comprehension": {
+      "Y_theta_minus_delta": 0.21479140813634226,
+      "Y_theta": 0.18007822798177509,
+      "Y_theta_plus_delta": 0.22340100571775692,
+      "central_response": 0.21523993953536658,
+      "standardized_response": 0.1195257982864814,
+      "standardized_response_null_reason": null,
+      "metric_definition": "Sum of all terminal word beliefs divided by total sentence word positions across episodes (a word-weighted mean belief).",
+      "response_definition": "[Y(theta + delta) - Y(theta - delta)] / (2 * delta)",
+      "interpretation": "centered numerical derivative estimate"
+    },
+    "episode_return": {
+      "Y_theta_minus_delta": -75.23699160487084,
+      "Y_theta": -83.84363603748908,
+      "Y_theta_plus_delta": -81.20524772799556,
+      "central_response": -149.20640307811794,
+      "standardized_response": 0.17795793471003948,
+      "standardized_response_null_reason": null,
+      "metric_definition": "Sum of undiscounted episode returns divided by the number of completed episodes.",
+      "response_definition": "[Y(theta + delta) - Y(theta - delta)] / (2 * delta)",
+      "interpretation": "centered numerical derivative estimate"
+    }
+  }
+}

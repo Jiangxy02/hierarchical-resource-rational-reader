@@ -1,0 +1,13 @@
+# Documentation-only legacy reproduction scope; not a new-mode ExperimentConfig.
+mode: legacy_reproduction
+seed: 42
+episodes: 100
+reference_grid_episodes: 1000
+w_regression_cost: 0.8
+deterministic_policy: false
+action_mapping:
+  regress: 0
+  read: 1
+  skip: 2
+  stop: 3
+checkpoint: step5/modules/rl_envs/sentence_read_v0319/pretrained_rl_model_weights/0410_sentence_read_v0319_more_plausible_regression_mechanism_v9/rl_model_150000000_steps.zip

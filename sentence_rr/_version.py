@@ -1,0 +1,2 @@
+ENV_VERSION = "srr-env-v1"
+OBSERVATION_SCHEMA_VERSION = "srr-obs-v1"

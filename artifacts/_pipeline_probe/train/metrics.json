@@ -1,0 +1,72 @@
+{
+  "num_episodes": 5,
+  "skip_rate": {
+    "value": 0.0,
+    "numerator": 0.0,
+    "denominator": 124.0,
+    "definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+  },
+  "regression_rate": {
+    "value": 0.45161290322580644,
+    "numerator": 56.0,
+    "denominator": 124.0,
+    "definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+  },
+  "mean_episode_steps": {
+    "value": 51.6,
+    "numerator": 258.0,
+    "denominator": 5.0,
+    "definition": "Sum of environment steps, including STOP and invalid actions, divided by the number of completed episodes."
+  },
+  "stop_position": {
+    "value": 0.12543956043956045,
+    "numerator": 0.6271978021978022,
+    "denominator": 5.0,
+    "definition": "Sum across episodes of the normalized final cursor position (cursor_index + 1) / sentence_len divided by episode count. This is the end position for truncated episodes and is 0 for STOP before word 0."
+  },
+  "coverage": {
+    "value": 0.1744186046511628,
+    "numerator": 15.0,
+    "denominator": 86.0,
+    "definition": "Total terminal word positions with belief > 0 divided by total sentence word positions across episodes."
+  },
+  "terminal_comprehension": {
+    "value": 0.14226959891886826,
+    "numerator": 12.23518550702267,
+    "denominator": 86.0,
+    "definition": "Sum of all terminal word beliefs divided by total sentence word positions across episodes (a word-weighted mean belief)."
+  },
+  "episode_return": {
+    "value": -113.37871939174889,
+    "numerator": -566.8935969587444,
+    "denominator": 5.0,
+    "definition": "Sum of undiscounted episode returns divided by the number of completed episodes."
+  },
+  "skip_on_no_preview_rate": {
+    "value": 0.0,
+    "numerator": 0.0,
+    "denominator": 0.0,
+    "definition": "Total valid SKIP actions crossing a word with no preview candidates divided by total valid SKIP actions; defined as 0 when there are no skips."
+  },
+  "invalid_action_rate": {
+    "value": 0.5193798449612403,
+    "numerator": 134.0,
+    "denominator": 258.0,
+    "definition": "Total invalid actions divided by total environment steps across episodes."
+  },
+  "truncation_rate": {
+    "value": 1.0,
+    "numerator": 5.0,
+    "denominator": 5.0,
+    "definition": "Number of truncated episodes divided by the number of completed episodes."
+  },
+  "run_type": "ppo_training",
+  "training_curve": [],
+  "training": {
+    "requested_total_timesteps": 2048,
+    "actual_total_timesteps": 2048,
+    "rollout_size": 4096,
+    "partial_rollout_discarded": true,
+    "curve_definition": "One entry per completed PPO rollout; ep_rew_mean is the mean Monitor episode return in SB3's rolling episode buffer."
+  }
+}

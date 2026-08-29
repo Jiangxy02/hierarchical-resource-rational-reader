@@ -1,0 +1,61 @@
+env_version: srr-env-v1
+observation_schema_version: srr-obs-v1
+cognitive_bounds:
+  perception_noise_sigma: 0.1
+  perception_noise_model: additive_clipped
+  skip_noise_multiplier: 2.0
+  memory_capacity_k: 4
+  memory_retention_lambda: 0.98
+  out_of_memory_decay_exponent: 3.0
+  perceptual_span_words: 1
+  read_gain: 0.8
+  skip_gain: 0.35
+task:
+  task_name: time_pressure
+  time_budget_ms_per_word: 150
+  remaining_time_observable: true
+  stopping_allowed: true
+  target_coverage: null
+  overtime_is_truncation: true
+  max_steps_per_word: 3.0
+valuation:
+  time_cost_per_ms: 0.008
+  read_effort_cost: 0.15
+  skip_effort_cost: 0.1
+  regression_effort_cost: 0.3
+  stop_effort_cost: 0.0
+  missed_information_cost: 15.0
+  comprehension_utility_weight: 100.0
+  comprehension_utility_shape: saturating
+  comprehension_sigmoid_scale: 20.0
+  comprehension_sigmoid_shift: 0.3
+  understood_threshold: 0.3
+  overtime_cost: 3.0
+  deadline_miss_cost: 5.0
+  read_duration_ms: 225
+  skip_duration_ms: 235
+  regress_duration_ms: 275
+  stop_duration_ms: 0
+training:
+  algorithm: PPO
+  policy: MlpPolicy
+  net_arch:
+  - 64
+  - 64
+  learning_rate: 0.0003
+  gamma: 0.99
+  n_steps: 512
+  batch_size: 256
+  total_timesteps: 60000
+  seed: 42
+  device: auto
+  num_envs: 8
+  n_epochs: 5
+  ent_coef: 0.01
+data:
+  dataset_path: step5/modules/rl_envs/sentence_read_v0319/assets/sentences_dataset_processed.json
+  split_manifest_path: sentence_rr/data/splits/split_manifest_seed20260828.json
+  split_seed: 20260828
+evidence_source: bidirectional_bert_ranked_integration
+legacy_feature_mode: false
+auto_return_after_regression: false

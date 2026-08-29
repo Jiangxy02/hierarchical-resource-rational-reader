@@ -1,0 +1,4 @@
+config: sentence_rr/configs/mechanism_v1_time_pressure.yaml
+output: /tmp/tmp.TJ7WZcsp5M/time_pressure
+SB3 check_env warnings: 0
+overall_passed: true

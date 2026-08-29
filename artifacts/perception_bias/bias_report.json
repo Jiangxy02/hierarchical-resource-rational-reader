@@ -1,0 +1,159 @@
+{
+  "monte_carlo": {
+    "rng_seed": 20260828,
+    "samples_per_cell": 500000,
+    "endpoint_half_normal_formulas": {
+      "q=0": "E = sigma / sqrt(2*pi)",
+      "q=1": "E = 1 - sigma / sqrt(2*pi)"
+    },
+    "endpoint_absolute_tolerance": 0.0008,
+    "all_endpoint_cells_within_tolerance": true,
+    "maximum_endpoint_absolute_error": 0.00026097365489505253,
+    "exact_double_bound_note": "exact_clipped_mean includes both bounds; the requested half-normal endpoint formulas omit the exponentially tiny opposite-bound tail"
+  },
+  "dataset": {
+    "definitions": {
+      "read_q": "ranked_word_integration_probability for every word",
+      "preview_p_available": "preview_integration_probability for words with at least one prediction candidate; this is the truth actually noised on SKIP",
+      "preview_p_all": "preview_integration_probability over all words, including exact structural zeros where missing candidates disable noise"
+    },
+    "read_q": {
+      "count": 6589,
+      "minimum": 0.2,
+      "median": 1.0,
+      "mean": 0.8875094855061465,
+      "maximum": 1.0,
+      "proportion_lt_0_2": 0.0
+    },
+    "preview_p_available": {
+      "count": 5805,
+      "minimum": 0.4,
+      "median": 1.0,
+      "mean": 0.8427562446167098,
+      "maximum": 1.0,
+      "proportion_lt_0_2": 0.0
+    },
+    "preview_p_all": {
+      "count": 6589,
+      "minimum": 0.0,
+      "median": 1.0,
+      "mean": 0.7424798907269693,
+      "maximum": 1.0,
+      "proportion_lt_0_2": 0.11898618910305053
+    },
+    "preview_availability": {
+      "available_count": 5805,
+      "missing_count": 784,
+      "available_proportion": 0.8810138108969494,
+      "missing_proportion": 0.11898618910305053
+    },
+    "additive_clipped_impact": {
+      "read_q": [
+        {
+          "sigma": 0.08,
+          "mean_bias": -0.0262847486352022,
+          "median_bias": -0.03191538243211456,
+          "minimum_bias": -0.03191538243211456,
+          "maximum_bias": 0.00016033097433024168,
+          "mean_truth": 0.8875094855061465,
+          "mean_evidence": 0.8612247368709446,
+          "relative_mean_shift": -0.02961630164460948
+        },
+        {
+          "sigma": 0.1,
+          "mean_bias": -0.032807780401881155,
+          "median_bias": -0.03989422804014331,
+          "minimum_bias": -0.03989422804014331,
+          "maximum_bias": 0.0008490702616829882,
+          "mean_truth": 0.8875094855061465,
+          "mean_evidence": 0.8547017051042654,
+          "relative_mean_shift": -0.036966118038919756
+        },
+        {
+          "sigma": 0.12,
+          "mean_bias": -0.039268105260127716,
+          "median_bias": -0.04787307364817195,
+          "minimum_bias": -0.04787307364817195,
+          "maximum_bias": 0.002379186200340999,
+          "mean_truth": 0.8875094855061465,
+          "mean_evidence": 0.848241380246019,
+          "relative_mean_shift": -0.04424527951690919
+        }
+      ],
+      "preview_p_available_at_skip_multiplier_2": [
+        {
+          "sigma": 0.16,
+          "mean_bias": -0.04546876971086377,
+          "median_bias": -0.06383076485921535,
+          "minimum_bias": -0.06383076485921535,
+          "maximum_bias": 0.0003172970106022355,
+          "mean_truth": 0.8427562446167098,
+          "mean_evidence": 0.7972874749058458,
+          "relative_mean_shift": -0.053952456598578176
+        },
+        {
+          "sigma": 0.2,
+          "mean_bias": -0.05682869021429536,
+          "median_bias": -0.07978844538795549,
+          "minimum_bias": -0.07978844538795549,
+          "maximum_bias": 0.001621709659956394,
+          "mean_truth": 0.8427562446167098,
+          "mean_evidence": 0.7859275544024145,
+          "relative_mean_shift": -0.06743194200850017
+        },
+        {
+          "sigma": 0.24,
+          "mean_bias": -0.06794167057897219,
+          "median_bias": -0.09574533847085287,
+          "minimum_bias": -0.09574533847085287,
+          "maximum_bias": 0.004277379478143051,
+          "mean_truth": 0.8427562446167098,
+          "mean_evidence": 0.7748145740377376,
+          "relative_mean_shift": -0.08061841251603236
+        }
+      ],
+      "preview_p_all_words_at_skip_multiplier_2": [
+        {
+          "sigma": 0.16,
+          "mean_bias": -0.04546876971086377,
+          "median_bias": -0.06383076485921535,
+          "minimum_bias": -0.06383076485921535,
+          "maximum_bias": 0.0003172970106022355,
+          "mean_truth": 0.8427562446167098,
+          "mean_evidence": 0.7972874749058458,
+          "relative_mean_shift": -0.053952456598578176,
+          "mean_bias_over_all_words_with_missing_preview_forced_to_zero": -0.040058614079763875,
+          "mean_evidence_over_all_words": 0.7024212766472054
+        },
+        {
+          "sigma": 0.2,
+          "mean_bias": -0.05682869021429536,
+          "median_bias": -0.07978844538795549,
+          "minimum_bias": -0.07978844538795549,
+          "maximum_bias": 0.001621709659956394,
+          "mean_truth": 0.8427562446167098,
+          "mean_evidence": 0.7859275544024145,
+          "relative_mean_shift": -0.06743194200850017,
+          "mean_bias_over_all_words_with_missing_preview_forced_to_zero": -0.05006686093397853,
+          "mean_evidence_over_all_words": 0.6924130297929908
+        },
+        {
+          "sigma": 0.24,
+          "mean_bias": -0.06794167057897219,
+          "median_bias": -0.09574533847085287,
+          "minimum_bias": -0.09574533847085287,
+          "maximum_bias": 0.004277379478143051,
+          "mean_truth": 0.8427562446167098,
+          "mean_evidence": 0.7748145740377376,
+          "relative_mean_shift": -0.08061841251603236,
+          "mean_bias_over_all_words_with_missing_preview_forced_to_zero": -0.05985755011548543,
+          "mean_evidence_over_all_words": 0.6826223406114839
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "bias_table": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/perception_bias/bias_table.csv",
+    "heatmap": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/perception_bias/bias_heatmap.png"
+  }
+}

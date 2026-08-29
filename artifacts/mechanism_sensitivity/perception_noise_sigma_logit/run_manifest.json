@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/smoke_training/ordinary/model.zip",
+  "env_version": "srr-env-v1",
+  "observation_schema_version": "srr-obs-v1",
+  "split_manifest_path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/data/splits/split_manifest_seed20260828.json",
+  "split_manifest_sha256": "fb98dbbabdc29512f62445e1504c39ffadaa6756ec84b84128d88edd2f61c194",
+  "library_versions": {
+    "python": "3.10.13",
+    "numpy": "1.26.4",
+    "torch": "2.4.1+cu121",
+    "gymnasium": "0.29.1",
+    "sb3": "2.3.2"
+  },
+  "git_commit": "f8425d69b2d3e42af04166d7b0959821e22a003c",
+  "command_line": "'/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python' artifacts/mechanism_sensitivity/perception_noise_sigma_logit/run_sensitivity.py",
+  "timestamp": "2026-08-28T23:53:30+08:00",
+  "checkpoint_sha256": "3fe487c19d9a9cec509123bd37b6709cd5e62829443ab83ce0a15482fb2406b8",
+  "run_type": "fixed_policy_sensitivity",
+  "split": "validation",
+  "mechanism": "perception_noise_sigma",
+  "perception_noise_model": "logit_gaussian",
+  "episodes_per_condition": 60,
+  "common_random_numbers": true,
+  "pairing_identical_to_t4c2_additive": true,
+  "config_source": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/configs/mechanism_v1_ordinary.yaml",
+  "config_overrides": {
+    "cognitive_bounds.perception_noise_model": "logit_gaussian",
+    "cognitive_bounds.perception_noise_sigma": 0.936
+  },
+  "retraining_performed": false
+}

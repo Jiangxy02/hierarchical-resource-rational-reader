@@ -1,0 +1,195 @@
+{
+  "config_path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/configs/mechanism_v1_ordinary.yaml",
+  "passed": true,
+  "sb3_check_env": {
+    "passed": true,
+    "warn": true,
+    "error": null
+  },
+  "warnings": [],
+  "warning_count": 0,
+  "checks": {
+    "observations": {
+      "passed": true,
+      "records": [
+        {
+          "label": "reset",
+          "dtype": "float32",
+          "shape": [
+            9
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "dtype_is_strict_float32": true,
+          "all_finite": true,
+          "all_dimensions_in_closed_unit_interval": true,
+          "passed": true
+        },
+        {
+          "label": "step_READ",
+          "dtype": "float32",
+          "shape": [
+            9
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "dtype_is_strict_float32": true,
+          "all_finite": true,
+          "all_dimensions_in_closed_unit_interval": true,
+          "passed": true
+        },
+        {
+          "label": "step_SKIP",
+          "dtype": "float32",
+          "shape": [
+            9
+          ],
+          "minimum": 0.003358985995873809,
+          "maximum": 1.0,
+          "dtype_is_strict_float32": true,
+          "all_finite": true,
+          "all_dimensions_in_closed_unit_interval": true,
+          "passed": true
+        },
+        {
+          "label": "step_REGRESS",
+          "dtype": "float32",
+          "shape": [
+            9
+          ],
+          "minimum": 0.0625,
+          "maximum": 1.0,
+          "dtype_is_strict_float32": true,
+          "all_finite": true,
+          "all_dimensions_in_closed_unit_interval": true,
+          "passed": true
+        },
+        {
+          "label": "step_STOP",
+          "dtype": "float32",
+          "shape": [
+            9
+          ],
+          "minimum": 0.0833333358168602,
+          "maximum": 1.0,
+          "dtype_is_strict_float32": true,
+          "all_finite": true,
+          "all_dimensions_in_closed_unit_interval": true,
+          "passed": true
+        }
+      ]
+    },
+    "reset_seed_reproducibility": {
+      "passed": true,
+      "seed": 42,
+      "criterion": "Two reset(seed=k) calls return bitwise-equal observations and equal info dictionaries.",
+      "first_observation": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7920031547546387,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "second_observation": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7920031547546387,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "first_info": {
+        "invalid_action_count": 0,
+        "time_spent_ms": 0.0,
+        "coverage": 0.0,
+        "terminal_comprehension": 0.0,
+        "skip_count": 0,
+        "skip_on_no_preview_count": 0,
+        "no_preview_word_ratio": 0.0,
+        "regression_count": 0,
+        "read_count": 0,
+        "stop_step": null,
+        "sentence_id": "158",
+        "sentence_len": 16,
+        "beliefs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "steps": 0,
+        "max_steps": 48,
+        "time_budget_ms": 9600.0,
+        "cursor_index": -1,
+        "action_valid": true,
+        "truncated_by_time": false,
+        "truncated_by_steps": false,
+        "reward_components": {}
+      },
+      "second_info": {
+        "invalid_action_count": 0,
+        "time_spent_ms": 0.0,
+        "coverage": 0.0,
+        "terminal_comprehension": 0.0,
+        "skip_count": 0,
+        "skip_on_no_preview_count": 0,
+        "no_preview_word_ratio": 0.0,
+        "regression_count": 0,
+        "read_count": 0,
+        "stop_step": null,
+        "sentence_id": "158",
+        "sentence_len": 16,
+        "beliefs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "steps": 0,
+        "max_steps": 48,
+        "time_budget_ms": 9600.0,
+        "cursor_index": -1,
+        "action_valid": true,
+        "truncated_by_time": false,
+        "truncated_by_steps": false,
+        "reward_components": {}
+      }
+    },
+    "action_space": {
+      "passed": true,
+      "observed": "Discrete(4)",
+      "expected": "Discrete(4, start=0)"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "runtime": {
+    "python": "3.10.13",
+    "numpy": "1.26.4",
+    "torch": "2.4.1+cu121",
+    "stable_baselines3": "2.3.2",
+    "gymnasium": "0.29.1",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.9",
+    "scipy": "1.15.3",
+    "statsmodels": "0.14.5",
+    "pyyaml": "6.0.3",
+    "cloudpickle": "3.1.0"
+  },
+  "checkpoint": {
+    "stable_baselines3": "2.3.2",
+    "OS": "Linux-5.15.0-131-generic-x86_64-with-glibc2.35 # 141-Ubuntu SMP Fri Jan 10 21:18:28 UTC 2025",
+    "Python": "3.10.13",
+    "Stable-Baselines3": "2.3.2",
+    "PyTorch": "1.13.1+cu117",
+    "GPU Enabled": "True",
+    "Numpy": "1.22.4",
+    "Cloudpickle": "3.1.0",
+    "Gymnasium": "0.29.1",
+    "OpenAI Gym": "0.26.2"
+  }
+}

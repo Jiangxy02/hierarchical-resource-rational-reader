@@ -1,0 +1,45 @@
+{
+  "analysis_type": "adapted-policy sensitivity training plan (not executed)",
+  "adapted_policy_definition": "Retrain a separate PPO policy at each theta value, then compare the resulting adapted policies on the declared evaluation split.",
+  "fixed_policy_contrast": "Unlike this manifest, the sensitivity report freezes one checkpoint and changes only the environment mechanism.",
+  "executed": false,
+  "mechanism": "memory_retention_lambda",
+  "split_for_later_evaluation": "validation",
+  "generated_at": "2026-08-28T23:32:59+08:00",
+  "num_training_runs": 3,
+  "runs": [
+    {
+      "label": "theta_minus_delta",
+      "mechanism_value": 0.96,
+      "config_overrides": {
+        "cognitive_bounds.memory_retention_lambda": 0.96
+      },
+      "estimated_timesteps": 60000,
+      "train_command": "'/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python' -m sentence_rr.scripts.train --config '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/configs/mechanism_v1_smoke.yaml' --out '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/mechanism_sensitivity/adapted_policy/memory_retention_lambda/theta_minus_delta' --total-timesteps 60000 --override cognitive_bounds.memory_retention_lambda=0.96",
+      "evaluation_command": "'/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python' -m sentence_rr.scripts.evaluate --config '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/mechanism_sensitivity/adapted_policy/memory_retention_lambda/theta_minus_delta/resolved_config.yaml' --checkpoint '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/mechanism_sensitivity/adapted_policy/memory_retention_lambda/theta_minus_delta/model.zip' --split validation",
+      "expected_checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/mechanism_sensitivity/adapted_policy/memory_retention_lambda/theta_minus_delta/model.zip"
+    },
+    {
+      "label": "theta",
+      "mechanism_value": 0.98,
+      "config_overrides": {
+        "cognitive_bounds.memory_retention_lambda": 0.98
+      },
+      "estimated_timesteps": 60000,
+      "train_command": "'/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python' -m sentence_rr.scripts.train --config '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/configs/mechanism_v1_smoke.yaml' --out '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/mechanism_sensitivity/adapted_policy/memory_retention_lambda/theta' --total-timesteps 60000 --override cognitive_bounds.memory_retention_lambda=0.98",
+      "evaluation_command": "'/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python' -m sentence_rr.scripts.evaluate --config '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/mechanism_sensitivity/adapted_policy/memory_retention_lambda/theta/resolved_config.yaml' --checkpoint '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/mechanism_sensitivity/adapted_policy/memory_retention_lambda/theta/model.zip' --split validation",
+      "expected_checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/mechanism_sensitivity/adapted_policy/memory_retention_lambda/theta/model.zip"
+    },
+    {
+      "label": "theta_plus_delta",
+      "mechanism_value": 1.0,
+      "config_overrides": {
+        "cognitive_bounds.memory_retention_lambda": 1.0
+      },
+      "estimated_timesteps": 60000,
+      "train_command": "'/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python' -m sentence_rr.scripts.train --config '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/configs/mechanism_v1_smoke.yaml' --out '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/mechanism_sensitivity/adapted_policy/memory_retention_lambda/theta_plus_delta' --total-timesteps 60000 --override cognitive_bounds.memory_retention_lambda=1",
+      "evaluation_command": "'/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python' -m sentence_rr.scripts.evaluate --config '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/mechanism_sensitivity/adapted_policy/memory_retention_lambda/theta_plus_delta/resolved_config.yaml' --checkpoint '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/mechanism_sensitivity/adapted_policy/memory_retention_lambda/theta_plus_delta/model.zip' --split validation",
+      "expected_checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/mechanism_sensitivity/adapted_policy/memory_retention_lambda/theta_plus_delta/model.zip"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+config: sentence_rr/configs/mechanism_v1_ordinary.yaml
+output: /tmp/tmp.ZDBqYCLo8W/ordinary
+SB3 check_env warnings: 0
+overall_passed: true

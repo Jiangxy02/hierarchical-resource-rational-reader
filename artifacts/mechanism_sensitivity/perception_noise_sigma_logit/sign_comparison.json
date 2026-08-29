@@ -1,0 +1,53 @@
+{
+  "pairing_identical": true,
+  "num_pairs": 60,
+  "checkpoint_identical": true,
+  "additive_clipped": {
+    "condition_means": {
+      "theta_minus_delta": 12.199505719599694,
+      "theta": 14.63593001723905,
+      "theta_plus_delta": 19.3924108567277
+    },
+    "central_response": 179.82262842820012,
+    "standardized_response": 1.2286382089583279,
+    "mean_paired_plus_minus_minus": 7.192905137128012,
+    "sample_sd": 24.85071477843905,
+    "standard_error": 3.2082134826081656,
+    "confidence_interval_95_t": [
+      0.7732847865086079,
+      13.612525487747416
+    ],
+    "two_sided_p_value": 0.02873258263556169,
+    "classification": "significantly_positive"
+  },
+  "logit_gaussian": {
+    "condition_means": {
+      "theta_minus_delta": 8.675647052038249,
+      "theta": 8.522289335237913,
+      "theta_plus_delta": 8.076365174914393
+    },
+    "central_response": -1.6006460393265283,
+    "standardized_response": -0.17579838396413783,
+    "mean_paired_plus_minus_minus": -0.5992818771238558,
+    "sample_sd": 4.981443468693103,
+    "standard_error": 0.6431015864774031,
+    "confidence_interval_95_t": [
+      -1.8861251793063718,
+      0.68756142505866
+    ],
+    "two_sided_p_value": 0.3552055750963058,
+    "classification": "not_significantly_different_from_zero"
+  },
+  "decision": {
+    "central_response_sign_flipped": true,
+    "additive_is_significantly_positive": true,
+    "logit_is_not_significantly_positive": true,
+    "hard_clipping_explanation_under_requested_operational_criterion": "supported",
+    "low_q_upward_evidence_bonus_mechanism": "contradicted",
+    "reason_for_nuanced_verdict": "The anomalous positive response disappears without hard clipping, but actual truths are concentrated at 1 and additive clipping lowers mean evidence rather than awarding it."
+  },
+  "actual_additive_mean_bias": {
+    "read_q_sigma_0.10": -0.032807780401881155,
+    "available_preview_p_effective_sigma_0.20": -0.05682869021429536
+  }
+}

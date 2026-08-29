@@ -1,0 +1,65 @@
+{
+  "num_episodes": 60,
+  "skip_rate": {
+    "value": 1.0,
+    "numerator": 594.0,
+    "denominator": 594.0,
+    "definition": "Total valid SKIP actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+  },
+  "regression_rate": {
+    "value": 0.0,
+    "numerator": 0.0,
+    "denominator": 594.0,
+    "definition": "Total valid REGRESS actions divided by total valid movement actions (READ + SKIP + REGRESS) across episodes; defined as 0 when there are no valid movement actions."
+  },
+  "mean_episode_steps": {
+    "value": 13.816666666666666,
+    "numerator": 829.0,
+    "denominator": 60.0,
+    "definition": "Sum of environment steps, including STOP and invalid actions, divided by the number of completed episodes."
+  },
+  "stop_position": {
+    "value": 0.9487355740733237,
+    "numerator": 56.92413444439942,
+    "denominator": 60.0,
+    "definition": "Sum across episodes of the normalized final cursor position (cursor_index + 1) / sentence_len divided by episode count. This is the end position for truncated episodes and is 0 for STOP before word 0."
+  },
+  "coverage": {
+    "value": 0.9027113237639554,
+    "numerator": 1132.0,
+    "denominator": 1254.0,
+    "definition": "Total terminal word positions with belief > 0 divided by total sentence word positions across episodes."
+  },
+  "terminal_comprehension": {
+    "value": 0.3027174524240276,
+    "numerator": 379.6076853397306,
+    "denominator": 1254.0,
+    "definition": "Sum of all terminal word beliefs divided by total sentence word positions across episodes (a word-weighted mean belief)."
+  },
+  "episode_return": {
+    "value": 24.709560284639544,
+    "numerator": 1482.5736170783725,
+    "denominator": 60.0,
+    "definition": "Sum of undiscounted episode returns divided by the number of completed episodes."
+  },
+  "skip_on_no_preview_rate": {
+    "value": 0.09090909090909091,
+    "numerator": 54.0,
+    "denominator": 594.0,
+    "definition": "Total valid SKIP actions crossing a word with no preview candidates divided by total valid SKIP actions; defined as 0 when there are no skips."
+  },
+  "invalid_action_rate": {
+    "value": 0.21109770808202655,
+    "numerator": 175.0,
+    "denominator": 829.0,
+    "definition": "Total invalid actions divided by total environment steps across episodes."
+  },
+  "truncation_rate": {
+    "value": 0.0,
+    "numerator": 0.0,
+    "denominator": 60.0,
+    "definition": "Number of truncated episodes divided by the number of completed episodes."
+  },
+  "run_type": "checkpoint_evaluation",
+  "split": "test"
+}

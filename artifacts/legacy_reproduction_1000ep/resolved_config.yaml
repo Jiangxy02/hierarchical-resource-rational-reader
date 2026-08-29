@@ -1,0 +1,25 @@
+legacy_run:
+  episodes: 1000
+  seed: 42
+  w_regression_cost: 0.8
+  deterministic: false
+  device: cpu
+  output_dir: /home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/legacy_reproduction_1000ep
+checkpoint:
+  path: /home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/step5/modules/rl_envs/sentence_read_v0319/pretrained_rl_model_weights/0410_sentence_read_v0319_more_plausible_regression_mechanism_v9/rl_model_150000000_steps.zip
+  sha256: 35b223e23355b2384650aeb7ccf67bcde7e6c4c04cf107fa42455715892b58d0
+environment:
+  class: step5.modules.rl_envs.sentence_read_v0319.SentenceReadingEnv.SentenceReadingEnv
+  env_version: legacy-sentence-read-v0319
+  observation_schema_version: legacy-stateful-observation-v0319-7d
+  rl_mode: grid_test
+source_config:
+  path: /home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/step5/config.yaml
+  sha256: 668ad0bdf47df54052a5a0208d73504fcafb468c0d448580eeddd5f945494f1f
+  rl:
+    mode: grid_test
+    train:
+      checkpoints_folder_name: 0410_sentence_read_v0319_more_plausible_regression_mechanism_v9
+    test:
+      loaded_model_name: rl_model_150000000_steps
+      dataset_for_testing: simulate

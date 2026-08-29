@@ -1,0 +1,69 @@
+{
+  "created_at": "2026-08-28T22:34:48.319103+08:00",
+  "entrypoint": "sentence_rr.legacy.run_legacy",
+  "python_executable": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python",
+  "cwd": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr",
+  "argv": [
+    "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/legacy/run_legacy.py",
+    "--episodes",
+    "100",
+    "--seed",
+    "43",
+    "--out",
+    "artifacts/legacy_reproduction_seedsweep/seed43"
+  ],
+  "reconstructed_command": "'/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python' -m sentence_rr.legacy.run_legacy --episodes 100 --seed 43 --out artifacts/legacy_reproduction_seedsweep/seed43",
+  "seed": 43,
+  "seed_applied_after_checkpoint_load": true,
+  "model_seed_original": 42,
+  "model_seed_effective": 43,
+  "seed_calls": {
+    "random.seed": {
+      "seed": 43,
+      "called": true
+    },
+    "numpy.random.seed": {
+      "seed": 43,
+      "called": true
+    },
+    "torch.manual_seed": {
+      "seed": 43,
+      "called": true
+    },
+    "torch.cuda.manual_seed_all": {
+      "seed": 43,
+      "called": true,
+      "reason_if_not_called": null
+    },
+    "model.set_random_seed": {
+      "seed": 43,
+      "called": true,
+      "seeded_action_space": true,
+      "seeded_attached_env": false,
+      "note": "SB3 also reseeds Python, NumPy, and Torch; the explicit global calls above are deliberately applied afterward as the final RNG state"
+    }
+  },
+  "checkpoint_path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/step5/modules/rl_envs/sentence_read_v0319/pretrained_rl_model_weights/0410_sentence_read_v0319_more_plausible_regression_mechanism_v9/rl_model_150000000_steps.zip",
+  "checkpoint_sha256": "35b223e23355b2384650aeb7ccf67bcde7e6c4c04cf107fa42455715892b58d0",
+  "checkpoint_sb3_version": "2.3.2",
+  "load_path_used": "A",
+  "env_version": "legacy-sentence-read-v0319",
+  "env_class": "step5.modules.rl_envs.sentence_read_v0319.SentenceReadingEnv.SentenceReadingEnv",
+  "observation_schema_version": "legacy-stateful-observation-v0319-7d",
+  "effective_rl_mode": "grid_test",
+  "git_commit": "f8425d69b2d3e42af04166d7b0959821e22a003c",
+  "library_versions": {
+    "python": "3.10.13",
+    "numpy": "1.26.4",
+    "torch": "2.4.1+cu121",
+    "stable_baselines3": "2.3.2",
+    "gymnasium": "0.29.1",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.9",
+    "scipy": "1.15.3",
+    "statsmodels": "0.14.5",
+    "pyyaml": "6.0.3",
+    "cloudpickle": "3.1.0"
+  },
+  "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.35"
+}

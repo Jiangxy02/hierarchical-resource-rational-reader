@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "checkpoint": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/artifacts/smoke_training/time_pressure/model.zip",
+  "env_version": "srr-env-v1",
+  "observation_schema_version": "srr-obs-v1",
+  "split_manifest_path": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/data/splits/split_manifest_seed20260828.json",
+  "split_manifest_sha256": "fb98dbbabdc29512f62445e1504c39ffadaa6756ec84b84128d88edd2f61c194",
+  "library_versions": {
+    "python": "3.10.13",
+    "numpy": "1.26.4",
+    "torch": "2.4.1+cu121",
+    "gymnasium": "0.29.1",
+    "sb3": "2.3.2"
+  },
+  "git_commit": "f8425d69b2d3e42af04166d7b0959821e22a003c",
+  "command_line": "'/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/.conda-envs/nhb_reader/bin/python' '/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/scripts/train.py' --config sentence_rr/configs/mechanism_v1_time_pressure.yaml --out artifacts/smoke_training/time_pressure",
+  "timestamp": "2026-08-28T23:30:48+08:00",
+  "run_type": "train",
+  "split": "train",
+  "config_source": "/home/jxy/Desktop/OneDriveUbuntu/1_Projects/20260822_阅读/code/wt-sentence-rr/sentence_rr/configs/mechanism_v1_time_pressure.yaml",
+  "config_overrides": {},
+  "actual_total_timesteps": 60000
+}
