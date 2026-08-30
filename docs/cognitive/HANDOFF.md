@@ -15,7 +15,7 @@ implementation scaffold `62cd24a8da668cf137fe298fed1aeb39823a385b`; final pin/ev
 统一契约版本：
 `1.0`
 共享 Core 版本：
-`feat/contract-v1-noop @ d830a61ae5cfcf0e8683d783b37806ba7aa97279`（Python 3.10 verified feature branch snapshot，未合并 main）
+`feat/contract-v1-noop @ 98481976b73309c6e1ba431edd99fd7492713d44`（Python 3.10 verified、enabled mechanisms fail closed，未合并 main）
 
 ## 阶段
 

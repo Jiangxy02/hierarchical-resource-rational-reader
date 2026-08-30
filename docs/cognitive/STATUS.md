@@ -3,7 +3,7 @@
 - phase: `Phase 1 no-op scaffold`
 - branch: `exp/unified-cogrl-noop`
 - baseline: `single-sentence-reader-ideal-reference@3f266317a3cc7e1e48382274b58d453b20243b92`
-- shared_core_status: `feat/contract-v1-noop@d830a61ae5cfcf0e8683d783b37806ba7aa97279 (Python 3.10 verified feature-branch snapshot, not merged to main)`
+- shared_core_status: `feat/contract-v1-noop@98481976b73309c6e1ba431edd99fd7492713d44 (Python 3.10 verified, fail-closed feature-branch snapshot; not merged to main)`
 - adapter_status: `transparent wrapper scaffold added; no shared-Core import`
 - training_status: `NO`
 - smoke_training_status: `NO`

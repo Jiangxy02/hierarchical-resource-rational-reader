@@ -1,3 +1,12 @@
+## [2026-08-30 17:24 CST] 前移 reading Core fail-closed pin
+
+- **意图**: 把 reading no-op 分支固定到独立 review 修复后的 Shared Core，避免继续引用 enabled 机制会静默 no-op、Packet 校验不完整的旧 snapshot。
+- **改动**: `docs/cognitive/{CONTRACT_PIN,STATUS,HANDOFF,OPEN_QUESTIONS}.md` 将 Core pin 从 `d830a61` 前移到 `98481976b73309c6e1ba431edd99fd7492713d44`，注明 Python 3.10 验证与 fail-closed 边界。
+- **结果**: 成。只改治理 pin，没有改 reading Adapter/env/tests；Shared Core 在 Ubuntu Python 3.10.12 为 `14 tests / OK`。
+- **决策**: 不因 pin 更新解除 reading No-Go；clean baseline ledger 缺件仍是优先阻塞，所有机制仍关闭。
+- **坑**: `OPEN_QUESTIONS.md` 仍残留更早 `448d099` pin，独立 review 将其识别为 stale duplicate；本次统一清除。
+- **下一步**: 解决 clean-clone reward-ledger artifact contract 后重跑完整 reading gate；通过前不接正式 Core。
+
 ## [2026-08-30 17:02 CST] 用 Ubuntu 证据收紧 reading gate
 
 - **意图**: 把 Reading contract pin 前移到 Python 3.10 实测后的 Shared Core，并在真正的 Ubuntu clean worktree 运行认知与完整基线测试，不能沿用 dirty worktree 的假绿结果。
