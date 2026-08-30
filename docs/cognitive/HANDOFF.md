@@ -11,11 +11,11 @@ sentence_rr unified cognitive no-op scaffold
 基线 commit：
 `3f266317a3cc7e1e48382274b58d453b20243b92`
 工作 commit：
-`PENDING_COMMIT`
+implementation scaffold `62cd24a8da668cf137fe298fed1aeb39823a385b`; final pin/evidence is the branch HEAD containing this handoff
 统一契约版本：
 `1.0`
 共享 Core 版本：
-`feat/contract-v1-noop @ 448d099985e55e87c099162105a3c3100adc35e3`（feature branch snapshot，未合并 main）
+`feat/contract-v1-noop @ d830a61ae5cfcf0e8683d783b37806ba7aa97279`（Python 3.10 verified feature branch snapshot，未合并 main）
 
 ## 阶段
 
@@ -43,10 +43,10 @@ sentence_rr unified cognitive no-op scaffold
 
 ## 测试
 
-- 命令：`pytest sentence_rr/tests/cognitive -q`
-- passed：`2 passed`
-- failed：`0 failed`
-- 未运行：`2 skipped`（原始原因：`ModuleNotFoundError: No module named 'gymnasium'`）；Ubuntu 全量测试与训练未在本分支执行。
+- 命令：Ubuntu 项目环境 `python -m pytest sentence_rr/tests/cognitive -q -p no:cacheprovider`；完整套件 `python -m pytest sentence_rr/tests -q -p no:cacheprovider`
+- passed：认知套件 `4 passed in 0.16s`；完整套件 `166 passed`
+- failed：完整套件 `1 failed`，原始根因是 tracked `summary.json` 引用被 `.gitignore` 排除且 clean worktree 不存在的 `ledger_*.jsonl`
+- 未运行：完整训练；Mac 默认解释器的 env-level tests 因 `ModuleNotFoundError: No module named 'gymnasium'` 跳过，已由 Ubuntu 4/4 结果覆盖。
 
 ## 边界与冲突
 
@@ -57,10 +57,10 @@ sentence_rr unified cognitive no-op scaffold
 需要总控决定的 RFC：
 `memory_retention_lambda` 如何基于真实物理秒映射到统一 `B1`，以及 v1/v2 timing split 的治理口径。
 当前阻塞：
-`memory_retention_lambda` 的秒级 `B1` 映射与 v1/v2 timing split 仍未裁决；本分支因此仍保持 no-op，不做正式 Core 接线。
+clean-clone reward-ledger artifact contract 尚未自包含；`memory_retention_lambda` 的秒级 `B1` 映射与 v1/v2 timing split 仍未裁决。本分支保持 no-op，不做正式 Core 接线。
 
 ## 下一阶段许可
 
-- 继续工程接入：YES
+- 继续工程接入：NO（先修复 clean-clone baseline artifact contract）
 - smoke training：NO
 - 正式训练：NO

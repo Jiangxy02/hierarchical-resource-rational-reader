@@ -1,3 +1,12 @@
+## [2026-08-30 17:02 CST] 用 Ubuntu 证据收紧 reading gate
+
+- **意图**: 把 Reading contract pin 前移到 Python 3.10 实测后的 Shared Core，并在真正的 Ubuntu clean worktree 运行认知与完整基线测试，不能沿用 dirty worktree 的假绿结果。
+- **改动**: `docs/cognitive/CONTRACT_PIN.md` 与 `STATUS.md` pin 到 Core `d830a61ae5cfcf0e8683d783b37806ba7aa97279`；`BASELINE.md` 与 `HANDOFF.md` 记录 clean-worktree reward-ledger 缺件根因、真实测试结果和 No-Go。
+- **结果**: 部分成。Ubuntu `sentence_rr/tests/cognitive` 为 `4 passed in 0.16s`；完整 `sentence_rr/tests` 为 `166 passed, 1 failed in 35.48s`。失败原文：`summary references missing artifact: .../ledger_all_read.jsonl`；`git check-ignore` 证明这些 `ledger_*.jsonl` 被 `.gitignore:249` 明确排除。
+- **决策**: 不复制含 24 项未提交改动的旧 worktree，也不 skip/删除断言；将它定性为冻结基线打包契约不自包含，并把继续工程接入改为 NO，直到基线能在 clean clone 自证。
+- **坑**: 旧审计的 `211 passed` 来自保留了本地 ignored ledger 和额外 T7c 文件的 dirty worktree，不能作为 `3f26631` clean baseline 的可重复证据。
+- **下一步**: 由阅读基线维护者决定提交可再生 ledger、提供外部受控 artifact，或重设计 artifact acceptance contract；完成前不接正式 Core、不启用机制、不训练。
+
 ## [2026-08-30 16:49 CST] 建 reading no-op 骨架
 
 - **意图**: 在 `exp/unified-cogrl-noop` 上只加 reading 侧可验证 no-op 骨架，固定 shared Core snapshot，不能改现有 env/reward/mechanism，也不能做完整训练。

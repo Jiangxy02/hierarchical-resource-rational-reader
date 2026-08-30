@@ -24,3 +24,7 @@
 ## No-op baseline requirement
 
 All-off adapter identity is checked against the existing environment by replaying the same seed and action sequence and comparing exact observation, action mask, reward, termination/truncation, and episode log content.
+
+## Clean-worktree reproducibility defect
+
+The Ubuntu cognitive suite passes (`4 passed in 0.16s`). The complete suite on this clean worktree currently reports `166 passed, 1 failed in 35.48s`. The failure is the pre-existing `test_reward_ledger_artifact_components_strictly_sum`: tracked `artifacts/ideal_reference/all_skip_reward_ledger/summary.json` records SHA-256 values for four `ledger_*.jsonl` files, while `.gitignore` intentionally excludes those files and the frozen commit does not contain them. The dirty historical worktree happened to retain matching local copies; this branch does not copy them or skip the assertion. Baseline packaging must be made self-contained or the artifact test contract must be redesigned before this branch can claim a completely green clean-clone baseline.

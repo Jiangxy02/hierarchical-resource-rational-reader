@@ -10,10 +10,10 @@
 - shared_test_spec_version: `1.0`
 - core_branch: `feat/contract-v1-noop`
 - core_contract_tag: `v1.0`
-- core_commit: `448d099985e55e87c099162105a3c3100adc35e3`
+- core_commit: `d830a61ae5cfcf0e8683d783b37806ba7aa97279`
 
 ## Constraints
 
 - Core-8 stays all-off in this repository during this no-op phase even though the shared Core snapshot is now frozen on a feature branch.
-- The pinned shared Core snapshot is `feat/contract-v1-noop@448d099985e55e87c099162105a3c3100adc35e3`; it is not merged to `main`.
+- The pinned shared Core snapshot is `feat/contract-v1-noop@d830a61ae5cfcf0e8683d783b37806ba7aa97279`; it is Python 3.10 compatible and is not merged to `main`.
 - `legacy_equivalent`, `cognitive_ideal`, and `cognitive_bounded` are local no-op profile names only in this phase.
