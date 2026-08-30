@@ -1,0 +1,66 @@
+# Task handoff
+
+项目：
+sentence_rr unified cognitive no-op scaffold
+仓库：
+`hierarchical-resource-rational-reader`
+工作分支：
+`exp/unified-cogrl-noop`
+基线分支：
+`single-sentence-reader-ideal-reference`
+基线 commit：
+`3f266317a3cc7e1e48382274b58d453b20243b92`
+工作 commit：
+`PENDING_COMMIT`
+统一契约版本：
+`1.0`
+共享 Core 版本：
+`feat/contract-v1-noop @ 448d099985e55e87c099162105a3c3100adc35e3`（feature branch snapshot，未合并 main）
+
+## 阶段
+
+本阶段目标：
+只增加 reading 侧透明 no-op 骨架、文档 pin 和回归测试，不导入共享 Core，不改变现有 env/reward/mechanism 行为。
+本阶段实际完成：
+已建立 branch-local no-op profile/config、adapter、diagnostics 与三组回归测试；所有 Core-8 默认关闭；未接入共享 Core。
+
+## 改动
+
+修改文件：
+`AGENTS.md`；`AGENT_LOG.md`；`docs/cognitive/*`；`sentence_rr/cognitive/*`；`sentence_rr/tests/cognitive/*`
+直接改变的中间变量：
+无。adapter 仅转抄原生 observation、action mask、reward、termination/truncation、elapsed time 和 native trace。
+
+## No-op 等价
+
+- observation：固定 seed + 固定动作序列下与原生 env 完全一致。
+- action mask：reset/step 后与原生 env 完全一致，并透传给 mask-aware policy。
+- reward：固定 seed + 固定动作序列下逐步完全一致。
+- termination/truncation：固定 seed + 固定动作序列下完全一致。
+- deterministic action：adapter 仅透传原生 mask 给 policy，不改 action 选择。
+- elapsed time / native trajectory：adapter 只把原生 step duration 纯转换为秒，并转抄原生 episode log。
+- random stream：通过 baseline-vs-adapter exact replay 间接锁住；adapter 不额外采样。
+
+## 测试
+
+- 命令：`pytest sentence_rr/tests/cognitive -q`
+- passed：`2 passed`
+- failed：`0 failed`
+- 未运行：`2 skipped`（原始原因：`ModuleNotFoundError: No module named 'gymnasium'`）；Ubuntu 全量测试与训练未在本分支执行。
+
+## 边界与冲突
+
+未改变的原生行为：
+`sentence_rr/envs/sentence_rr_env.py`、reward、memory、perception、belief update 全未改动。
+发现的 HTML / 代码冲突：
+本仓库 README 与当前治理 spec 同时出现两套动作时长：v1 `225/235/275 ms`，v2 ideal `225/30/250 ms`。
+需要总控决定的 RFC：
+`memory_retention_lambda` 如何基于真实物理秒映射到统一 `B1`，以及 v1/v2 timing split 的治理口径。
+当前阻塞：
+`memory_retention_lambda` 的秒级 `B1` 映射与 v1/v2 timing split 仍未裁决；本分支因此仍保持 no-op，不做正式 Core 接线。
+
+## 下一阶段许可
+
+- 继续工程接入：YES
+- smoke training：NO
+- 正式训练：NO
