@@ -1,3 +1,12 @@
+## [2026-08-30 20:18 CST] 收敛 Reading 仓库规则
+
+- **意图**: 为 sentence_rr 的 Core 接入 worktree 写简洁可执行的 `AGENTS.md`，锁住 clean-baseline repair/no-op 范围、原生语义和真实测试入口。
+- **改动**: `AGENTS.md:1-12` 明确只用 `wt-cogrl-reading/exp/unified-cogrl-noop`、禁止复制 dirty 历史 worktree、读取 cognitive docs、正式接线/机制/训练 No-Go、保护 SKIP/mask/timing/RNG，并写入 cognitive 与完整测试命令；未修改 reading 代码。
+- **结果**: 部分成。Ubuntu cognitive suite 为 `4 passed in 0.16s`；完整 suite 为 `166 passed, 1 failed in 27.85s`，失败原文仍是 `summary references missing artifact: .../ledger_all_read.jsonl`。AGENTS 明确禁止跳过或弱化该失败。
+- **决策**: 把 clean-baseline 修复写成当前首要 scope，而不是泛写“等待 Core freeze”，因为 Core 已冻结，真实阻塞是 ignored ledger 不自包含。
+- **坑**: 无。
+- **下一步**: 修复 clean-clone reward-ledger artifact contract；完成前不接正式 Core、不启用机制、不训练。
+
 ## [2026-08-30 17:24 CST] 前移 reading Core fail-closed pin
 
 - **意图**: 把 reading no-op 分支固定到独立 review 修复后的 Shared Core，避免继续引用 enabled 机制会静默 no-op、Packet 校验不完整的旧 snapshot。
